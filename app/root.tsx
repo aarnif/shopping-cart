@@ -11,13 +11,17 @@ import {
   useNavigate,
 } from "react-router";
 import { IoMdMenu } from "react-icons/io";
-import { FaXTwitter } from "react-icons/fa6";
 import {
+  FaArrowLeft,
+  FaPalette,
   FaShoppingCart,
   FaFacebook,
   FaInstagram,
   FaLinkedin,
 } from "react-icons/fa";
+import { FaHouse, FaXTwitter } from "react-icons/fa6";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
 
 import type { Route } from "./+types/root";
 import "./app.css";
@@ -65,7 +69,11 @@ const MenuTitle = () => (
   </Link>
 );
 
-const MobileHeader = () => {
+const MobileHeader = ({
+  setIsMobileMenuOpen,
+}: {
+  setIsMobileMenuOpen: (open: boolean) => void;
+}) => {
   return (
     <div
       className="relative md:hidden w-full flex justify-center items-center bg-white dark:bg-slate-950"
@@ -74,7 +82,7 @@ const MobileHeader = () => {
       <button
         data-testid="show-mobile-menu-button"
         className="absolute left-0 flex justify-center items-center cursor-pointer transition-all duration-300 ease-in-out"
-        onClick={() => console.log("Mobile menu toggled")}
+        onClick={() => setIsMobileMenuOpen(true)}
       >
         <IoMdMenu className="w-6 h-6 fill-current text-slate-900 dark:text-slate-50" />
       </button>
@@ -144,6 +152,75 @@ const DesktopHeader = () => {
   );
 };
 
+const MobileMenu = ({
+  setIsMobileMenuOpen,
+}: {
+  setIsMobileMenuOpen: (open: boolean) => void;
+}) => (
+  <motion.nav
+    data-testid="mobile-menu"
+    className="z-10 fixed inset-0 p-8 flex flex-col gap-6 bg-gradient-to-b from-slate-100 to-slate-50 dark:from-slate-900 dark:to-slate-800"
+    initial={{ x: "-100vw" }}
+    animate={{ x: 0 }}
+    exit={{ x: "-100vw" }}
+    transition={{ type: "tween", duration: 0.3, ease: "easeOut" }}
+  >
+    <h1 className="text-2xl text-slate-900 dark:text-slate-200 font-bold">
+      Menu
+    </h1>
+    <ul className="p-4 flex flex-col gap-6">
+      <li className="flex items-end">
+        <button
+          data-testid="back-button"
+          className="flex justify-center items-center gap-4 group cursor-pointer text-xl text-slate-900 dark:text-slate-200 font-bold transition-all duration-300 ease-in-out"
+          onClick={() => setIsMobileMenuOpen(false)}
+        >
+          <FaArrowLeft className="w-6 h-6 text-slate-900 dark:text-slate-200 fill-current" />
+          <p className="group-hover:underline group-active:underline">Back</p>
+        </button>
+      </li>
+
+      <li className="flex items-end">
+        <Link
+          to="/"
+          data-testid="home-link"
+          className="flex justify-center items-center gap-4 group cursor-pointer text-xl text-slate-900 dark:text-slate-200 font-bold transition-all duration-300 ease-in-out"
+          onClick={() => setIsMobileMenuOpen(false)}
+        >
+          <FaHouse className="w-6 h-6 text-slate-900 dark:text-slate-200 fill-current" />
+          <p className="group-hover:underline group-active:underline">Home</p>
+        </Link>
+      </li>
+
+      <li className="flex items-end">
+        <Link
+          to="/artworks"
+          data-testid="artworks-link"
+          className="flex justify-center items-center gap-4 group cursor-pointer text-xl text-slate-900 dark:text-slate-200 font-bold transition-all duration-300 ease-in-out"
+          onClick={() => setIsMobileMenuOpen(false)}
+        >
+          <FaPalette className="w-6 h-6 text-slate-900 dark:text-slate-200 fill-current" />
+          <p className="group-hover:underline group-active:underline">
+            Artworks
+          </p>
+        </Link>
+      </li>
+
+      <li className="flex items-end">
+        <Link
+          to="/cart"
+          data-testid="cart-link"
+          className="flex justify-center items-center gap-4 group cursor-pointer text-xl text-slate-900 dark:text-slate-200 font-bold transition-all duration-300 ease-in-out"
+          onClick={() => setIsMobileMenuOpen(false)}
+        >
+          <FaShoppingCart className="w-6 h-6 text-slate-900 dark:text-slate-200 fill-current" />
+          <p className="group-hover:underline group-active:underline">Cart</p>
+        </Link>
+      </li>
+    </ul>
+  </motion.nav>
+);
+
 export const Footer = () => (
   <footer
     data-testid="footer"
@@ -194,17 +271,23 @@ export const Footer = () => (
 const App = () => {
   const location = useLocation();
   const navigate = useNavigate();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
     <div className="w-full min-h-screen flex flex-col animate-fade-in">
       <header className="z-10 p-4 fixed w-full flex justify-center items-center bg-white dark:bg-slate-950 md:dark:bg-slate-950/0 md:bg-white/0 md:backdrop-blur-xs">
         <DesktopHeader />
-        <MobileHeader />
+        <MobileHeader setIsMobileMenuOpen={setIsMobileMenuOpen} />
       </header>
       <div className="flex-grow">
         <Outlet />
       </div>
       <Footer />
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <MobileMenu setIsMobileMenuOpen={setIsMobileMenuOpen} />
+        )}
+      </AnimatePresence>
       {location.pathname !== "/cart" && (
         <button
           data-testid="mobile-shopping-cart-button"

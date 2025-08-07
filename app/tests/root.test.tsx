@@ -178,6 +178,116 @@ describe("Root", () => {
         });
       });
 
+      test("shown mobile nav items menu when clicking menu button", async () => {
+        const user = userEvent.setup();
+        const Stub = createAppStub();
+        render(<Stub initialEntries={["/"]} />);
+        await waitFor(() => {
+          expect(screen.getByTestId("mobile-header")).toBeInTheDocument();
+        });
+        await user.click(
+          within(screen.getByTestId("mobile-header")).getByTestId(
+            "show-mobile-menu-button"
+          )
+        );
+        await waitFor(() => {
+          expect(screen.getByTestId("mobile-menu")).toBeInTheDocument();
+        });
+      });
+
+      test("closes mobile menu when clicking back button", async () => {
+        const user = userEvent.setup();
+        const Stub = createAppStub();
+        render(<Stub initialEntries={["/"]} />);
+        await waitFor(() => {
+          expect(screen.getByTestId("mobile-header")).toBeInTheDocument();
+        });
+        await user.click(
+          within(screen.getByTestId("mobile-header")).getByTestId(
+            "show-mobile-menu-button"
+          )
+        );
+        await waitFor(() => {
+          expect(screen.getByTestId("mobile-menu")).toBeInTheDocument();
+        });
+        await user.click(screen.getByTestId("back-button"));
+        await waitFor(() => {
+          expect(screen.queryByTestId("mobile-menu")).not.toBeInTheDocument();
+        });
+      });
+
+      test("navigates to home route", async () => {
+        const user = userEvent.setup();
+        const Stub = createAppStub();
+        render(<Stub initialEntries={["/"]} />);
+        await waitFor(() => {
+          expect(screen.getByTestId("mobile-header")).toBeInTheDocument();
+        });
+        await user.click(
+          within(screen.getByTestId("mobile-header")).getByTestId(
+            "show-mobile-menu-button"
+          )
+        );
+        await waitFor(() => {
+          expect(screen.getByTestId("mobile-menu")).toBeInTheDocument();
+        });
+        await user.click(
+          within(screen.getByTestId("mobile-menu")).getByTestId("home-link")
+        );
+        await waitFor(() => {
+          expect(screen.queryByTestId("mobile-menu")).not.toBeInTheDocument();
+          expect(screen.getByTestId("home")).toBeInTheDocument();
+        });
+      });
+
+      test("navigates to artworks route", async () => {
+        const user = userEvent.setup();
+        const Stub = createAppStub();
+        render(<Stub initialEntries={["/"]} />);
+        await waitFor(() => {
+          expect(screen.getByTestId("mobile-header")).toBeInTheDocument();
+        });
+        await user.click(
+          within(screen.getByTestId("mobile-header")).getByTestId(
+            "show-mobile-menu-button"
+          )
+        );
+        await waitFor(() => {
+          expect(screen.getByTestId("mobile-menu")).toBeInTheDocument();
+        });
+        await user.click(
+          within(screen.getByTestId("mobile-menu")).getByTestId("artworks-link")
+        );
+        await waitFor(() => {
+          expect(screen.queryByTestId("mobile-menu")).not.toBeInTheDocument();
+          expect(screen.getByTestId("artworks")).toBeInTheDocument();
+        });
+      });
+
+      test("navigates to cart route", async () => {
+        const user = userEvent.setup();
+        const Stub = createAppStub();
+        render(<Stub initialEntries={["/"]} />);
+        await waitFor(() => {
+          expect(screen.getByTestId("mobile-header")).toBeInTheDocument();
+        });
+        await user.click(
+          within(screen.getByTestId("mobile-header")).getByTestId(
+            "show-mobile-menu-button"
+          )
+        );
+        await waitFor(() => {
+          expect(screen.getByTestId("mobile-menu")).toBeInTheDocument();
+        });
+        await user.click(
+          within(screen.getByTestId("mobile-menu")).getByTestId("cart-link")
+        );
+        await waitFor(() => {
+          expect(screen.queryByTestId("mobile-menu")).not.toBeInTheDocument();
+          expect(screen.getByTestId("cart")).toBeInTheDocument();
+        });
+      });
+
       test("navigates to home route, when clicking menu header", async () => {
         const user = userEvent.setup();
         const Stub = createAppStub();
