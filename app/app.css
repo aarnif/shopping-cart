@@ -1,1 +1,104 @@
 @import "tailwindcss";
+
+@theme {
+  --font-roboto-condensed: "Roboto Condensed", sans-serif;
+  --font-roboto: "Roboto", sans-serif;
+  --animate-hop-in: hop-in 0.7s ease-in-out forwards;
+  @keyframes hop-in {
+    0% {
+      transform: translateY(100px);
+      opacity: 0;
+    }
+    50% {
+      transform: translateY(-30px);
+      opacity: 0.5;
+    }
+    100% {
+      transform: translateY(0px);
+      opacity: 1;
+    }
+  }
+
+  --animate-scale-in: scale-in 0.3s ease-in-out forwards;
+  @keyframes scale-in {
+    0% {
+      transform: scale(0);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  --animate-zoom-in-and-out: zoom-in-and-out 0.5s ease-in-out forwards;
+  @keyframes zoom-in-and-out {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.5);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  --animate-rotate-45-degrees: rotate-45-degrees 1s ease-in-out;
+  @keyframes rotate-45-degrees {
+    0% {
+      transform: rotate(0deg);
+    }
+    50% {
+      transform: rotate(45deg);
+    }
+    100% {
+      transform: rotate(0deg);
+    }
+  }
+}
+
+@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+  @keyframes fade-to-black {
+    to {
+      color: black;
+    }
+  }
+
+  @keyframes fade-out {
+    to {
+      opacity: 0.3;
+    }
+  }
+
+  @keyframes scale-out {
+    100% {
+      transform: scale(0.98) translateY(10px);
+      opacity: 0.5;
+    }
+  }
+
+  @media (prefers-color-scheme: light) {
+    html #nav-item {
+      color: white;
+      animation: fade-to-black both linear;
+      animation-timeline: scroll();
+      animation-range: 90vh 100vh;
+    }
+  }
+
+  #hero-background {
+    animation: fade-out both linear;
+    animation-timeline: scroll();
+    animation-range: 0vh 50vh;
+  }
+
+  @media (width >= 1280px) {
+    #hero-content {
+      position: fixed;
+      transform: scale(1) translateY(0);
+      animation: scale-out both linear;
+      animation-timeline: scroll();
+      animation-range: 0vh 50vh;
+      transform-origin: center;
+    }
+  }
+}

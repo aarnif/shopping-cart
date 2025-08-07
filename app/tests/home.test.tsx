@@ -1,17 +1,30 @@
 import { describe, test, expect, vi } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { useNavigate } from "react-router";
 import { createRoutesStub } from "react-router";
 import Home, { loader } from "../routes/home";
+import { URLSearchParams } from "node:url";
 import { featuredArtworksMockData } from "./mockData";
+
+vi.stubGlobal("URLSearchParams", URLSearchParams);
 
 vi.mock("../services/artworkService", () => ({
   featuredArtworks: vi.fn(),
 }));
 
+vi.mock("react-router", async () => {
+  const actual = await vi.importActual("react-router");
+  return {
+    ...actual,
+    useNavigate: vi.fn(),
+  };
+});
+
 const createHomeStub = () =>
   createRoutesStub([
     {
-      path: "/home",
+      path: "/",
       Component: Home,
       HydrateFallback: () => <div>Loading...</div>,
       loader: () => ({
@@ -22,29 +35,86 @@ const createHomeStub = () =>
     },
   ]);
 
-describe("<Home />", () => {
-  describe("loader", () => {
-    test("calls artwork service and returns featured artworks", async () => {
-      const { featuredArtworks } = await import("../services/artworkService");
+describe("Home Route", () => {
+  describe("<Home />", () => {
+    describe("loader", () => {
+      test("calls artwork service and returns featured artworks", async () => {
+        const { featuredArtworks } = await import("../services/artworkService");
 
-      vi.mocked(featuredArtworks).mockResolvedValue(featuredArtworksMockData);
+        vi.mocked(featuredArtworks).mockResolvedValue(featuredArtworksMockData);
 
-      const result = await loader();
+        const result = await loader();
 
-      expect(featuredArtworks).toHaveBeenCalledWith();
-      expect(result).toEqual({
-        featuredArt: featuredArtworksMockData,
+        expect(featuredArtworks).toHaveBeenCalledWith();
+        expect(result).toEqual({
+          featuredArt: featuredArtworksMockData,
+        });
       });
     });
-  });
 
-  test("renders route", async () => {
-    const Stub = createHomeStub();
+    describe("<Home />", () => {
+      test("renders route", async () => {
+        const Stub = createHomeStub();
 
-    render(<Stub initialEntries={["/home"]} />);
+        render(<Stub initialEntries={["/"]} />);
 
-    await waitFor(() => {
-      expect(screen.getByTestId("home")).toBeInTheDocument();
+        await waitFor(() => {
+          const mobileContent = screen.getByTestId("mobile-content");
+          const desktopContent = screen.getByTestId("desktop-content");
+          expect(mobileContent).toBeInTheDocument();
+          expect(desktopContent).toBeInTheDocument();
+          expect(
+            within(mobileContent).getByTestId("hero-content")
+          ).toBeInTheDocument();
+          expect(
+            within(desktopContent).getByTestId("hero-content")
+          ).toBeInTheDocument();
+        });
+      });
+
+      describe("Mobile view", () => {
+        test("navigates to artworks page on hero button click", async () => {
+          const navigate = vi.fn();
+          vi.mocked(useNavigate).mockReturnValue(navigate);
+
+          const user = userEvent.setup();
+
+          const Stub = createHomeStub();
+
+          render(<Stub initialEntries={["/"]} />);
+
+          await waitFor(async () => {
+            await user.click(
+              within(screen.getByTestId("mobile-content")).getByTestId(
+                "hero-buy-button"
+              )
+            );
+            expect(navigate).toHaveBeenCalledWith("/artworks");
+          });
+        });
+      });
+
+      describe("Desktop view", () => {
+        test("navigates to artworks page on hero button click", async () => {
+          const navigate = vi.fn();
+          vi.mocked(useNavigate).mockReturnValue(navigate);
+
+          const user = userEvent.setup();
+
+          const Stub = createHomeStub();
+
+          render(<Stub initialEntries={["/"]} />);
+
+          await waitFor(async () => {
+            await user.click(
+              within(screen.getByTestId("desktop-content")).getByTestId(
+                "hero-buy-button"
+              )
+            );
+            expect(navigate).toHaveBeenCalledWith("/artworks");
+          });
+        });
+      });
     });
   });
 });
