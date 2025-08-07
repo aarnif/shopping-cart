@@ -1,7 +1,8 @@
 import { describe, test, expect, vi } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { createRoutesStub } from "react-router";
-import App, { links, Layout, ErrorBoundary } from "../root";
+import App, { links, Layout, Footer, ErrorBoundary } from "../root";
 
 Object.defineProperty(window, "scrollTo", {
   value: vi.fn(),
@@ -80,6 +81,241 @@ describe("Root", () => {
       render(<Stub initialEntries={["/"]} />);
       await waitFor(() => {
         expect(screen.getByTestId("home")).toBeInTheDocument();
+        expect(screen.getByTestId("desktop-header")).toBeInTheDocument();
+        expect(screen.getByTestId("mobile-header")).toBeInTheDocument();
+      });
+    });
+
+    describe("Desktop view", () => {
+      test("underlines active link in desktop nav", async () => {
+        const Stub = createAppStub();
+        render(<Stub initialEntries={["/"]} />);
+        await waitFor(() => {
+          expect(screen.getByTestId("desktop-header")).toBeInTheDocument();
+          const homeLink = screen.getByTestId("home-link");
+          expect(homeLink).toHaveClass("underline");
+        });
+      });
+
+      test("navigates to artworks route", async () => {
+        const user = userEvent.setup();
+        const Stub = createAppStub();
+        render(<Stub initialEntries={["/"]} />);
+        await waitFor(() => {
+          expect(screen.getByTestId("home")).toBeInTheDocument();
+        });
+        await user.click(screen.getByTestId("artworks-link"));
+        await waitFor(() => {
+          expect(screen.getByTestId("artworks")).toBeInTheDocument();
+        });
+      });
+
+      test("navigates to cart route", async () => {
+        const user = userEvent.setup();
+        const Stub = createAppStub();
+        render(<Stub initialEntries={["/"]} />);
+        await waitFor(() => {
+          expect(screen.getByTestId("home")).toBeInTheDocument();
+        });
+        await user.click(screen.getByTestId("cart-link"));
+        await waitFor(() => {
+          expect(screen.getByTestId("cart")).toBeInTheDocument();
+        });
+      });
+
+      test("navigates to home route", async () => {
+        const user = userEvent.setup();
+        const Stub = createAppStub();
+        render(<Stub initialEntries={["/artworks"]} />);
+        await waitFor(() => {
+          expect(screen.getByTestId("artworks")).toBeInTheDocument();
+        });
+        await user.click(screen.getByTestId("home-link"));
+        await waitFor(() => {
+          expect(screen.getByTestId("home")).toBeInTheDocument();
+        });
+      });
+
+      test("navigates to home route, when clicking menu header", async () => {
+        const user = userEvent.setup();
+        const Stub = createAppStub();
+        render(<Stub initialEntries={["/artworks"]} />);
+        await waitFor(() => {
+          expect(screen.getByTestId("artworks")).toBeInTheDocument();
+        });
+        const desktopNav = screen.getByTestId("desktop-header");
+        await waitFor(() => {
+          expect(desktopNav).toBeInTheDocument();
+        });
+        await user.click(within(desktopNav).getByTestId("menu-header-link"));
+        await waitFor(() => {
+          expect(screen.getByTestId("home")).toBeInTheDocument();
+        });
+      });
+    });
+
+    describe("Mobile view", () => {
+      test("displays shopping cart button", async () => {
+        const Stub = createAppStub();
+        render(<Stub initialEntries={["/"]} />);
+        await waitFor(() => {
+          expect(screen.getByTestId("mobile-header")).toBeInTheDocument();
+          const cartButton = screen.getByTestId("mobile-shopping-cart-button");
+          expect(cartButton).toBeInTheDocument();
+        });
+      });
+
+      test("shopping cart button navigates to cart route", async () => {
+        const user = userEvent.setup();
+        const Stub = createAppStub();
+        render(<Stub initialEntries={["/"]} />);
+        await waitFor(() => {
+          expect(screen.getByTestId("mobile-header")).toBeInTheDocument();
+        });
+        await user.click(screen.getByTestId("mobile-shopping-cart-button"));
+        await waitFor(() => {
+          expect(screen.getByTestId("cart")).toBeInTheDocument();
+        });
+      });
+
+      test("shown mobile nav items menu when clicking menu button", async () => {
+        const user = userEvent.setup();
+        const Stub = createAppStub();
+        render(<Stub initialEntries={["/"]} />);
+        await waitFor(() => {
+          expect(screen.getByTestId("mobile-header")).toBeInTheDocument();
+        });
+        await user.click(
+          within(screen.getByTestId("mobile-header")).getByTestId(
+            "show-mobile-menu-button"
+          )
+        );
+        await waitFor(() => {
+          expect(screen.getByTestId("mobile-menu")).toBeInTheDocument();
+        });
+      });
+
+      test("closes mobile menu when clicking back button", async () => {
+        const user = userEvent.setup();
+        const Stub = createAppStub();
+        render(<Stub initialEntries={["/"]} />);
+        await waitFor(() => {
+          expect(screen.getByTestId("mobile-header")).toBeInTheDocument();
+        });
+        await user.click(
+          within(screen.getByTestId("mobile-header")).getByTestId(
+            "show-mobile-menu-button"
+          )
+        );
+        await waitFor(() => {
+          expect(screen.getByTestId("mobile-menu")).toBeInTheDocument();
+        });
+        await user.click(screen.getByTestId("back-button"));
+        await waitFor(() => {
+          expect(screen.queryByTestId("mobile-menu")).not.toBeInTheDocument();
+        });
+      });
+
+      test("navigates to home route", async () => {
+        const user = userEvent.setup();
+        const Stub = createAppStub();
+        render(<Stub initialEntries={["/"]} />);
+        await waitFor(() => {
+          expect(screen.getByTestId("mobile-header")).toBeInTheDocument();
+        });
+        await user.click(
+          within(screen.getByTestId("mobile-header")).getByTestId(
+            "show-mobile-menu-button"
+          )
+        );
+        await waitFor(() => {
+          expect(screen.getByTestId("mobile-menu")).toBeInTheDocument();
+        });
+        await user.click(
+          within(screen.getByTestId("mobile-menu")).getByTestId("home-link")
+        );
+        await waitFor(() => {
+          expect(screen.queryByTestId("mobile-menu")).not.toBeInTheDocument();
+          expect(screen.getByTestId("home")).toBeInTheDocument();
+        });
+      });
+
+      test("navigates to artworks route", async () => {
+        const user = userEvent.setup();
+        const Stub = createAppStub();
+        render(<Stub initialEntries={["/"]} />);
+        await waitFor(() => {
+          expect(screen.getByTestId("mobile-header")).toBeInTheDocument();
+        });
+        await user.click(
+          within(screen.getByTestId("mobile-header")).getByTestId(
+            "show-mobile-menu-button"
+          )
+        );
+        await waitFor(() => {
+          expect(screen.getByTestId("mobile-menu")).toBeInTheDocument();
+        });
+        await user.click(
+          within(screen.getByTestId("mobile-menu")).getByTestId("artworks-link")
+        );
+        await waitFor(() => {
+          expect(screen.queryByTestId("mobile-menu")).not.toBeInTheDocument();
+          expect(screen.getByTestId("artworks")).toBeInTheDocument();
+        });
+      });
+
+      test("navigates to cart route", async () => {
+        const user = userEvent.setup();
+        const Stub = createAppStub();
+        render(<Stub initialEntries={["/"]} />);
+        await waitFor(() => {
+          expect(screen.getByTestId("mobile-header")).toBeInTheDocument();
+        });
+        await user.click(
+          within(screen.getByTestId("mobile-header")).getByTestId(
+            "show-mobile-menu-button"
+          )
+        );
+        await waitFor(() => {
+          expect(screen.getByTestId("mobile-menu")).toBeInTheDocument();
+        });
+        await user.click(
+          within(screen.getByTestId("mobile-menu")).getByTestId("cart-link")
+        );
+        await waitFor(() => {
+          expect(screen.queryByTestId("mobile-menu")).not.toBeInTheDocument();
+          expect(screen.getByTestId("cart")).toBeInTheDocument();
+        });
+      });
+
+      test("navigates to home route, when clicking menu header", async () => {
+        const user = userEvent.setup();
+        const Stub = createAppStub();
+        render(<Stub initialEntries={["/artworks"]} />);
+        await waitFor(() => {
+          expect(screen.getByTestId("artworks")).toBeInTheDocument();
+        });
+        await user.click(
+          within(screen.getByTestId("mobile-header")).getByTestId(
+            "menu-header-link"
+          )
+        );
+        await waitFor(() => {
+          expect(screen.getByTestId("home")).toBeInTheDocument();
+        });
+      });
+    });
+  });
+
+  describe("<Footer />", () => {
+    test("renders component", async () => {
+      render(<Footer />);
+      await waitFor(() => {
+        expect(screen.getByTestId("footer")).toBeInTheDocument();
+        expect(screen.getAllByTestId("social-media-icon")).toHaveLength(4);
+        expect(screen.getByTestId("footer-text")).toHaveTextContent(
+          "© 2025 Artful Finds Inc."
+        );
       });
     });
   });
