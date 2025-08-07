@@ -19,11 +19,11 @@ export const links: Route.LinksFunction = () => [
   },
   {
     rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap",
+    href: "https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap",
   },
 ];
 
-export function Layout({ children }: { children: React.ReactNode }) {
+export const Layout = ({ children }: { children: React.ReactNode }) => {
   return (
     <html lang="en">
       <head>
@@ -31,21 +31,22 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
         <Links />
+        <title>Shopping Cart</title>
       </head>
-      <body>
+      <body className="bg-slate-100 dark:bg-slate-900 font-roboto text-slate-800 dark:text-slate-200">
         {children}
         <ScrollRestoration />
         <Scripts />
       </body>
     </html>
   );
-}
+};
 
 export default function App() {
   return <Outlet />;
 }
 
-export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
+export const ErrorBoundary = ({ error }: Route.ErrorBoundaryProps) => {
   let message = "Oops!";
   let details = "An unexpected error occurred.";
   let stack: string | undefined;
@@ -63,13 +64,13 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
 
   return (
     <main className="pt-16 p-4 container mx-auto">
-      <h1>{message}</h1>
-      <p>{details}</p>
+      <h1 data-testid="error-status">{message}</h1>
+      <p data-testid="error-details">{details}</p>
       {stack && (
-        <pre className="w-full p-4 overflow-x-auto">
+        <pre data-testid="error-stack" className="w-full p-4 overflow-x-auto">
           <code>{stack}</code>
         </pre>
       )}
     </main>
   );
-}
+};
