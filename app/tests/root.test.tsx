@@ -2,7 +2,7 @@ import { describe, test, expect, vi } from "vitest";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createRoutesStub } from "react-router";
-import App, { links, Layout, ErrorBoundary } from "../root";
+import App, { links, Layout, Footer, ErrorBoundary } from "../root";
 
 Object.defineProperty(window, "scrollTo", {
   value: vi.fn(),
@@ -193,6 +193,19 @@ describe("Root", () => {
         await waitFor(() => {
           expect(screen.getByTestId("home")).toBeInTheDocument();
         });
+      });
+    });
+  });
+
+  describe("<Footer />", () => {
+    test("renders component", async () => {
+      render(<Footer />);
+      await waitFor(() => {
+        expect(screen.getByTestId("footer")).toBeInTheDocument();
+        expect(screen.getAllByTestId("social-media-icon")).toHaveLength(4);
+        expect(screen.getByTestId("footer-text")).toHaveTextContent(
+          "© 2025 Artful Finds Inc."
+        );
       });
     });
   });
