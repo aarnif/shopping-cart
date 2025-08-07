@@ -5,7 +5,13 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
+  Link,
+  NavLink,
+  useLocation,
+  useNavigate,
 } from "react-router";
+import { IoMdMenu } from "react-icons/io";
+import { FaShoppingCart } from "react-icons/fa";
 
 import type { Route } from "./+types/root";
 import "./app.css";
@@ -42,9 +48,124 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
   );
 };
 
-export default function App() {
-  return <Outlet />;
-}
+const MenuTitle = () => (
+  <Link to="/" data-testid="menu-header-link">
+    <h1
+      data-testid="menu-header"
+      className="text-rose-700 text-center md:text-left text-xl md:text-2xl xl:text-3xl font-bold font-roboto-condensed"
+    >
+      Artful Finds
+    </h1>
+  </Link>
+);
+
+const MobileHeader = () => {
+  return (
+    <div
+      className="relative md:hidden w-full flex justify-center items-center bg-white dark:bg-slate-950"
+      data-testid="mobile-header"
+    >
+      <button
+        data-testid="show-mobile-menu-button"
+        className="absolute left-0 flex justify-center items-center cursor-pointer transition-all duration-300 ease-in-out"
+        onClick={() => console.log("Mobile menu toggled")}
+      >
+        <IoMdMenu className="w-6 h-6 fill-current text-slate-900 dark:text-slate-50" />
+      </button>
+
+      <MenuTitle />
+    </div>
+  );
+};
+
+const ShoppingCartIcon = () => (
+  <FaShoppingCart className="w-6 h-6 fill-current group-hover:animate-rotate-45-degrees" />
+);
+
+const DesktopHeader = () => {
+  const location = useLocation();
+  return (
+    <nav
+      className="hidden w-full md:flex justify-between items-center"
+      data-testid="desktop-header"
+    >
+      <MenuTitle />
+      <ul data-testid="nav-items" className="flex gap-12">
+        <li data-testid="nav-item">
+          <NavLink
+            to="/"
+            id={location.pathname == "/" ? "nav-item" : ""}
+            data-testid="home-link"
+            className={({ isActive }) =>
+              `cursor-pointer text-base text-slate-800 dark:text-slate-200 font-medium hover:underline hover:text-black  hover:dark:text-white ${
+                isActive ? "text-black dark:text-white underline" : ""
+              }`
+            }
+          >
+            Home
+          </NavLink>
+        </li>
+        <li data-testid="nav-item">
+          <NavLink
+            to="/artworks"
+            id={location.pathname == "/" ? "nav-item" : ""}
+            data-testid="artworks-link"
+            className={({ isActive }) =>
+              `cursor-pointer text-base text-slate-800 dark:text-slate-200 font-medium hover:underline hover:text-black  hover:dark:text-white ${
+                isActive ? "text-black dark:text-white underline" : ""
+              }`
+            }
+          >
+            Artworks
+          </NavLink>
+        </li>
+        <li data-testid="nav-item">
+          <NavLink
+            to="/cart"
+            id={location.pathname == "/" ? "nav-item" : ""}
+            data-testid="cart-link"
+            className={({ isActive }) =>
+              `relative group cursor-pointer text-slate-800 dark:text-slate-200 hover:text-black  hover:dark:text-white ${
+                isActive ? "text-black dark:text-white" : ""
+              }`
+            }
+          >
+            <ShoppingCartIcon />
+          </NavLink>
+        </li>
+      </ul>
+    </nav>
+  );
+};
+
+const App = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  return (
+    <div className="w-full min-h-screen flex flex-col animate-fade-in">
+      <header className="z-10 p-4 fixed w-full flex justify-center items-center bg-white dark:bg-slate-950 md:dark:bg-slate-950/0 md:bg-white/0 md:backdrop-blur-xs">
+        <DesktopHeader />
+        <MobileHeader />
+      </header>
+      <div className="flex-grow">
+        <Outlet />
+      </div>
+      {location.pathname !== "/cart" && (
+        <button
+          data-testid="mobile-shopping-cart-button"
+          className="fixed bottom-4 right-4 flex sm:hidden p-3 justify-center items-center text-white font-bold bg-rose-700 border-2 border-rose-700
+             rounded-full shadow-xl cursor-pointer active:border-rose-900 active:inset-shadow-sm transition-all duration-300 ease-in-out"
+          onClick={() => void navigate("/cart")}
+        >
+          <ShoppingCartIcon />
+        </button>
+      )}
+    </div>
+  );
+};
+
+export default App;
 
 export const ErrorBoundary = ({ error }: Route.ErrorBoundaryProps) => {
   let message = "Oops!";
