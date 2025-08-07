@@ -7,6 +7,8 @@ import Home, { loader } from "../routes/home";
 import { URLSearchParams } from "node:url";
 import { featuredArtworksMockData } from "./mockData";
 
+const firstArtwork = featuredArtworksMockData[0];
+
 vi.stubGlobal("URLSearchParams", URLSearchParams);
 
 vi.mock("../services/artworkService", () => ({
@@ -92,6 +94,28 @@ describe("Home Route", () => {
             expect(navigate).toHaveBeenCalledWith("/artworks");
           });
         });
+
+        test("navigates to single artworks page on featured art work button click", async () => {
+          const navigate = vi.fn();
+          vi.mocked(useNavigate).mockReturnValue(navigate);
+
+          const user = userEvent.setup();
+
+          const Stub = createHomeStub();
+
+          render(<Stub initialEntries={["/"]} />);
+
+          await waitFor(async () => {
+            await user.click(
+              within(screen.getByTestId("mobile-content")).getByTestId(
+                `artwork-${firstArtwork.id}-buy-button`
+              )
+            );
+            expect(navigate).toHaveBeenCalledWith(
+              `/artworks/${firstArtwork.id}`
+            );
+          });
+        });
       });
 
       describe("Desktop view", () => {
@@ -112,6 +136,28 @@ describe("Home Route", () => {
               )
             );
             expect(navigate).toHaveBeenCalledWith("/artworks");
+          });
+        });
+
+        test("navigates to single artworks page on featured art work button click", async () => {
+          const navigate = vi.fn();
+          vi.mocked(useNavigate).mockReturnValue(navigate);
+
+          const user = userEvent.setup();
+
+          const Stub = createHomeStub();
+
+          render(<Stub initialEntries={["/"]} />);
+
+          await waitFor(async () => {
+            await user.click(
+              within(screen.getByTestId("desktop-content")).getByTestId(
+                `artwork-${firstArtwork.id}-buy-button`
+              )
+            );
+            expect(navigate).toHaveBeenCalledWith(
+              `/artworks/${firstArtwork.id}`
+            );
           });
         });
       });

@@ -35,4 +35,5 @@ export interface ArtworkOverview {
   description: string | null;
   averageRating: number;
   startingPrice: number;
+  reviewsCount: number;
 }

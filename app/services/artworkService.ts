@@ -10,6 +10,7 @@ export const featuredArtworks = async (): Promise<ArtworkOverview[]> => {
     "https://api.artic.edu/api/v1/artworks/search",
     {
       params: {
+        page: Math.floor(Math.random() * 10) + 1,
         limit: 100,
         q: "painting",
         query: JSON.stringify({
@@ -66,5 +67,6 @@ export const featuredArtworks = async (): Promise<ArtworkOverview[]> => {
     description: artwork.description,
     averageRating: 0,
     startingPrice: 100,
+    reviewsCount: 0,
   }));
 };
