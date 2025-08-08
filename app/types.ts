@@ -1,4 +1,4 @@
-export interface BaseArtworkApiData {
+interface BaseArtworkApiData {
   id: number;
   title: string;
   artist_title: string;
@@ -8,6 +8,17 @@ export interface BaseArtworkApiData {
 
 export interface FeaturedArtworkApiData extends BaseArtworkApiData {
   description: string | null;
+}
+
+interface Thumbnail {
+  lqip: string;
+  width: number;
+  height: number;
+  alt_text: string;
+}
+
+export interface ArtworkOverviewApiData extends BaseArtworkApiData {
+  thumbnail: Thumbnail;
 }
 
 interface BaseArtworkSearchApiResponse {
@@ -35,10 +46,10 @@ export interface FeaturedArtworkApiResponse
 }
 
 export interface AllArtworkApiResponse extends BaseArtworkSearchApiResponse {
-  data: BaseArtworkApiData[];
+  data: ArtworkOverviewApiData[];
 }
 
-export interface BaseArtwork {
+interface BaseArtwork {
   id: number;
   title: string;
   artist: string;
@@ -50,6 +61,10 @@ export interface BaseArtwork {
 export interface FeaturedArtwork extends BaseArtwork {
   description: string | null;
   reviewsCount: number;
+}
+
+export interface ArtworkOverview extends BaseArtwork {
+  heightToWidthRatio: number;
 }
 
 export enum SortBy {

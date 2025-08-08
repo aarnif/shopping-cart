@@ -3,9 +3,9 @@ import type {
   FeaturedArtworkApiResponse,
   AllArtworkApiResponse,
   FeaturedArtworkApiData,
-  BaseArtworkApiData,
+  ArtworkOverviewApiData,
   FeaturedArtwork,
-  BaseArtwork,
+  ArtworkOverview,
 } from "../types";
 
 const fetchArtworks = async <T>(searchParams: {
@@ -74,18 +74,26 @@ export const allArtworks = async ({
 }: {
   searchTerm?: string;
   limit?: number;
-} = {}): Promise<BaseArtwork[]> => {
+} = {}): Promise<ArtworkOverview[]> => {
   const artworks = await fetchArtworks<AllArtworkApiResponse>({
     q: searchTerm,
     limit,
-    fields: ["id", "title", "artist_title", "image_id", "artwork_type_title"],
+    fields: [
+      "id",
+      "title",
+      "artist_title",
+      "image_id",
+      "artwork_type_title",
+      "thumbnail",
+    ],
   });
 
-  return artworks.data.map((artwork: BaseArtworkApiData) => ({
+  return artworks.data.map((artwork: ArtworkOverviewApiData) => ({
     id: artwork.id,
     title: artwork.title,
     artist: artwork.artist_title,
     image: buildImageUrl(artworks.config.iiif_url, artwork.image_id),
+    heightToWidthRatio: artwork.thumbnail.height / artwork.thumbnail.width,
     averageRating: 0,
     startingPrice: 100,
   }));
