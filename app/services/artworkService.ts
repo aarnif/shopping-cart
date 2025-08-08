@@ -1,11 +1,11 @@
 import axios from "axios";
 import type {
   ArtworkSearchApiResponse,
-  ArtworkOverviewApiData,
-  ArtworkOverview,
+  FeaturedArtworkApiData,
+  FeaturedArtwork,
 } from "../types";
 
-export const featuredArtworks = async (): Promise<ArtworkOverview[]> => {
+export const featuredArtworks = async (): Promise<FeaturedArtwork[]> => {
   const response = await axios.get<ArtworkSearchApiResponse>(
     "https://api.artic.edu/api/v1/artworks/search",
     {
@@ -26,7 +26,7 @@ export const featuredArtworks = async (): Promise<ArtworkOverview[]> => {
   const shuffled = artworks.data.sort(() => 0.5 - Math.random());
   const selectedArtworks = shuffled.slice(0, 10);
 
-  return selectedArtworks.map((artwork: ArtworkOverviewApiData) => ({
+  return selectedArtworks.map((artwork: FeaturedArtworkApiData) => ({
     id: artwork.id,
     title: artwork.title,
     artist: artwork.artist_title,

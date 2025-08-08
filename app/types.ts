@@ -1,4 +1,4 @@
-export interface ArtworkOverviewApiData {
+export interface FeaturedArtworkApiData {
   id: number;
   title: string;
   artist_title: string;
@@ -8,7 +8,7 @@ export interface ArtworkOverviewApiData {
 }
 
 export interface ArtworkSearchApiResponse {
-  data: ArtworkOverviewApiData[];
+  data: FeaturedArtworkApiData[];
   info: {
     license_text: string;
     license_links: string[];
@@ -27,7 +27,7 @@ export interface ArtworkSearchApiResponse {
   };
 }
 
-export interface ArtworkOverview {
+export interface FeaturedArtwork {
   id: number;
   title: string;
   artist: string;

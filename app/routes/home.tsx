@@ -2,7 +2,7 @@ import { useNavigate } from "react-router";
 import { FaArrowRightLong } from "react-icons/fa6";
 
 import type { Route } from "./+types/home";
-import type { ArtworkOverview } from "../types";
+import type { FeaturedArtwork } from "../types";
 import { featuredArtworks } from "../services/artworkService";
 import StarRating from "../components/StarRating.js";
 
@@ -43,7 +43,7 @@ const HeroContent = () => {
   );
 };
 
-const ArtCard = ({ artwork }: { artwork: ArtworkOverview }) => {
+const ArtCard = ({ artwork }: { artwork: FeaturedArtwork }) => {
   const navigate = useNavigate();
   const {
     id,
@@ -114,7 +114,7 @@ const ArtCard = ({ artwork }: { artwork: ArtworkOverview }) => {
   );
 };
 
-const ArtFeed = ({ featuredArt }: { featuredArt: ArtworkOverview[] }) => {
+const ArtFeed = ({ featuredArt }: { featuredArt: FeaturedArtwork[] }) => {
   return (
     <div className="my-12 md:my-16">
       <h2
@@ -125,7 +125,7 @@ const ArtFeed = ({ featuredArt }: { featuredArt: ArtworkOverview[] }) => {
         This Month&apos;s Featured Artworks
       </h2>
       <div className="w-full flex flex-col items-center gap-8 md:gap-16 lg:gap-32">
-        {featuredArt.map((artwork: ArtworkOverview) => (
+        {featuredArt.map((artwork: FeaturedArtwork) => (
           <ArtCard key={artwork.id} artwork={artwork} />
         ))}
       </div>
@@ -136,7 +136,7 @@ const ArtFeed = ({ featuredArt }: { featuredArt: ArtworkOverview[] }) => {
 const MobileAndTabletContent = ({
   featuredArt,
 }: {
-  featuredArt: ArtworkOverview[];
+  featuredArt: FeaturedArtwork[];
 }) => {
   return (
     <div
@@ -154,7 +154,7 @@ const MobileAndTabletContent = ({
 const DesktopContent = ({
   featuredArt,
 }: {
-  featuredArt: ArtworkOverview[];
+  featuredArt: FeaturedArtwork[];
 }) => {
   return (
     <div
