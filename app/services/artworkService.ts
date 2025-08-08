@@ -1,27 +1,57 @@
 import axios from "axios";
 import type {
-  ArtworkSearchApiResponse,
+  FeaturedArtworkApiResponse,
+  AllArtworkApiResponse,
   FeaturedArtworkApiData,
+  BaseArtworkApiData,
   FeaturedArtwork,
+  BaseArtwork,
 } from "../types";
 
-export const featuredArtworks = async (): Promise<FeaturedArtwork[]> => {
-  const response = await axios.get<ArtworkSearchApiResponse>(
-    "https://api.artic.edu/api/v1/artworks/search",
+const fetchArtworks = async <T>(searchParams: {
+  q?: string;
+  limit?: number;
+  page?: number;
+  fields: string[];
+}) => {
+  const { q, limit = 30, page = 1, fields } = searchParams;
+
+  const response = await axios.post<T>(
+    `https://api.artic.edu/api/v1/artworks/search?limit=${limit}&page=${page}`,
     {
-      params: {
-        "query[terms][artwork_type_title.keyword][]": [
-          "Painting",
-          "Drawing and Watercolor",
-        ],
-        fields: "id,title,artist_title,image_id,description,artwork_type_title",
-        limit: 100,
-        page: 1,
+      ...(q && { q }),
+      query: {
+        terms: {
+          "artwork_type_title.keyword": ["Painting", "Drawing and Watercolor"],
+        },
       },
+      fields,
+    },
+    {
+      headers: { "Content-Type": "application/json" },
     }
   );
 
-  const artworks = response.data;
+  return response.data;
+};
+
+const buildImageUrl = (baseUrl: string, imageId: string): string => {
+  return `${baseUrl}/${imageId}/full/843,/0/default.jpg`;
+};
+
+export const featuredArtworks = async (): Promise<FeaturedArtwork[]> => {
+  const artworks = await fetchArtworks<FeaturedArtworkApiResponse>({
+    limit: 100,
+    fields: [
+      "id",
+      "title",
+      "artist_title",
+      "image_id",
+      "description",
+      "artwork_type_title",
+    ],
+  });
+
   // Currently featured artworks are just random selection from the first 100 results
   const shuffled = artworks.data.sort(() => 0.5 - Math.random());
   const selectedArtworks = shuffled.slice(0, 10);
@@ -30,14 +60,33 @@ export const featuredArtworks = async (): Promise<FeaturedArtwork[]> => {
     id: artwork.id,
     title: artwork.title,
     artist: artwork.artist_title,
-    image:
-      artworks.config.iiif_url +
-      "/" +
-      artwork.image_id +
-      "/full/843,/0/default.jpg",
+    image: buildImageUrl(artworks.config.iiif_url, artwork.image_id),
     description: artwork.description,
     averageRating: 0,
     startingPrice: 100,
     reviewsCount: 0,
+  }));
+};
+
+export const allArtworks = async ({
+  searchTerm = "",
+  limit = 30,
+}: {
+  searchTerm?: string;
+  limit?: number;
+} = {}): Promise<BaseArtwork[]> => {
+  const artworks = await fetchArtworks<AllArtworkApiResponse>({
+    q: searchTerm,
+    limit,
+    fields: ["id", "title", "artist_title", "image_id", "artwork_type_title"],
+  });
+
+  return artworks.data.map((artwork: BaseArtworkApiData) => ({
+    id: artwork.id,
+    title: artwork.title,
+    artist: artwork.artist_title,
+    image: buildImageUrl(artworks.config.iiif_url, artwork.image_id),
+    averageRating: 0,
+    startingPrice: 100,
   }));
 };

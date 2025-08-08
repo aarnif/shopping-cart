@@ -1,14 +1,16 @@
-export interface FeaturedArtworkApiData {
+export interface BaseArtworkApiData {
   id: number;
   title: string;
   artist_title: string;
   image_id: string;
-  description: string | null;
   artwork_type_title: string;
 }
 
-export interface ArtworkSearchApiResponse {
-  data: FeaturedArtworkApiData[];
+export interface FeaturedArtworkApiData extends BaseArtworkApiData {
+  description: string | null;
+}
+
+interface BaseArtworkSearchApiResponse {
   info: {
     license_text: string;
     license_links: string[];
@@ -27,13 +29,33 @@ export interface ArtworkSearchApiResponse {
   };
 }
 
-export interface FeaturedArtwork {
+export interface FeaturedArtworkApiResponse
+  extends BaseArtworkSearchApiResponse {
+  data: FeaturedArtworkApiData[];
+}
+
+export interface AllArtworkApiResponse extends BaseArtworkSearchApiResponse {
+  data: BaseArtworkApiData[];
+}
+
+export interface BaseArtwork {
   id: number;
   title: string;
   artist: string;
   image: string;
-  description: string | null;
   averageRating: number;
   startingPrice: number;
+}
+
+export interface FeaturedArtwork extends BaseArtwork {
+  description: string | null;
   reviewsCount: number;
+}
+
+export enum SortBy {
+  Artist = "ARTIST",
+  PriceAsc = "PRICE_ASC",
+  PriceDesc = "PRICE_DESC",
+  Rating = "RATING",
+  Title = "TITLE",
 }
