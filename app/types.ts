@@ -4,7 +4,7 @@ export interface ArtworkOverviewApiData {
   artist_title: string;
   image_id: string;
   description: string | null;
-  classification_titles: string[];
+  artwork_type_title: string;
 }
 
 export interface ArtworkSearchApiResponse {
