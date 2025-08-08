@@ -1,6 +1,6 @@
-import type { ArtworkOverview } from "../types";
+import type { FeaturedArtwork } from "../types";
 
-export const featuredArtworksMockData: ArtworkOverview[] = [
+export const featuredArtworksMockData: FeaturedArtwork[] = [
   {
     id: 236502,
     title: "Painting of Madame X",
