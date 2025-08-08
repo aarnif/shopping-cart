@@ -10,42 +10,13 @@ export const featuredArtworks = async (): Promise<ArtworkOverview[]> => {
     "https://api.artic.edu/api/v1/artworks/search",
     {
       params: {
-        page: Math.floor(Math.random() * 10) + 1,
+        "query[terms][artwork_type_title.keyword][]": [
+          "Painting",
+          "Drawing and Watercolor",
+        ],
+        fields: "id,title,artist_title,image_id,description,artwork_type_title",
         limit: 100,
-        q: "painting",
-        query: JSON.stringify({
-          bool: {
-            must: [
-              {
-                term: {
-                  "classification_titles.keyword": "painting",
-                },
-              },
-              {
-                exists: {
-                  field: "title",
-                },
-              },
-              {
-                exists: {
-                  field: "artist_title",
-                },
-              },
-              {
-                exists: {
-                  field: "image_id",
-                },
-              },
-              {
-                exists: {
-                  field: "description",
-                },
-              },
-            ],
-          },
-        }),
-        fields:
-          "id,title,artist_title,image_id,description,classification_titles",
+        page: 1,
       },
     }
   );
