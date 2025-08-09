@@ -3,7 +3,7 @@ import type {
   FeaturedArtworkApiResponse,
   AllArtworkApiResponse,
   FeaturedArtworkApiData,
-  ArtworkOverviewApiData,
+  BaseArtworkApiData,
   FeaturedArtwork,
   ArtworksConnection,
 } from "../types";
@@ -37,6 +37,30 @@ const fetchArtworks = async <T>(searchParams: {
 
 const buildImageUrl = (baseUrl: string, imageId: string): string => {
   return `${baseUrl}/${imageId}/full/843,/0/default.jpg`;
+};
+
+const getImageDimensions = (
+  src: string
+): Promise<{ width: number; height: number }> =>
+  new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      resolve({ width: img.width, height: img.height });
+    };
+    img.onerror = reject;
+    img.src = src;
+  });
+
+const calculateHeightToWidthRatioFromImage = async (
+  imageSrc: string
+): Promise<number> => {
+  try {
+    const { width, height } = await getImageDimensions(imageSrc);
+    return height / width;
+  } catch (error) {
+    console.log("Error fetching image dimensions:", error);
+    return 1;
+  }
 };
 
 export const featuredArtworks = async (): Promise<FeaturedArtwork[]> => {
@@ -81,33 +105,39 @@ export const allArtworks = async ({
     q: searchTerm,
     page,
     limit,
-    fields: [
-      "id",
-      "title",
-      "artist_title",
-      "image_id",
-      "artwork_type_title",
-      "thumbnail",
-    ],
+    fields: ["id", "title", "artist_title", "image_id", "artwork_type_title"],
   });
 
-  return {
-    totalCount: artworks.pagination.total,
-    edges: artworks.data.map(
-      (artwork: ArtworkOverviewApiData, index: number) => ({
+  const artworkPromises = artworks.data.map(
+    async (artwork: BaseArtworkApiData, index: number) => {
+      const imageUrl = buildImageUrl(
+        artworks.config.iiif_url,
+        artwork.image_id
+      );
+
+      let heightToWidthRatio: number =
+        await calculateHeightToWidthRatioFromImage(imageUrl);
+
+      return {
         cursor: artworks.pagination.offset + index + 1,
         node: {
           id: artwork.id,
           title: artwork.title,
           artist: artwork.artist_title,
-          image: buildImageUrl(artworks.config.iiif_url, artwork.image_id),
-          heightToWidthRatio:
-            artwork.thumbnail.height / artwork.thumbnail.width || 1,
+          image: imageUrl,
+          heightToWidthRatio,
           averageRating: 0,
           startingPrice: 100,
         },
-      })
-    ),
+      };
+    }
+  );
+
+  const edges = await Promise.all(artworkPromises);
+
+  return {
+    totalCount: artworks.pagination.total,
+    edges,
     pageInfo: {
       startCursor: artworks.pagination.offset + 1,
       endCursor: artworks.pagination.offset + artworks.data.length,
