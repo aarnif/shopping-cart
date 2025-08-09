@@ -1,8 +1,9 @@
 import { describe, test, expect, vi } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
-import Artworks, { loader } from "../routes/artworks";
-import type { ArtworksConnection } from "~/types";
+import type { Route } from "../routes/+types/artworks";
+import Artworks, { loader, SearchForm } from "../routes/artworks";
+import type { ArtworksConnection } from "../types";
 import { allArtworksMockData } from "./mockData";
 
 vi.mock("../services/artworkService", () => ({
@@ -37,7 +38,12 @@ describe("Artworks Route", () => {
 
       vi.mocked(allArtworks).mockResolvedValue(allArtworksMockData);
 
-      const result = await loader();
+      const result = await loader({
+        request: new Request("http://localhost/"),
+        searchParams: { q: null },
+        context: {},
+        params: {},
+      } as Route.LoaderArgs);
 
       expect(allArtworks).toHaveBeenCalledWith({
         searchTerm: "",
@@ -46,7 +52,7 @@ describe("Artworks Route", () => {
       });
       expect(result).toEqual({
         artworksConnection: allArtworksMockData,
-        q: "",
+        q: null,
       });
     });
   });
@@ -82,6 +88,18 @@ describe("Artworks Route", () => {
     });
 
     describe("Mobile view", () => {
+      test("renders search form", async () => {
+        const Stub = createArtworksStub(allArtworksMockData);
+
+        render(<Stub initialEntries={["/artworks"]} />);
+
+        await waitFor(() => {
+          expect(
+            screen.getByTestId("search-form-mobile-view")
+          ).toBeInTheDocument();
+        });
+      });
+
       test("renders artworks", async () => {
         const Stub = createArtworksStub(allArtworksMockData);
 
@@ -99,6 +117,18 @@ describe("Artworks Route", () => {
     });
 
     describe("Desktop view", () => {
+      test("renders search form", async () => {
+        const Stub = createArtworksStub(allArtworksMockData);
+
+        render(<Stub initialEntries={["/artworks"]} />);
+
+        await waitFor(() => {
+          expect(
+            screen.getByTestId("search-form-desktop-view")
+          ).toBeInTheDocument();
+        });
+      });
+
       test("renders artworks", async () => {
         const Stub = createArtworksStub(allArtworksMockData);
 
@@ -112,6 +142,29 @@ describe("Artworks Route", () => {
             allArtworksMockData.edges.length
           );
         });
+      });
+    });
+
+    describe("<SearchForm />", () => {
+      test("renders search input with correct value", () => {
+        const Stub = createRoutesStub([
+          {
+            path: "/",
+            Component: () => <SearchForm q="test" />,
+          },
+        ]);
+
+        render(<Stub initialEntries={["/"]} />);
+
+        const mobileView = screen.getByTestId("search-form-mobile-view");
+        const desktopView = screen.getByTestId("search-form-desktop-view");
+
+        expect(within(mobileView).getByTestId("search-input")).toHaveValue(
+          "test"
+        );
+        expect(within(desktopView).getByTestId("search-input")).toHaveValue(
+          "test"
+        );
       });
     });
   });

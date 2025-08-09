@@ -9,19 +9,121 @@ import StarRating from "../components/StarRating";
 import useResponsiveWidth from "../hooks/useResponsiveWidth";
 import useInfiniteScroll from "../hooks/useInfiniteScroll";
 
-import { useNavigate } from "react-router";
+import { Form, useNavigation, useSubmit, useNavigate } from "react-router";
 import { useState, useEffect } from "react";
+import { IoSearch, IoCloseSharp } from "react-icons/io5";
+import { HiArrowPath } from "react-icons/hi2";
 
 const ARTWORKS_PAGE_SIZE = 20;
 
-export const loader = async () => {
-  const q = "";
+export const loader = async ({ request }: Route.LoaderArgs) => {
+  const url = new URL(request.url);
+  const q = url.searchParams.get("q");
   const artworksConnection = await allArtworks({
-    searchTerm: q,
+    searchTerm: q ?? "",
     page: 1,
     limit: ARTWORKS_PAGE_SIZE,
   });
   return { artworksConnection, q };
+};
+
+export const SearchForm = ({ q }: { q: string | null }) => {
+  const navigation = useNavigation();
+  const submit = useSubmit();
+  const searching =
+    navigation.location &&
+    new URLSearchParams(navigation.location.search).has("q");
+  const [query, setQuery] = useState(q ?? "");
+
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    const isFirstSearch = q === null;
+    void submit(event.currentTarget, {
+      replace: !isFirstSearch,
+    });
+  };
+
+  const title = (
+    <h2
+      data-testid="art-page-header"
+      className="text-xl md:text-2xl font-bold text-slate-900 dark:text-slate-100 font-roboto-condensed"
+    >
+      Artworks
+    </h2>
+  );
+
+  const searchField = (
+    <div className="relative flex-grow">
+      <input
+        data-testid="search-input"
+        aria-label="Search contacts"
+        className="w-full rounded-full pl-8 pr-3 py-2 shadow hover:shadow-md bg-white dark:bg-slate-800 placeholder:text-slate-500 focus:to-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 transition-all duration-300 ease-in-out [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none"
+        name="q"
+        onChange={(event) => setQuery(event.currentTarget.value)}
+        placeholder="Search"
+        type="search"
+        value={query}
+      />
+      <div className="absolute inset-y-0 left-2 flex items-center pr-3 pointer-events-none">
+        {!searching ? (
+          <IoSearch className="text-slate-500" />
+        ) : (
+          <HiArrowPath className="text-slate-500 animate-spin" />
+        )}
+      </div>
+      {q && (
+        <button
+          type="submit"
+          className="group cursor-pointer absolute right-3 top-1/2 -translate-y-1/2"
+          onClick={() => {
+            setQuery("");
+          }}
+        >
+          <IoCloseSharp className="w-4 h-4 text-slate-900 group-hover:text-black dark:text-slate-100 group-hover:dark:text-slate-200" />
+        </button>
+      )}
+    </div>
+  );
+
+  const mobileView = (
+    <Form
+      className="w-full max-w-[1400px]"
+      role="search"
+      onChange={handleSubmit}
+    >
+      <div
+        data-testid="search-form-mobile-view"
+        className="flex flex-col gap-4 md:hidden"
+      >
+        <div className="flex justify-between items-center gap-2">{title}</div>
+        {searchField}
+      </div>
+    </Form>
+  );
+
+  const desktopView = (
+    <Form
+      className="w-full max-w-[1400px]"
+      role="search"
+      onChange={handleSubmit}
+    >
+      <div
+        data-testid="search-form-desktop-view"
+        className="hidden md:flex justify-between items-center gap-4 w-full"
+      >
+        {title}
+        <div className="flex-grow flex gap-4 items-center max-w-[600px]">
+          {searchField}
+        </div>
+      </div>
+    </Form>
+  );
+
+  return (
+    <>
+      {mobileView}
+      {desktopView}
+    </>
+  );
 };
 
 const ArtCard = ({ artwork }: { artwork: ArtworkOverview }) => {
@@ -104,7 +206,7 @@ const ArtCard = ({ artwork }: { artwork: ArtworkOverview }) => {
 };
 
 const Artworks = ({ loaderData }: Route.ComponentProps) => {
-  const { artworksConnection } = loaderData;
+  const { artworksConnection, q } = loaderData;
   console.log("artworks length:", artworksConnection.edges.length);
   const [artworks, setArtworks] = useState<ArtworksConnection>(
     artworksConnection ?? {}
@@ -125,7 +227,7 @@ const Artworks = ({ loaderData }: Route.ComponentProps) => {
     if (!artworks?.pageInfo?.hasNextPage) return;
     console.log("Loading more artworks...");
     const newArtworksConnection = await allArtworks({
-      searchTerm: "",
+      searchTerm: q ?? "",
       page: artworks.pageInfo.currentPage + 1,
       limit: ARTWORKS_PAGE_SIZE,
     });
@@ -170,8 +272,9 @@ const Artworks = ({ loaderData }: Route.ComponentProps) => {
   return (
     <div
       data-testid="artworks"
-      className="py-24 md:py-28 xl:py-32 px-6 flex-grow text-slate-900 dark:text-slate-200 flex flex-col gap-8 items-center bg-gradient-to-b from-slate-100 to-slate-50 dark:from-slate-900 dark:to-slate-800"
+      className="py-24 md:py-28 xl:py-32 px-6 flex-grow text-slate-900 dark:text-slate-200 flex flex-col gap-4 md:gap-8 items-center bg-gradient-to-b from-slate-100 to-slate-50 dark:from-slate-900 dark:to-slate-800"
     >
+      <SearchForm q={q} />
       {!artworksEdges.length ? (
         <div className="w-full max-w-[1400px]">
           <h2 className="mt-8 text-xl text-center font-bold text-slate-600 dark:text-slate-300">
