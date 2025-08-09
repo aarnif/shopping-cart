@@ -67,6 +67,24 @@ export interface ArtworkOverview extends BaseArtwork {
   heightToWidthRatio: number;
 }
 
+export interface ArtworkEdge {
+  cursor: number;
+  node: ArtworkOverview;
+}
+
+interface PageInfo {
+  startCursor: number;
+  endCursor: number;
+  currentPage: number;
+  hasNextPage: boolean;
+}
+
+export interface ArtworksConnection {
+  totalCount: number;
+  edges: ArtworkEdge[];
+  pageInfo: PageInfo;
+}
+
 export enum SortBy {
   Artist = "ARTIST",
   PriceAsc = "PRICE_ASC",

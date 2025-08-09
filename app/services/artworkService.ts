@@ -5,7 +5,7 @@ import type {
   FeaturedArtworkApiData,
   ArtworkOverviewApiData,
   FeaturedArtwork,
-  ArtworkOverview,
+  ArtworksConnection,
 } from "../types";
 
 const fetchArtworks = async <T>(searchParams: {
@@ -70,13 +70,16 @@ export const featuredArtworks = async (): Promise<FeaturedArtwork[]> => {
 
 export const allArtworks = async ({
   searchTerm = "",
+  page = 1,
   limit = 30,
 }: {
   searchTerm?: string;
+  page?: number;
   limit?: number;
-} = {}): Promise<ArtworkOverview[]> => {
+} = {}): Promise<ArtworksConnection> => {
   const artworks = await fetchArtworks<AllArtworkApiResponse>({
     q: searchTerm,
+    page,
     limit,
     fields: [
       "id",
@@ -88,13 +91,29 @@ export const allArtworks = async ({
     ],
   });
 
-  return artworks.data.map((artwork: ArtworkOverviewApiData) => ({
-    id: artwork.id,
-    title: artwork.title,
-    artist: artwork.artist_title,
-    image: buildImageUrl(artworks.config.iiif_url, artwork.image_id),
-    heightToWidthRatio: artwork.thumbnail.height / artwork.thumbnail.width,
-    averageRating: 0,
-    startingPrice: 100,
-  }));
+  return {
+    totalCount: artworks.pagination.total,
+    edges: artworks.data.map(
+      (artwork: ArtworkOverviewApiData, index: number) => ({
+        cursor: artworks.pagination.offset + index + 1,
+        node: {
+          id: artwork.id,
+          title: artwork.title,
+          artist: artwork.artist_title,
+          image: buildImageUrl(artworks.config.iiif_url, artwork.image_id),
+          heightToWidthRatio:
+            artwork.thumbnail.height / artwork.thumbnail.width || 1,
+          averageRating: 0,
+          startingPrice: 100,
+        },
+      })
+    ),
+    pageInfo: {
+      startCursor: artworks.pagination.offset + 1,
+      endCursor: artworks.pagination.offset + artworks.data.length,
+      currentPage: artworks.pagination.current_page,
+      hasNextPage:
+        artworks.pagination.current_page < artworks.pagination.total_pages,
+    },
+  };
 };

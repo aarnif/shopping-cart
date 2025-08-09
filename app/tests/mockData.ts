@@ -1,4 +1,4 @@
-import type { FeaturedArtwork, ArtworkOverview } from "../types";
+import type { FeaturedArtwork, ArtworksConnection } from "../types";
 
 export const featuredArtworksMockData: FeaturedArtwork[] = [
   {
@@ -121,305 +121,274 @@ export const featuredArtworksMockData: FeaturedArtwork[] = [
   },
 ];
 
-export const allArtworksMockData: ArtworkOverview[] = [
-  {
-    id: 129884,
-    title: "Starry Night and the Astronauts",
-    artist: "Alma Thomas",
-    image:
-      "https://www.artic.edu/iiif/2/e966799b-97ee-1cc6-bd2f-a94b4b8bb8f9/full/843,/0/default.jpg",
-    heightToWidthRatio: 1.1369047619047619,
-    averageRating: 0,
-    startingPrice: 100,
+export const allArtworksMockData: ArtworksConnection = {
+  totalCount: 18508,
+  edges: [
+    {
+      cursor: 1,
+      node: {
+        id: 129884,
+        title: "Starry Night and the Astronauts",
+        artist: "Alma Thomas",
+        image:
+          "https://www.artic.edu/iiif/2/e966799b-97ee-1cc6-bd2f-a94b4b8bb8f9/full/843,/0/default.jpg",
+        heightToWidthRatio: 1.1369047619047619,
+        averageRating: 0,
+        startingPrice: 100,
+      },
+    },
+    {
+      cursor: 2,
+      node: {
+        id: 28560,
+        title: "The Bedroom",
+        artist: "Vincent van Gogh",
+        image:
+          "https://www.artic.edu/iiif/2/25c31d8d-21a4-9ea1-1d73-6a2eca4dda7e/full/843,/0/default.jpg",
+        heightToWidthRatio: 0.7916984799056015,
+        averageRating: 0,
+        startingPrice: 100,
+      },
+    },
+    {
+      cursor: 3,
+      node: {
+        id: 137125,
+        title: "Many Mansions",
+        artist: "Kerry James Marshall",
+        image:
+          "https://www.artic.edu/iiif/2/d94d0e3d-5d89-ce07-ee0f-7fa6d8def8ab/full/843,/0/default.jpg",
+        heightToWidthRatio: 0.8535491419656787,
+        averageRating: 0,
+        startingPrice: 100,
+      },
+    },
+    {
+      cursor: 4,
+      node: {
+        id: 229393,
+        title: "Untitled",
+        artist: "Tanaka Atsuko",
+        image:
+          "https://www.artic.edu/iiif/2/e9611bae-b59f-02ce-276f-79fadca24b19/full/843,/0/default.jpg",
+        heightToWidthRatio: 1.2379829493923453,
+        averageRating: 0,
+        startingPrice: 100,
+      },
+    },
+    {
+      cursor: 5,
+      node: {
+        id: 20684,
+        title: "Paris Street; Rainy Day",
+        artist: "Gustave Caillebotte",
+        image:
+          "https://www.artic.edu/iiif/2/f8fd76e9-c396-5678-36ed-6a348c904d27/full/843,/0/default.jpg",
+        heightToWidthRatio: 0.7765094623009913,
+        averageRating: 0,
+        startingPrice: 100,
+      },
+    },
+    {
+      cursor: 6,
+      node: {
+        id: 27992,
+        title: "A Sunday on La Grande Jatte — 1884",
+        artist: "Georges Seurat",
+        image:
+          "https://www.artic.edu/iiif/2/2d484387-2509-5e8e-2c43-22f9981972eb/full/843,/0/default.jpg",
+        heightToWidthRatio: 0.6699248120300751,
+        averageRating: 0,
+        startingPrice: 100,
+      },
+    },
+    {
+      cursor: 7,
+      node: {
+        id: 151363,
+        title: "Weaving",
+        artist: "Diego Rivera",
+        image:
+          "https://www.artic.edu/iiif/2/96e26f4f-c578-b14c-2714-2a565f19e0d0/full/843,/0/default.jpg",
+        heightToWidthRatio: 0.5942785550219253,
+        averageRating: 0,
+        startingPrice: 100,
+      },
+    },
+    {
+      cursor: 8,
+      node: {
+        id: 86385,
+        title: "City Landscape",
+        artist: "Joan Mitchell",
+        image:
+          "https://www.artic.edu/iiif/2/33d04b6a-3ebe-f577-444c-969cb208ad8d/full/843,/0/default.jpg",
+        heightToWidthRatio: 0.9987573351743183,
+        averageRating: 0,
+        startingPrice: 100,
+      },
+    },
+    {
+      cursor: 9,
+      node: {
+        id: 117266,
+        title: "Nightlife",
+        artist: "Archibald John Motley Jr.",
+        image:
+          "https://www.artic.edu/iiif/2/ec19d5f1-ae0f-5186-d421-4a53dca5fb90/full/843,/0/default.jpg",
+        heightToWidthRatio: 0.7446491571932575,
+        averageRating: 0,
+        startingPrice: 100,
+      },
+    },
+    {
+      cursor: 10,
+      node: {
+        id: 111628,
+        title: "Nighthawks",
+        artist: "Edward Hopper",
+        image:
+          "https://www.artic.edu/iiif/2/831a05de-d3f6-f4fa-a460-23008dd58dda/full/843,/0/default.jpg",
+        heightToWidthRatio: 0.5465471017842285,
+        averageRating: 0,
+        startingPrice: 100,
+      },
+    },
+    {
+      cursor: 11,
+      node: {
+        id: 24306,
+        title: "Blue and Green Music",
+        artist: "Georgia O'Keeffe",
+        image:
+          "https://www.artic.edu/iiif/2/3ee54063-9d78-ee86-0103-b477d988a93f/full/843,/0/default.jpg",
+        heightToWidthRatio: 1.2171268132896584,
+        averageRating: 0,
+        startingPrice: 100,
+      },
+    },
+    {
+      cursor: 12,
+      node: {
+        id: 79307,
+        title: "Bathers by a River",
+        artist: "Henri Matisse",
+        image:
+          "https://www.artic.edu/iiif/2/419ddce3-c90b-3d0c-43b3-73683a87bf98/full/843,/0/default.jpg",
+        heightToWidthRatio: 0.66721044045677,
+        averageRating: 0,
+        startingPrice: 100,
+      },
+    },
+    {
+      cursor: 13,
+      node: {
+        id: 28067,
+        title: "The Old Guitarist",
+        artist: "Pablo Picasso",
+        image:
+          "https://www.artic.edu/iiif/2/4e7f3081-179a-af18-8abd-7908a7ae8c4e/full/843,/0/default.jpg",
+        heightToWidthRatio: 1.4896056679407104,
+        averageRating: 0,
+        startingPrice: 100,
+      },
+    },
+    {
+      cursor: 14,
+      node: {
+        id: 87479,
+        title: "The Assumption of the Virgin",
+        artist: "Domenico Theotokópoulos, called El Greco",
+        image:
+          "https://www.artic.edu/iiif/2/47fd1564-93f5-f30b-7786-013421133b4a/full/843,/0/default.jpg",
+        heightToWidthRatio: 1.912531328320802,
+        averageRating: 0,
+        startingPrice: 100,
+      },
+    },
+    {
+      cursor: 15,
+      node: {
+        id: 64818,
+        title: "Stacks of Wheat (End of Summer)",
+        artist: "Claude Monet",
+        image:
+          "https://www.artic.edu/iiif/2/a38e2828-ec6f-ece1-a30f-70243449197b/full/843,/0/default.jpg",
+        heightToWidthRatio: 0.5909355026147589,
+        averageRating: 0,
+        startingPrice: 100,
+      },
+    },
+    {
+      cursor: 16,
+      node: {
+        id: 6565,
+        title: "American Gothic",
+        artist: "Grant Wood",
+        image:
+          "https://www.artic.edu/iiif/2/b272df73-a965-ac37-4172-be4e99483637/full/843,/0/default.jpg",
+        heightToWidthRatio: 1.2088070225931788,
+        averageRating: 0,
+        startingPrice: 100,
+      },
+    },
+    {
+      cursor: 17,
+      node: {
+        id: 16568,
+        title: "Water Lilies",
+        artist: "Claude Monet",
+        image:
+          "https://www.artic.edu/iiif/2/3c27b499-af56-f0d5-93b5-a7f2f1ad5813/full/843,/0/default.jpg",
+        heightToWidthRatio: 0.9604904632152589,
+        averageRating: 0,
+        startingPrice: 100,
+      },
+    },
+    {
+      cursor: 18,
+      node: {
+        id: 14655,
+        title: "Two Sisters (On the Terrace)",
+        artist: "Pierre-Auguste Renoir",
+        image:
+          "https://www.artic.edu/iiif/2/3a608f55-d76e-fa96-d0b1-0789fbc48f1e/full/843,/0/default.jpg",
+        heightToWidthRatio: 1.2408806932688432,
+        averageRating: 0,
+        startingPrice: 100,
+      },
+    },
+    {
+      cursor: 19,
+      node: {
+        id: 80607,
+        title: "Self-Portrait",
+        artist: "Vincent van Gogh",
+        image:
+          "https://www.artic.edu/iiif/2/47c5bcb8-62ef-e5d7-55e7-f5121f409a30/full/843,/0/default.jpg",
+        heightToWidthRatio: 1.274362328319163,
+        averageRating: 0,
+        startingPrice: 100,
+      },
+    },
+    {
+      cursor: 20,
+      node: {
+        id: 111442,
+        title: "The Child's Bath",
+        artist: "Mary Cassatt",
+        image:
+          "https://www.artic.edu/iiif/2/3b885ae0-4d46-5fe4-d70a-00474827f02c/full/843,/0/default.jpg",
+        heightToWidthRatio: 0.8120411160058737,
+        averageRating: 0,
+        startingPrice: 100,
+      },
+    },
+  ],
+  pageInfo: {
+    startCursor: 1,
+    endCursor: 20,
+    currentPage: 1,
+    hasNextPage: true,
   },
-  {
-    id: 28560,
-    title: "The Bedroom",
-    artist: "Vincent van Gogh",
-    image:
-      "https://www.artic.edu/iiif/2/25c31d8d-21a4-9ea1-1d73-6a2eca4dda7e/full/843,/0/default.jpg",
-    heightToWidthRatio: 0.7916984799056015,
-    averageRating: 0,
-    startingPrice: 100,
-  },
-  {
-    id: 137125,
-    title: "Many Mansions",
-    artist: "Kerry James Marshall",
-    image:
-      "https://www.artic.edu/iiif/2/d94d0e3d-5d89-ce07-ee0f-7fa6d8def8ab/full/843,/0/default.jpg",
-    heightToWidthRatio: 0.8535491419656787,
-    averageRating: 0,
-    startingPrice: 100,
-  },
-  {
-    id: 229393,
-    title: "Untitled",
-    artist: "Tanaka Atsuko",
-    image:
-      "https://www.artic.edu/iiif/2/e9611bae-b59f-02ce-276f-79fadca24b19/full/843,/0/default.jpg",
-    heightToWidthRatio: 1.2379829493923453,
-    averageRating: 0,
-    startingPrice: 100,
-  },
-  {
-    id: 20684,
-    title: "Paris Street; Rainy Day",
-    artist: "Gustave Caillebotte",
-    image:
-      "https://www.artic.edu/iiif/2/f8fd76e9-c396-5678-36ed-6a348c904d27/full/843,/0/default.jpg",
-    heightToWidthRatio: 0.7765094623009913,
-    averageRating: 0,
-    startingPrice: 100,
-  },
-  {
-    id: 27992,
-    title: "A Sunday on La Grande Jatte — 1884",
-    artist: "Georges Seurat",
-    image:
-      "https://www.artic.edu/iiif/2/2d484387-2509-5e8e-2c43-22f9981972eb/full/843,/0/default.jpg",
-    heightToWidthRatio: 0.6699248120300751,
-    averageRating: 0,
-    startingPrice: 100,
-  },
-  {
-    id: 151363,
-    title: "Weaving",
-    artist: "Diego Rivera",
-    image:
-      "https://www.artic.edu/iiif/2/96e26f4f-c578-b14c-2714-2a565f19e0d0/full/843,/0/default.jpg",
-    heightToWidthRatio: 0.5942785550219253,
-    averageRating: 0,
-    startingPrice: 100,
-  },
-  {
-    id: 86385,
-    title: "City Landscape",
-    artist: "Joan Mitchell",
-    image:
-      "https://www.artic.edu/iiif/2/33d04b6a-3ebe-f577-444c-969cb208ad8d/full/843,/0/default.jpg",
-    heightToWidthRatio: 0.9987573351743183,
-    averageRating: 0,
-    startingPrice: 100,
-  },
-  {
-    id: 117266,
-    title: "Nightlife",
-    artist: "Archibald John Motley Jr.",
-    image:
-      "https://www.artic.edu/iiif/2/ec19d5f1-ae0f-5186-d421-4a53dca5fb90/full/843,/0/default.jpg",
-    heightToWidthRatio: 0.7446491571932575,
-    averageRating: 0,
-    startingPrice: 100,
-  },
-  {
-    id: 111628,
-    title: "Nighthawks",
-    artist: "Edward Hopper",
-    image:
-      "https://www.artic.edu/iiif/2/831a05de-d3f6-f4fa-a460-23008dd58dda/full/843,/0/default.jpg",
-    heightToWidthRatio: 0.5465471017842285,
-    averageRating: 0,
-    startingPrice: 100,
-  },
-  {
-    id: 24306,
-    title: "Blue and Green Music",
-    artist: "Georgia O'Keeffe",
-    image:
-      "https://www.artic.edu/iiif/2/3ee54063-9d78-ee86-0103-b477d988a93f/full/843,/0/default.jpg",
-    heightToWidthRatio: 1.2171268132896584,
-    averageRating: 0,
-    startingPrice: 100,
-  },
-  {
-    id: 79307,
-    title: "Bathers by a River",
-    artist: "Henri Matisse",
-    image:
-      "https://www.artic.edu/iiif/2/419ddce3-c90b-3d0c-43b3-73683a87bf98/full/843,/0/default.jpg",
-    heightToWidthRatio: 0.66721044045677,
-    averageRating: 0,
-    startingPrice: 100,
-  },
-  {
-    id: 28067,
-    title: "The Old Guitarist",
-    artist: "Pablo Picasso",
-    image:
-      "https://www.artic.edu/iiif/2/4e7f3081-179a-af18-8abd-7908a7ae8c4e/full/843,/0/default.jpg",
-    heightToWidthRatio: 1.4896056679407104,
-    averageRating: 0,
-    startingPrice: 100,
-  },
-  {
-    id: 87479,
-    title: "The Assumption of the Virgin",
-    artist: "Domenico Theotokópoulos, called El Greco",
-    image:
-      "https://www.artic.edu/iiif/2/47fd1564-93f5-f30b-7786-013421133b4a/full/843,/0/default.jpg",
-    heightToWidthRatio: 1.912531328320802,
-    averageRating: 0,
-    startingPrice: 100,
-  },
-  {
-    id: 64818,
-    title: "Stacks of Wheat (End of Summer)",
-    artist: "Claude Monet",
-    image:
-      "https://www.artic.edu/iiif/2/a38e2828-ec6f-ece1-a30f-70243449197b/full/843,/0/default.jpg",
-    heightToWidthRatio: 0.5909355026147589,
-    averageRating: 0,
-    startingPrice: 100,
-  },
-  {
-    id: 6565,
-    title: "American Gothic",
-    artist: "Grant Wood",
-    image:
-      "https://www.artic.edu/iiif/2/b272df73-a965-ac37-4172-be4e99483637/full/843,/0/default.jpg",
-    heightToWidthRatio: 1.2088070225931788,
-    averageRating: 0,
-    startingPrice: 100,
-  },
-  {
-    id: 16568,
-    title: "Water Lilies",
-    artist: "Claude Monet",
-    image:
-      "https://www.artic.edu/iiif/2/3c27b499-af56-f0d5-93b5-a7f2f1ad5813/full/843,/0/default.jpg",
-    heightToWidthRatio: 0.9604904632152589,
-    averageRating: 0,
-    startingPrice: 100,
-  },
-  {
-    id: 14655,
-    title: "Two Sisters (On the Terrace)",
-    artist: "Pierre-Auguste Renoir",
-    image:
-      "https://www.artic.edu/iiif/2/3a608f55-d76e-fa96-d0b1-0789fbc48f1e/full/843,/0/default.jpg",
-    heightToWidthRatio: 1.2408806932688432,
-    averageRating: 0,
-    startingPrice: 100,
-  },
-  {
-    id: 80607,
-    title: "Self-Portrait",
-    artist: "Vincent van Gogh",
-    image:
-      "https://www.artic.edu/iiif/2/47c5bcb8-62ef-e5d7-55e7-f5121f409a30/full/843,/0/default.jpg",
-    heightToWidthRatio: 1.274362328319163,
-    averageRating: 0,
-    startingPrice: 100,
-  },
-  {
-    id: 111442,
-    title: "The Child's Bath",
-    artist: "Mary Cassatt",
-    image:
-      "https://www.artic.edu/iiif/2/3b885ae0-4d46-5fe4-d70a-00474827f02c/full/843,/0/default.jpg",
-    heightToWidthRatio: 0.8120411160058737,
-    averageRating: 0,
-    startingPrice: 100,
-  },
-  {
-    id: 59426,
-    title: "White Crucifixion",
-    artist: "Marc Chagall",
-    image:
-      "https://www.artic.edu/iiif/2/cefba431-1241-6240-3a92-ffa787e5fa49/full/843,/0/default.jpg",
-    heightToWidthRatio: 1.1075979996773673,
-    averageRating: 0,
-    startingPrice: 100,
-  },
-  {
-    id: 34181,
-    title: "La durée poignardée (Time Transfixed)",
-    artist: "René Magritte",
-    image:
-      "https://www.artic.edu/iiif/2/6a7160ea-df65-9083-c16c-33b30662208d/full/843,/0/default.jpg",
-    heightToWidthRatio: 1.5008460236886634,
-    averageRating: 0,
-    startingPrice: 100,
-  },
-  {
-    id: 76244,
-    title: "Excavation",
-    artist: "Willem de Kooning",
-    image:
-      "https://www.artic.edu/iiif/2/6e72d851-0c15-978f-d0cf-0eadb94c0cf9/full/843,/0/default.jpg",
-    heightToWidthRatio: 0.8015965408282055,
-    averageRating: 0,
-    startingPrice: 100,
-  },
-  {
-    id: 61428,
-    title: "Cow's Skull with Calico Roses",
-    artist: "Georgia O'Keeffe",
-    image:
-      "https://www.artic.edu/iiif/2/9ae64560-a416-ec19-851a-c76c5ca3c64f/full/843,/0/default.jpg",
-    heightToWidthRatio: 1.5033948652662847,
-    averageRating: 0,
-    startingPrice: 100,
-  },
-  {
-    id: 61128,
-    title: "At the Moulin Rouge",
-    artist: "Henri de Toulouse-Lautrec",
-    image:
-      "https://www.artic.edu/iiif/2/defb4004-b500-218d-3d9b-9a02423f097d/full/843,/0/default.jpg",
-    heightToWidthRatio: 0.8740369799691834,
-    averageRating: 0,
-    startingPrice: 100,
-  },
-  {
-    id: 100858,
-    title: "Sky above Clouds IV",
-    artist: "Georgia O'Keeffe",
-    image:
-      "https://www.artic.edu/iiif/2/ace9f8d4-eac7-e5f7-50b2-6a77f7029c9b/full/843,/0/default.jpg",
-    heightToWidthRatio: 0.331607469538504,
-    averageRating: 0,
-    startingPrice: 100,
-  },
-  {
-    id: 16571,
-    title: "Arrival of the Normandy Train, Gare Saint-Lazare",
-    artist: "Claude Monet",
-    image:
-      "https://www.artic.edu/iiif/2/0f1cc0e0-e42e-be16-3f71-2022da38cb93/full/843,/0/default.jpg",
-    heightToWidthRatio: 0.7503684055408193,
-    averageRating: 0,
-    startingPrice: 100,
-  },
-  {
-    id: 47149,
-    title: "Mao",
-    artist: "Andy Warhol",
-    image:
-      "https://www.artic.edu/iiif/2/97cb5c4b-cce5-c4d8-f303-613ce92832c7/full/843,/0/default.jpg",
-    heightToWidthRatio: 1.2915892481109872,
-    averageRating: 0,
-    startingPrice: 100,
-  },
-  {
-    id: 109439,
-    title: "America Windows",
-    artist: "Marc Chagall",
-    image:
-      "https://www.artic.edu/iiif/2/e5d11520-96cd-8b62-06a9-6d16ddf8affd/full/843,/0/default.jpg",
-    heightToWidthRatio: 0.3735976640540956,
-    averageRating: 0,
-    startingPrice: 100,
-  },
-  {
-    id: 4884,
-    title: "Figure with Meat",
-    artist: "Francis Bacon",
-    image:
-      "https://www.artic.edu/iiif/2/024d361d-31d1-e53b-cca0-ee14f822347f/full/843,/0/default.jpg",
-    heightToWidthRatio: 1.0658578856152514,
-    averageRating: 0,
-    startingPrice: 100,
-  },
-];
+};

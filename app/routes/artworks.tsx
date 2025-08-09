@@ -1,18 +1,27 @@
 import type { Route } from "./+types/artworks";
-import type { ArtworkOverview } from "../types";
+import type {
+  ArtworksConnection,
+  ArtworkEdge,
+  ArtworkOverview,
+} from "../types";
 import { allArtworks } from "../services/artworkService";
 import StarRating from "../components/StarRating";
 import useResponsiveWidth from "../hooks/useResponsiveWidth";
+import useInfiniteScroll from "../hooks/useInfiniteScroll";
 
 import { useNavigate } from "react-router";
+import { useState, useEffect } from "react";
+
+const ARTWORKS_PAGE_SIZE = 20;
 
 export const loader = async () => {
   const q = "";
-  const artworks = await allArtworks({
+  const artworksConnection = await allArtworks({
     searchTerm: q,
-    limit: 30,
+    page: 1,
+    limit: ARTWORKS_PAGE_SIZE,
   });
-  return { artworks, q };
+  return { artworksConnection, q };
 };
 
 const ArtCard = ({ artwork }: { artwork: ArtworkOverview }) => {
@@ -95,19 +104,49 @@ const ArtCard = ({ artwork }: { artwork: ArtworkOverview }) => {
 };
 
 const Artworks = ({ loaderData }: Route.ComponentProps) => {
-  const { artworks } = loaderData;
-  console.log("artworks length:", artworks.length);
+  const { artworksConnection } = loaderData;
+  console.log("artworks length:", artworksConnection.edges.length);
+  const [artworks, setArtworks] = useState<ArtworksConnection>(
+    artworksConnection ?? {}
+  );
+
+  const artworksEdges = artworks?.edges ?? [];
 
   const width = useResponsiveWidth();
 
   // Number of columns based on the screen width, use tailwinds css md and xl as breakpoints
   const numberOfColumns = width >= 1280 ? 3 : width >= 768 ? 2 : 1;
 
+  useEffect(() => {
+    setArtworks(artworksConnection ?? {});
+  }, [artworksConnection]);
+
+  const loadMore = async (): Promise<void> => {
+    if (!artworks?.pageInfo?.hasNextPage) return;
+    console.log("Loading more artworks...");
+    const newArtworksConnection = await allArtworks({
+      searchTerm: "",
+      page: artworks.pageInfo.currentPage + 1,
+      limit: ARTWORKS_PAGE_SIZE,
+    });
+
+    setArtworks((prevArtworks) => ({
+      totalCount: newArtworksConnection.totalCount,
+      pageInfo: newArtworksConnection.pageInfo,
+      edges: [...prevArtworks.edges, ...newArtworksConnection.edges],
+    }));
+  };
+
+  const { lastElementRef } = useInfiniteScroll(
+    loadMore,
+    artworks.pageInfo.hasNextPage
+  );
+
   const createMasonryGridColumns = (
-    artworks: ArtworkOverview[],
+    artworksEdges: ArtworkEdge[],
     numberOfCols: number
-  ): ArtworkOverview[][] => {
-    const columns: ArtworkOverview[][] = Array.from(
+  ): ArtworkEdge[][] => {
+    const columns: ArtworkEdge[][] = Array.from(
       { length: numberOfCols },
       () => []
     );
@@ -116,12 +155,13 @@ const Artworks = ({ loaderData }: Route.ComponentProps) => {
       () => 0
     );
 
-    artworks.forEach((artwork) => {
+    artworksEdges.forEach((artworkEdge) => {
       const shortestColumn = heightOfTheColumns.indexOf(
         Math.min(...heightOfTheColumns)
       );
-      columns[shortestColumn].push(artwork);
-      heightOfTheColumns[shortestColumn] += artwork.heightToWidthRatio;
+
+      columns[shortestColumn].push(artworkEdge);
+      heightOfTheColumns[shortestColumn] += artworkEdge.node.heightToWidthRatio;
     });
 
     return columns;
@@ -132,7 +172,7 @@ const Artworks = ({ loaderData }: Route.ComponentProps) => {
       data-testid="artworks"
       className="py-24 md:py-28 xl:py-32 px-6 flex-grow text-slate-900 dark:text-slate-200 flex flex-col gap-8 items-center bg-gradient-to-b from-slate-100 to-slate-50 dark:from-slate-900 dark:to-slate-800"
     >
-      {!artworks.length ? (
+      {!artworksEdges.length ? (
         <div className="w-full max-w-[1400px]">
           <h2 className="mt-8 text-xl text-center font-bold text-slate-600 dark:text-slate-300">
             No artworks found
@@ -140,12 +180,20 @@ const Artworks = ({ loaderData }: Route.ComponentProps) => {
         </div>
       ) : (
         <div className="w-full max-w-[1400px] grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-          {createMasonryGridColumns(artworks, numberOfColumns).map(
+          {createMasonryGridColumns(artworksEdges, numberOfColumns).map(
             (column, index) => (
               <div key={index} className="flex flex-col gap-4">
-                {column.map((artwork) => (
-                  <ArtCard key={artwork.id} artwork={artwork} />
-                ))}
+                {column.map((artworkEdge) => {
+                  const artwork = artworkEdge.node;
+                  if (artworkEdge.cursor === artworks.pageInfo.endCursor) {
+                    return (
+                      <div key={artwork.id} ref={lastElementRef}>
+                        <ArtCard key={artwork.id} artwork={artwork} />
+                      </div>
+                    );
+                  }
+                  return <ArtCard key={artwork.id} artwork={artwork} />;
+                })}
               </div>
             )
           )}

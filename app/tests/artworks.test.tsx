@@ -2,21 +2,28 @@ import { describe, test, expect, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
 import Artworks, { loader } from "../routes/artworks";
-import type { ArtworkOverview } from "~/types";
+import type { ArtworksConnection } from "~/types";
 import { allArtworksMockData } from "./mockData";
 
 vi.mock("../services/artworkService", () => ({
   allArtworks: vi.fn(),
 }));
 
-const createArtworksStub = (mockData: ArtworkOverview[]) =>
+vi.mock("../hooks/useInfiniteScroll", () => ({
+  default: vi.fn(() => ({
+    lastElementRef: vi.fn(),
+    isLoading: false,
+  })),
+}));
+
+const createArtworksStub = (mockData: ArtworksConnection) =>
   createRoutesStub([
     {
       path: "/artworks",
       Component: Artworks,
       HydrateFallback: () => <div>Loading...</div>,
       loader: () => ({
-        artworks: mockData,
+        artworksConnection: mockData,
         networkStatus: 7,
         loading: false,
       }),
@@ -34,10 +41,11 @@ describe("Artworks Route", () => {
 
       expect(allArtworks).toHaveBeenCalledWith({
         searchTerm: "",
-        limit: 30,
+        page: 1,
+        limit: 20,
       });
       expect(result).toEqual({
-        artworks: allArtworksMockData,
+        artworksConnection: allArtworksMockData,
         q: "",
       });
     });
@@ -55,7 +63,16 @@ describe("Artworks Route", () => {
     });
 
     test("displays message when no artworks are found", async () => {
-      const Stub = createArtworksStub([]);
+      const Stub = createArtworksStub({
+        totalCount: 20,
+        edges: [],
+        pageInfo: {
+          startCursor: 0,
+          endCursor: 20,
+          currentPage: 1,
+          hasNextPage: false,
+        },
+      });
 
       render(<Stub initialEntries={["/artworks"]} />);
 
@@ -74,7 +91,9 @@ describe("Artworks Route", () => {
           const artCardsMobileView = screen.queryAllByTestId(
             /art-item-.*-mobile-view/
           );
-          expect(artCardsMobileView).toHaveLength(allArtworksMockData.length);
+          expect(artCardsMobileView).toHaveLength(
+            allArtworksMockData.edges.length
+          );
         });
       });
     });
@@ -89,7 +108,9 @@ describe("Artworks Route", () => {
           const artCardsDesktopView = screen.queryAllByTestId(
             /art-item-.*-desktop-view/
           );
-          expect(artCardsDesktopView).toHaveLength(allArtworksMockData.length);
+          expect(artCardsDesktopView).toHaveLength(
+            allArtworksMockData.edges.length
+          );
         });
       });
     });
