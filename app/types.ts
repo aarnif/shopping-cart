@@ -74,10 +74,8 @@ export interface ArtworksConnection {
   pageInfo: PageInfo;
 }
 
-export enum SortBy {
-  Artist = "ARTIST",
-  PriceAsc = "PRICE_ASC",
-  PriceDesc = "PRICE_DESC",
-  Rating = "RATING",
-  Title = "TITLE",
+export enum Sort {
+  Artist = "Artist",
+  Relevance = "Relevance",
+  Title = "Title",
 }

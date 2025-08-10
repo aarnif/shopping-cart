@@ -7,14 +7,16 @@ import type {
   FeaturedArtwork,
   ArtworksConnection,
 } from "../types";
+import { Sort } from "../types";
 
 const fetchArtworks = async <T>(searchParams: {
   q?: string;
+  sort?: string[];
   limit?: number;
   page?: number;
   fields: string[];
 }) => {
-  const { q, limit = 30, page = 1, fields } = searchParams;
+  const { q, limit = 30, page = 1, fields, sort } = searchParams;
 
   const response = await axios.post<T>(
     `https://api.artic.edu/api/v1/artworks/search?limit=${limit}&page=${page}`,
@@ -25,6 +27,7 @@ const fetchArtworks = async <T>(searchParams: {
           "artwork_type_title.keyword": ["Painting", "Drawing and Watercolor"],
         },
       },
+      sort: sort,
       fields,
     },
     {
@@ -94,15 +97,33 @@ export const featuredArtworks = async (): Promise<FeaturedArtwork[]> => {
 
 export const allArtworks = async ({
   searchTerm = "",
+  sort = Sort.Relevance,
   page = 1,
   limit = 30,
 }: {
   searchTerm?: string;
+  sort?: Sort;
   page?: number;
   limit?: number;
 } = {}): Promise<ArtworksConnection> => {
+  let order: string[];
+  switch (sort) {
+    case Sort.Artist:
+      order = ["artist_title.keyword", "_score"];
+      break;
+    case Sort.Relevance:
+      order = ["_score", "id"];
+      break;
+    case Sort.Title:
+      order = ["title.keyword", "_score"];
+      break;
+    default:
+      order = ["id"];
+  }
+
   const artworks = await fetchArtworks<AllArtworkApiResponse>({
     q: searchTerm,
+    sort: order,
     page,
     limit,
     fields: ["id", "title", "artist_title", "image_id", "artwork_type_title"],
