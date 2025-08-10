@@ -128,6 +128,7 @@ export const SearchForm = ({ q }: { q: string | null }) => {
 
 const ArtCard = ({ artwork }: { artwork: ArtworkOverview }) => {
   const navigate = useNavigate();
+  const navigation = useNavigation();
   const { id, title, artist, image, startingPrice, averageRating } = artwork;
 
   const ArtWorkTitle = (
@@ -200,7 +201,13 @@ const ArtCard = ({ artwork }: { artwork: ArtworkOverview }) => {
     >
       {mobileView}
       {desktopView}
-      <div className="absolute inset-0 pointer-events-none"></div>
+      <div
+        className={`absolute inset-0 ${
+          navigation.state === "loading"
+            ? "bg-slate-200/50 dark:bg-slate-900/50"
+            : "pointer-events-none"
+        }`}
+      ></div>
     </div>
   );
 };
