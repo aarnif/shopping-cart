@@ -6,9 +6,11 @@ import type {
 } from "../types";
 import { allArtworks } from "../services/artworkService";
 import StarRating from "../components/StarRating";
+import Loading from "../components/Loading";
 import useResponsiveWidth from "../hooks/useResponsiveWidth";
 import useInfiniteScroll from "../hooks/useInfiniteScroll";
 
+import { AnimatePresence, motion } from "framer-motion";
 import { Form, useNavigation, useSubmit, useNavigate } from "react-router";
 import { useState, useEffect } from "react";
 import { IoSearch, IoCloseSharp } from "react-icons/io5";
@@ -246,7 +248,7 @@ const Artworks = ({ loaderData }: Route.ComponentProps) => {
     }));
   };
 
-  const { lastElementRef } = useInfiniteScroll(
+  const { lastElementRef, isLoading } = useInfiniteScroll(
     loadMore,
     artworks.pageInfo.hasNextPage
   );
@@ -289,25 +291,58 @@ const Artworks = ({ loaderData }: Route.ComponentProps) => {
           </h2>
         </div>
       ) : (
-        <div className="w-full max-w-[1400px] grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-          {createMasonryGridColumns(artworksEdges, numberOfColumns).map(
-            (column, index) => (
-              <div key={index} className="flex flex-col gap-4">
-                {column.map((artworkEdge) => {
-                  const artwork = artworkEdge.node;
-                  if (artworkEdge.cursor === artworks.pageInfo.endCursor) {
-                    return (
-                      <div key={artwork.id} ref={lastElementRef}>
-                        <ArtCard key={artwork.id} artwork={artwork} />
-                      </div>
-                    );
-                  }
-                  return <ArtCard key={artwork.id} artwork={artwork} />;
-                })}
-              </div>
-            )
-          )}
-        </div>
+        <>
+          <div className="w-full max-w-[1400px] grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+            {createMasonryGridColumns(artworksEdges, numberOfColumns).map(
+              (column, index) => (
+                <div key={index} className="flex flex-col gap-4">
+                  {column.map((artworkEdge) => {
+                    const artwork = artworkEdge.node;
+                    if (artworkEdge.cursor === artworks.pageInfo.endCursor) {
+                      return (
+                        <div key={artwork.id} ref={lastElementRef}>
+                          <ArtCard key={artwork.id} artwork={artwork} />
+                        </div>
+                      );
+                    }
+                    return <ArtCard key={artwork.id} artwork={artwork} />;
+                  })}
+                </div>
+              )
+            )}
+          </div>
+          <AnimatePresence>
+            {isLoading ? (
+              <motion.div
+                key="load-more-artworks"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="mt-8 flex justify-center items-center"
+              >
+                <Loading
+                  iconSize="w-6 h-6 md:w-8 md:h-8 xl:w-10 xl:h-10"
+                  loadingText="Loading More Art..."
+                  fontSize="text-sm"
+                />
+              </motion.div>
+            ) : (
+              !artworks.pageInfo.hasNextPage && (
+                <motion.div
+                  key="no-more-artworks-available"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="mt-8 flex justify-center items-center"
+                >
+                  <p className="text-slate-700 dark:text-slate-300 text-sm font-medium">
+                    No more artworks available.
+                  </p>
+                </motion.div>
+              )
+            )}
+          </AnimatePresence>
+        </>
       )}
     </div>
   );
