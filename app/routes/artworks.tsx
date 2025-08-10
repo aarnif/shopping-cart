@@ -4,6 +4,7 @@ import type {
   ArtworkEdge,
   ArtworkOverview,
 } from "../types";
+import { Sort } from "../types";
 import { allArtworks } from "../services/artworkService";
 import StarRating from "../components/StarRating";
 import Loading from "../components/Loading";
@@ -13,7 +14,7 @@ import useInfiniteScroll from "../hooks/useInfiniteScroll";
 import { AnimatePresence, motion } from "framer-motion";
 import { Form, useNavigation, useSubmit, useNavigate } from "react-router";
 import { useState, useEffect } from "react";
-import { IoSearch, IoCloseSharp } from "react-icons/io5";
+import { IoSearch, IoCloseSharp, IoChevronDown } from "react-icons/io5";
 import { HiArrowPath } from "react-icons/hi2";
 
 const ARTWORKS_PAGE_SIZE = 20;
@@ -21,8 +22,10 @@ const ARTWORKS_PAGE_SIZE = 20;
 export const loader = async ({ request }: Route.LoaderArgs) => {
   const url = new URL(request.url);
   const q = url.searchParams.get("q");
+  const sort = (url.searchParams.get("sort") as Sort) || Sort.Relevance;
   const artworksConnection = await allArtworks({
     searchTerm: q ?? "",
+    sort: sort,
     page: 1,
     limit: ARTWORKS_PAGE_SIZE,
   });
@@ -86,6 +89,24 @@ export const SearchForm = ({ q }: { q: string | null }) => {
     </div>
   );
 
+  const sortField = (
+    <label className="relative flex items-center gap-2 font-bold text-slate-900 dark:text-slate-100">
+      Sort By
+      <select
+        name="sort"
+        className="bg-white dark:bg-slate-800 placeholder:text-slate-500 shadow hover:shadow-md rounded-full pl-3 pr-8 py-2 appearance-none focus:to-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 transition-all duration-300 ease-in-out"
+        defaultValue={Sort.Relevance}
+      >
+        {Object.values(Sort).map((sortOption) => (
+          <option key={sortOption} value={sortOption}>
+            {sortOption}
+          </option>
+        ))}
+      </select>
+      <IoChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-900 dark:text-slate-100" />
+    </label>
+  );
+
   const mobileView = (
     <Form
       className="w-full max-w-[1400px]"
@@ -96,7 +117,10 @@ export const SearchForm = ({ q }: { q: string | null }) => {
         data-testid="search-form-mobile-view"
         className="flex flex-col gap-4 md:hidden"
       >
-        <div className="flex justify-between items-center gap-2">{title}</div>
+        <div className="flex justify-between items-center gap-2">
+          {title}
+          {sortField}
+        </div>
         {searchField}
       </div>
     </Form>
@@ -115,6 +139,7 @@ export const SearchForm = ({ q }: { q: string | null }) => {
         {title}
         <div className="flex-grow flex gap-4 items-center max-w-[600px]">
           {searchField}
+          {sortField}
         </div>
       </div>
     </Form>
