@@ -66,6 +66,29 @@ const calculateHeightToWidthRatioFromImage = async (
   }
 };
 
+const seededRandom = (seed: number): number => {
+  const x = Math.sin(seed) * 10000;
+  return x - Math.floor(x);
+};
+
+const generatePrice = (artworkId: number): number => {
+  const random = seededRandom(artworkId);
+  // Generate prices between 50 and 500
+  return Math.floor(random * 450 + 50);
+};
+
+const generateRating = (artworkId: number): number => {
+  const random = seededRandom(artworkId + 1000);
+  // Generate ratings between 3.0 and 5.0
+  return Math.floor((random * 2 + 3) * 10) / 10;
+};
+
+const generateReviewsCount = (artworkId: number): number => {
+  const random = seededRandom(artworkId + 2000);
+  // Generate review counts between 5 and 55
+  return Math.floor(random * 50 + 5);
+};
+
 export const featuredArtworks = async (): Promise<FeaturedArtwork[]> => {
   const artworks = await fetchArtworks<FeaturedArtworkApiResponse>({
     limit: 100,
@@ -89,9 +112,9 @@ export const featuredArtworks = async (): Promise<FeaturedArtwork[]> => {
     artist: artwork.artist_title,
     image: buildImageUrl(artworks.config.iiif_url, artwork.image_id),
     description: artwork.description,
-    averageRating: 0,
-    startingPrice: 100,
-    reviewsCount: 0,
+    averageRating: generateRating(artwork.id),
+    startingPrice: generatePrice(artwork.id),
+    reviewsCount: generateReviewsCount(artwork.id),
   }));
 };
 
@@ -147,8 +170,8 @@ export const allArtworks = async ({
           artist: artwork.artist_title,
           image: imageUrl,
           heightToWidthRatio,
-          averageRating: 0,
-          startingPrice: 100,
+          averageRating: generateRating(artwork.id),
+          startingPrice: generatePrice(artwork.id),
         },
       };
     }
