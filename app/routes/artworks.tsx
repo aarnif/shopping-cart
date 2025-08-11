@@ -17,7 +17,7 @@ import { useState, useEffect } from "react";
 import { IoSearch, IoCloseSharp, IoChevronDown } from "react-icons/io5";
 import { HiArrowPath } from "react-icons/hi2";
 
-const ARTWORKS_PAGE_SIZE = 20;
+const ARTWORKS_PAGE_SIZE = 30;
 
 export const loader = async ({ request }: Route.LoaderArgs) => {
   const url = new URL(request.url);
@@ -26,7 +26,7 @@ export const loader = async ({ request }: Route.LoaderArgs) => {
   const artworksConnection = await allArtworks({
     searchTerm: q ?? "",
     sort: sort,
-    page: 1,
+    page: 0,
     limit: ARTWORKS_PAGE_SIZE,
   });
   return { artworksConnection, q };
@@ -180,7 +180,7 @@ const ArtCard = ({ artwork }: { artwork: ArtworkOverview }) => {
 
   const ArtWorkImage = (
     <img
-      src={image}
+      src={image.uri}
       alt={`${title} by ${artist}`}
       className="h-full w-full object-cover"
     />
@@ -241,7 +241,6 @@ const ArtCard = ({ artwork }: { artwork: ArtworkOverview }) => {
 
 const Artworks = ({ loaderData }: Route.ComponentProps) => {
   const { artworksConnection, q } = loaderData;
-  console.log("artworks length:", artworksConnection.edges.length);
   const [artworks, setArtworks] = useState<ArtworksConnection>(
     artworksConnection ?? {}
   );

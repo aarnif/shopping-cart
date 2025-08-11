@@ -1,58 +1,37 @@
-export interface BaseArtworkApiData {
-  id: number;
-  title: string;
-  artist_title: string;
-  image_id: string;
-  artwork_type_title: string;
+interface Size {
+  width: number;
+  height: number;
+  price: number;
 }
 
-export interface FeaturedArtworkApiData extends BaseArtworkApiData {
+interface Review {
+  name: string;
+  date: string;
+  rating: number;
+  text: string;
+}
+
+export interface Artwork {
+  id: number;
+  title: string | null;
+  artist: string | null;
+  image: {
+    uri: string;
+    height: number;
+    width: number;
+  };
   description: string | null;
+  sizes: Size[];
+  reviews: Review[];
 }
 
-interface BaseArtworkSearchApiResponse {
-  info: {
-    license_text: string;
-    license_links: string[];
-    version: string;
-  };
-  config: {
-    iiif_url: string;
-    website_url: string;
-  };
-  pagination: {
-    total: number;
-    limit: number;
-    offset: number;
-    total_pages: number;
-    current_page: number;
-  };
-}
-
-export interface FeaturedArtworkApiResponse
-  extends BaseArtworkSearchApiResponse {
-  data: FeaturedArtworkApiData[];
-}
-
-export interface AllArtworkApiResponse extends BaseArtworkSearchApiResponse {
-  data: BaseArtworkApiData[];
-}
-
-interface BaseArtwork {
-  id: number;
-  title: string;
-  artist: string;
-  image: string;
-  averageRating: number;
+export interface FeaturedArtwork extends Artwork {
   startingPrice: number;
-}
-
-export interface FeaturedArtwork extends BaseArtwork {
-  description: string | null;
+  averageRating: number;
   reviewsCount: number;
 }
 
-export interface ArtworkOverview extends BaseArtwork {
+export interface ArtworkOverview extends FeaturedArtwork {
   heightToWidthRatio: number;
 }
 
@@ -76,6 +55,7 @@ export interface ArtworksConnection {
 
 export enum Sort {
   Artist = "Artist",
-  Relevance = "Relevance",
+  Rating = "Rating",
   Title = "Title",
+  Relevance = "Relevance",
 }

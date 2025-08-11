@@ -1,127 +1,104 @@
-import axios from "axios";
 import type {
-  FeaturedArtworkApiResponse,
-  AllArtworkApiResponse,
-  FeaturedArtworkApiData,
-  BaseArtworkApiData,
   FeaturedArtwork,
   ArtworksConnection,
+  Artwork,
+  ArtworkOverview,
 } from "../types";
 import { Sort } from "../types";
+import { data } from "../data";
 
-const fetchArtworks = async <T>(searchParams: {
-  q?: string;
-  sort?: string[];
-  limit?: number;
-  page?: number;
-  fields: string[];
-}) => {
-  const { q, limit = 30, page = 1, fields, sort } = searchParams;
+// Created with GitHub Copilot (Claude Sonnet 4)
+const calculateRelevanceScore = (
+  artwork: Artwork,
+  searchTerm: string
+): number => {
+  const searchLower = searchTerm.toLowerCase();
+  const title = artwork.title?.toLowerCase() || "";
+  const artist = artwork.artist?.toLowerCase() || "";
+  const description = artwork.description?.toLowerCase() || "";
 
-  const response = await axios.post<T>(
-    `https://api.artic.edu/api/v1/artworks/search?limit=${limit}&page=${page}`,
-    {
-      ...(q && { q }),
-      query: {
-        terms: {
-          "artwork_type_title.keyword": ["Painting", "Drawing and Watercolor"],
-        },
-      },
-      sort: sort,
-      fields,
-    },
-    {
-      headers: { "Content-Type": "application/json" },
-    }
-  );
+  let score = 0;
 
-  return response.data;
-};
+  // Exact matches (highest weight)
+  if (title === searchLower) score += 100;
+  if (artist === searchLower) score += 90;
 
-const buildImageUrl = (baseUrl: string, imageId: string): string => {
-  return `${baseUrl}/${imageId}/full/843,/0/default.jpg`;
-};
+  // Start of field matches (high weight)
+  if (title.startsWith(searchLower)) score += 50;
+  if (artist.startsWith(searchLower)) score += 45;
+  if (description.startsWith(searchLower)) score += 20;
 
-const getImageDimensions = (
-  src: string
-): Promise<{ width: number; height: number }> =>
-  new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => {
-      resolve({ width: img.width, height: img.height });
-    };
-    img.onerror = reject;
-    img.src = src;
+  // Word boundary matches (medium-high weight)
+  const titleWords = title.split(/\s+/);
+  const artistWords = artist.split(/\s+/);
+  const descriptionWords = description.split(/\s+/);
+
+  titleWords.forEach((word) => {
+    if (word === searchLower) score += 40;
+    else if (word.startsWith(searchLower)) score += 25;
   });
 
-const calculateHeightToWidthRatioFromImage = async (
-  imageSrc: string
-): Promise<number> => {
-  try {
-    const { width, height } = await getImageDimensions(imageSrc);
-    return height / width;
-  } catch (error) {
-    console.log("Error fetching image dimensions:", error);
-    return 1;
+  artistWords.forEach((word) => {
+    if (word === searchLower) score += 35;
+    else if (word.startsWith(searchLower)) score += 20;
+  });
+
+  descriptionWords.forEach((word) => {
+    if (word === searchLower) score += 15;
+    else if (word.startsWith(searchLower)) score += 8;
+  });
+
+  // Contains matches (lower weight)
+  if (title.includes(searchLower) && !title.startsWith(searchLower))
+    score += 15;
+  if (artist.includes(searchLower) && !artist.startsWith(searchLower))
+    score += 12;
+  if (description.includes(searchLower) && !description.startsWith(searchLower))
+    score += 5;
+
+  // Bonus for shorter fields (more precise matches)
+  if (title.includes(searchLower)) {
+    score += Math.max(0, 20 - title.length / 5);
   }
+  if (artist.includes(searchLower)) {
+    score += Math.max(0, 15 - artist.length / 5);
+  }
+
+  return score;
 };
 
-const seededRandom = (seed: number): number => {
-  const x = Math.sin(seed) * 10000;
-  return x - Math.floor(x);
-};
+export const featuredArtworks = (): Promise<FeaturedArtwork[]> => {
+  return new Promise((resolve) => {
+    setTimeout(
+      () => {
+        // Currently featured artworks are just random selection of ten artworks from the data
+        const shuffled = [...data].sort(() => 0.5 - Math.random());
+        const selectedArtworks = shuffled.slice(0, 10);
 
-const generatePrice = (artworkId: number): number => {
-  const random = seededRandom(artworkId);
-  // Generate prices between 50 and 500
-  return Math.floor(random * 450 + 50);
-};
+        const result = selectedArtworks.map((artwork: Artwork) => ({
+          ...artwork,
+          startingPrice: artwork.sizes[0].price,
+          averageRating:
+            artwork.reviews.length > 0
+              ? artwork.reviews.reduce(
+                  (acc, review) => acc + review.rating,
+                  0
+                ) / artwork.reviews.length
+              : 0,
+          reviewsCount: artwork.reviews.length,
+        }));
 
-const generateRating = (artworkId: number): number => {
-  const random = seededRandom(artworkId + 1000);
-  // Generate ratings between 3.0 and 5.0
-  return Math.floor((random * 2 + 3) * 10) / 10;
-};
-
-const generateReviewsCount = (artworkId: number): number => {
-  const random = seededRandom(artworkId + 2000);
-  // Generate review counts between 5 and 55
-  return Math.floor(random * 50 + 5);
-};
-
-export const featuredArtworks = async (): Promise<FeaturedArtwork[]> => {
-  const artworks = await fetchArtworks<FeaturedArtworkApiResponse>({
-    limit: 100,
-    fields: [
-      "id",
-      "title",
-      "artist_title",
-      "image_id",
-      "description",
-      "artwork_type_title",
-    ],
+        resolve(result);
+      },
+      300 + Math.random() * 200
+    ); // 300-500ms delay
   });
-
-  // Currently featured artworks are just random selection from the first 100 results
-  const shuffled = artworks.data.sort(() => 0.5 - Math.random());
-  const selectedArtworks = shuffled.slice(0, 10);
-
-  return selectedArtworks.map((artwork: FeaturedArtworkApiData) => ({
-    id: artwork.id,
-    title: artwork.title,
-    artist: artwork.artist_title,
-    image: buildImageUrl(artworks.config.iiif_url, artwork.image_id),
-    description: artwork.description,
-    averageRating: generateRating(artwork.id),
-    startingPrice: generatePrice(artwork.id),
-    reviewsCount: generateReviewsCount(artwork.id),
-  }));
 };
 
-export const allArtworks = async ({
+export const allArtworks = ({
   searchTerm = "",
   sort = Sort.Relevance,
-  page = 1,
+  page = 0,
   limit = 30,
 }: {
   searchTerm?: string;
@@ -129,65 +106,94 @@ export const allArtworks = async ({
   page?: number;
   limit?: number;
 } = {}): Promise<ArtworksConnection> => {
-  let order: string[];
-  switch (sort) {
-    case Sort.Artist:
-      order = ["artist_title.keyword", "_score"];
-      break;
-    case Sort.Relevance:
-      order = ["_score", "id"];
-      break;
-    case Sort.Title:
-      order = ["title.keyword", "_score"];
-      break;
-    default:
-      order = ["id"];
-  }
+  return new Promise((resolve) => {
+    setTimeout(
+      () => {
+        let filteredArtworks: ArtworkOverview[] = [...data].map(
+          (artwork: Artwork) => ({
+            ...artwork,
+            heightToWidthRatio: artwork.image.height / artwork.image.width,
+            startingPrice: artwork.sizes[0].price,
+            averageRating:
+              artwork.reviews.length > 0
+                ? artwork.reviews.reduce(
+                    (acc, review) => acc + review.rating,
+                    0
+                  ) / artwork.reviews.length
+                : 0,
+            reviewsCount: artwork.reviews.length,
+          })
+        );
 
-  const artworks = await fetchArtworks<AllArtworkApiResponse>({
-    q: searchTerm,
-    sort: order,
-    page,
-    limit,
-    fields: ["id", "title", "artist_title", "image_id", "artwork_type_title"],
+        if (searchTerm) {
+          const artworksWithScores = filteredArtworks
+            .map((artwork) => ({
+              ...artwork,
+              relevanceScore: calculateRelevanceScore(artwork, searchTerm),
+            }))
+            .filter((artwork) => artwork.relevanceScore > 0);
+
+          filteredArtworks = artworksWithScores;
+        }
+
+        switch (sort) {
+          case Sort.Artist:
+            filteredArtworks = filteredArtworks.sort((a, b) => {
+              const artistA = a.artist || "";
+              const artistB = b.artist || "";
+              return artistA.localeCompare(artistB);
+            });
+            break;
+          case Sort.Rating:
+            filteredArtworks = filteredArtworks.sort((a, b) => {
+              const ratingA = a.averageRating || 0;
+              const ratingB = b.averageRating || 0;
+              return ratingB - ratingA;
+            });
+            break;
+          case Sort.Title:
+            filteredArtworks = filteredArtworks.sort((a, b) => {
+              const titleA = a.title || "";
+              const titleB = b.title || "";
+              return titleA.localeCompare(titleB);
+            });
+            break;
+          case Sort.Relevance:
+            if (searchTerm) {
+              filteredArtworks = filteredArtworks.sort((a, b) => {
+                const scoreA = (a as any).relevanceScore || 0;
+                const scoreB = (b as any).relevanceScore || 0;
+                return scoreB - scoreA;
+              });
+            }
+            break;
+        }
+
+        const offset = page * limit;
+        const paginatedArtworks = filteredArtworks.slice(
+          offset,
+          offset + limit
+        );
+
+        const result = {
+          totalCount: filteredArtworks.length,
+          edges: paginatedArtworks.map(
+            (artwork: ArtworkOverview, index: number) => ({
+              cursor: offset + index,
+              node: artwork,
+            })
+          ),
+          pageInfo: {
+            startCursor: offset,
+            endCursor: offset + paginatedArtworks.length - 1,
+            currentPage: page,
+            hasNextPage: offset + limit < filteredArtworks.length,
+          },
+        };
+
+        resolve(result);
+      },
+      400 + Math.random() * 300
+    ); // 400-700ms delay
   });
-
-  const artworkPromises = artworks.data.map(
-    async (artwork: BaseArtworkApiData, index: number) => {
-      const imageUrl = buildImageUrl(
-        artworks.config.iiif_url,
-        artwork.image_id
-      );
-
-      let heightToWidthRatio: number =
-        await calculateHeightToWidthRatioFromImage(imageUrl);
-
-      return {
-        cursor: artworks.pagination.offset + index + 1,
-        node: {
-          id: artwork.id,
-          title: artwork.title,
-          artist: artwork.artist_title,
-          image: imageUrl,
-          heightToWidthRatio,
-          averageRating: generateRating(artwork.id),
-          startingPrice: generatePrice(artwork.id),
-        },
-      };
-    }
-  );
-
-  const edges = await Promise.all(artworkPromises);
-
-  return {
-    totalCount: artworks.pagination.total,
-    edges,
-    pageInfo: {
-      startCursor: artworks.pagination.offset + 1,
-      endCursor: artworks.pagination.offset + artworks.data.length,
-      currentPage: artworks.pagination.current_page,
-      hasNextPage:
-        artworks.pagination.current_page < artworks.pagination.total_pages,
-    },
-  };
 };

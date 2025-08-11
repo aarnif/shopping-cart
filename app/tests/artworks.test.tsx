@@ -4,6 +4,7 @@ import { createRoutesStub } from "react-router";
 import type { Route } from "../routes/+types/artworks";
 import Artworks, { loader, SearchForm } from "../routes/artworks";
 import type { ArtworksConnection } from "../types";
+import { Sort } from "../types";
 import { allArtworksMockData } from "./mockData";
 
 vi.mock("../services/artworkService", () => ({
@@ -47,8 +48,9 @@ describe("Artworks Route", () => {
 
       expect(allArtworks).toHaveBeenCalledWith({
         searchTerm: "",
-        page: 1,
-        limit: 20,
+        sort: Sort.Relevance,
+        page: 0,
+        limit: 30,
       });
       expect(result).toEqual({
         artworksConnection: allArtworksMockData,
