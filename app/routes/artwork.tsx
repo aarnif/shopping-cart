@@ -105,13 +105,16 @@ const Artwork = ({ loaderData }: Route.ComponentProps) => {
             </h3>
           </div>
 
-          <p
-            data-testid="art-work-description"
-            className="text-slate-700 dark:text-slate-300 text-base"
-            dangerouslySetInnerHTML={{
-              __html: description || "No description available.",
-            }}
-          />
+          {description ? (
+            <div
+              className="px-4 flex-grow text-slate-700 dark:text-gray-200 text-sm md:text-base"
+              dangerouslySetInnerHTML={{ __html: description }}
+            />
+          ) : (
+            <p className="px-4 flex-grow text-slate-500 dark:text-gray-400 text-sm md:text-base italic">
+              No description available
+            </p>
+          )}
 
           <fetcher.Form method="post" className="flex flex-col gap-4">
             <input type="hidden" name="title" value={title || "Untitled"} />
