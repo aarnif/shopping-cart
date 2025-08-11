@@ -1,5 +1,6 @@
 import { describe, test, expect, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { createRoutesStub } from "react-router";
 import type { Route } from "../routes/+types/artwork";
 import Artwork, { loader } from "../routes/artwork";
@@ -77,6 +78,21 @@ describe("Artwork Route", () => {
         ).toBeInTheDocument();
 
         expect(screen.getByTestId("art-work-description")).toBeInTheDocument();
+      });
+    });
+
+    test("displays full screen view, when image is clicked", async () => {
+      const user = userEvent.setup();
+      const Stub = createArtworkStub();
+
+      render(<Stub initialEntries={["/artworks/129884"]} />);
+      await waitFor(async () => {
+        await user.click(screen.getByTestId("fullscreen-view-button"));
+
+        expect(screen.getByTestId("fullscreen-image")).toHaveAttribute(
+          "src",
+          artworkMockData.image.uri
+        );
       });
     });
   });

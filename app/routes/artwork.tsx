@@ -1,6 +1,8 @@
 import type { Route } from "./+types/artwork";
 import { findArtworkById } from "../services/artworkService";
 
+import { useState } from "react";
+
 export const loader = async ({ params }: Route.LoaderArgs) => {
   const artwork = await findArtworkById(Number(params.id));
   if (!artwork) {
@@ -11,9 +13,36 @@ export const loader = async ({ params }: Route.LoaderArgs) => {
   return { artwork };
 };
 
+const FullScreenImageView = ({
+  fullScreenImageUri,
+  setShowImageView,
+}: {
+  fullScreenImageUri: string;
+  setShowImageView: (show: boolean) => void;
+}) => {
+  return (
+    <button
+      data-testid="full-screen-image-view"
+      className="fixed inset-0 flex justify-center items-center bg-black/50 z-10 animate-fade-in"
+      onClick={() => setShowImageView(false)}
+    >
+      <div className="p-16 w-full h-full flex justify-center items-center">
+        <img
+          data-testid="fullscreen-image"
+          src={fullScreenImageUri}
+          alt="Full screen image"
+          className="max-h-full max-w-full object-contain"
+        />
+      </div>
+    </button>
+  );
+};
+
 const Artwork = ({ loaderData }: Route.ComponentProps) => {
   const { artwork } = loaderData;
   const { id, title, artist, image, description } = artwork;
+
+  const [showImageView, setShowImageView] = useState(false);
   return (
     <div
       data-testid={`artwork-${id}`}
@@ -23,7 +52,7 @@ const Artwork = ({ loaderData }: Route.ComponentProps) => {
         <button
           data-testid="fullscreen-view-button"
           className="flex justify-center cursor-pointer"
-          onClick={() => console.log("Fullscreen view clicked")}
+          onClick={() => setShowImageView(true)}
         >
           <img
             src={image.uri}
@@ -54,6 +83,13 @@ const Artwork = ({ loaderData }: Route.ComponentProps) => {
           />
         </div>
       </div>
+
+      {showImageView && (
+        <FullScreenImageView
+          fullScreenImageUri={image.uri}
+          setShowImageView={setShowImageView}
+        />
+      )}
     </div>
   );
 };
