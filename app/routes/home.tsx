@@ -63,7 +63,7 @@ const ArtCard = ({ artwork }: { artwork: FeaturedArtwork }) => {
     >
       <div className="md:shrink-0">
         <img
-          src={image}
+          src={image.uri}
           alt={`${title} by ${artist}`}
           className="h-60 w-full object-cover md:h-full md:w-96 lg:w-132"
         />
@@ -176,7 +176,6 @@ const DesktopContent = ({
 
 const Home = ({ loaderData }: Route.ComponentProps) => {
   const { featuredArt } = loaderData;
-  console.log("Featured Artworks length:", featuredArt.length);
   return (
     <div data-testid="home">
       <MobileAndTabletContent featuredArt={featuredArt} />

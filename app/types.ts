@@ -1,39 +1,64 @@
-export interface FeaturedArtworkApiData {
-  id: number;
-  title: string;
-  artist_title: string;
-  image_id: string;
-  description: string | null;
-  artwork_type_title: string;
+interface Size {
+  width: number;
+  height: number;
+  price: number;
 }
 
-export interface ArtworkSearchApiResponse {
-  data: FeaturedArtworkApiData[];
-  info: {
-    license_text: string;
-    license_links: string[];
-    version: string;
-  };
-  config: {
-    iiif_url: string;
-    website_url: string;
-  };
-  pagination: {
-    total: number;
-    limit: number;
-    offset: number;
-    total_pages: number;
-    current_page: number;
-  };
+interface Review {
+  name: string;
+  date: string;
+  rating: number;
+  text: string;
 }
 
-export interface FeaturedArtwork {
+export interface Artwork {
   id: number;
-  title: string;
-  artist: string;
-  image: string;
+  title: string | null;
+  artist: string | null;
+  image: {
+    uri: string;
+    height: number;
+    width: number;
+  };
   description: string | null;
-  averageRating: number;
+  sizes: Size[];
+  reviews: Review[];
+}
+
+export interface FeaturedArtwork extends Artwork {
   startingPrice: number;
+  averageRating: number;
   reviewsCount: number;
+}
+
+export interface ArtworkOverview extends FeaturedArtwork {
+  relevanceScore: number;
+  heightToWidthRatio: number;
+}
+
+export interface ArtworkEdge {
+  cursor: number;
+  node: ArtworkOverview;
+}
+
+interface PageInfo {
+  startCursor: number;
+  endCursor: number;
+  currentPage: number;
+  hasNextPage: boolean;
+}
+
+export interface ArtworksConnection {
+  totalCount: number;
+  edges: ArtworkEdge[];
+  pageInfo: PageInfo;
+}
+
+export enum Sort {
+  Artist = "Artist",
+  Rating = "Rating",
+  Title = "Title",
+  Relevance = "Relevance",
+  PriceAsc = "Price: Low to High",
+  PriceDesc = "Price: High to Low",
 }
