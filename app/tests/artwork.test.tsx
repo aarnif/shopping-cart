@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { useNavigate } from "react-router";
 import { createRoutesStub } from "react-router";
 import { URLSearchParams } from "node:url";
+import type { Artwork as ArtworkType } from "../types";
 import type { Route } from "../routes/+types/artwork";
 import Artwork, { loader, action } from "../routes/artwork";
 import { artworkMockData, newItemMockData } from "./mockData";
@@ -26,7 +27,7 @@ vi.mock("react-router", async () => {
 
 vi.stubGlobal("URLSearchParams", URLSearchParams);
 
-const createArtworkStub = () =>
+const createArtworkStub = (artworkMockData: ArtworkType) =>
   createRoutesStub([
     {
       path: "/artworks/:id",
@@ -116,7 +117,7 @@ describe("Artwork Route", () => {
 
   describe("<Artwork />", () => {
     test("renders route", async () => {
-      const Stub = createArtworkStub();
+      const Stub = createArtworkStub(artworkMockData);
 
       render(<Stub initialEntries={["/artworks/129884"]} />);
 
@@ -133,9 +134,24 @@ describe("Artwork Route", () => {
       });
     });
 
+    test("displays 'no description' when artwork has no description", async () => {
+      const Stub = createArtworkStub({
+        ...artworkMockData,
+        description: null,
+      });
+
+      render(<Stub initialEntries={["/artworks/129884"]} />);
+
+      await waitFor(() => {
+        expect(
+          screen.getByText("No description available")
+        ).toBeInTheDocument();
+      });
+    });
+
     test("displays full screen view, when image is clicked", async () => {
       const user = userEvent.setup();
-      const Stub = createArtworkStub();
+      const Stub = createArtworkStub(artworkMockData);
 
       render(<Stub initialEntries={["/artworks/129884"]} />);
       await waitFor(async () => {
@@ -149,7 +165,7 @@ describe("Artwork Route", () => {
     });
 
     test("highlights first size option at page load", async () => {
-      const Stub = createArtworkStub();
+      const Stub = createArtworkStub(artworkMockData);
 
       render(<Stub initialEntries={["/artworks/129884"]} />);
 
@@ -161,7 +177,7 @@ describe("Artwork Route", () => {
 
     test("chooses selected size option", async () => {
       const user = userEvent.setup();
-      const Stub = createArtworkStub();
+      const Stub = createArtworkStub(artworkMockData);
 
       render(<Stub initialEntries={["/artworks/129884"]} />);
 
@@ -181,7 +197,7 @@ describe("Artwork Route", () => {
       const navigate = vi.fn();
       vi.mocked(useNavigate).mockReturnValue(navigate);
 
-      const Stub = createArtworkStub();
+      const Stub = createArtworkStub(artworkMockData);
       render(<Stub initialEntries={["/artworks/129884"]} />);
 
       await waitFor(async () => {
@@ -192,7 +208,7 @@ describe("Artwork Route", () => {
 
     test("displays latest item modal, when item is added to cart", async () => {
       const user = userEvent.setup();
-      const Stub = createArtworkStub();
+      const Stub = createArtworkStub(artworkMockData);
 
       render(<Stub initialEntries={["/artworks/129884"]} />);
 
@@ -205,7 +221,7 @@ describe("Artwork Route", () => {
 
     test("closes latest item modal on close button click", async () => {
       const user = userEvent.setup();
-      const Stub = createArtworkStub();
+      const Stub = createArtworkStub(artworkMockData);
 
       render(<Stub initialEntries={["/artworks/129884"]} />);
 
@@ -228,7 +244,7 @@ describe("Artwork Route", () => {
       const navigate = vi.fn();
       vi.mocked(useNavigate).mockReturnValue(navigate);
 
-      const Stub = createArtworkStub();
+      const Stub = createArtworkStub(artworkMockData);
       render(<Stub initialEntries={["/artworks/129884"]} />);
 
       await waitFor(async () => {
