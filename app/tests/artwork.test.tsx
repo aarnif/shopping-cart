@@ -1,14 +1,27 @@
 import { describe, test, expect, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useNavigate } from "react-router";
 import { createRoutesStub } from "react-router";
 import type { Route } from "../routes/+types/artwork";
-import Artwork, { loader } from "../routes/artwork";
-import { artworkMockData } from "./mockData";
+import Artwork, { loader, action } from "../routes/artwork";
+import { artworkMockData, newItemMockData } from "./mockData";
 
 vi.mock("../services/artworkService", () => ({
   findArtworkById: vi.fn(),
 }));
+
+vi.mock("../services/cartService", () => ({
+  addToCart: vi.fn(),
+}));
+
+vi.mock("react-router", async () => {
+  const actual = await vi.importActual("react-router");
+  return {
+    ...actual,
+    useNavigate: vi.fn(),
+  };
+});
 
 const createArtworkStub = () =>
   createRoutesStub([
@@ -62,6 +75,42 @@ describe("Artwork Route", () => {
     });
   });
 
+  describe("action", () => {
+    test("adds item to shopping cart", async () => {
+      const { addToCart } = await import("../services/cartService");
+
+      const formData = new FormData();
+      formData.append("id", newItemMockData.id);
+      formData.append("title", newItemMockData.title);
+      formData.append("artist", newItemMockData.artist);
+      formData.append("image", JSON.stringify(newItemMockData.image));
+      formData.append("size", JSON.stringify(newItemMockData.size));
+      formData.append("quantity", String(newItemMockData.quantity));
+
+      vi.mocked(addToCart).mockResolvedValue([newItemMockData]);
+
+      const mockRequest = {
+        formData: vi.fn().mockResolvedValue(formData),
+      } as unknown as Request;
+
+      const result = await action({
+        params: { id: "1" },
+        request: mockRequest,
+      } as Route.ActionArgs);
+
+      expect(addToCart).toHaveBeenCalledWith(
+        expect.objectContaining({
+          title: newItemMockData.title,
+          artist: newItemMockData.artist,
+          image: newItemMockData.image,
+          size: newItemMockData.size,
+          quantity: 1,
+        })
+      );
+      expect(result).toEqual([newItemMockData]);
+    });
+  });
+
   describe("<Artwork />", () => {
     test("renders route", async () => {
       const Stub = createArtworkStub();
@@ -93,6 +142,48 @@ describe("Artwork Route", () => {
           "src",
           artworkMockData.image.uri
         );
+      });
+    });
+
+    test("highlights first size option at page load", async () => {
+      const Stub = createArtworkStub();
+
+      render(<Stub initialEntries={["/artworks/129884"]} />);
+
+      await waitFor(() => {
+        const sizeOption = screen.getAllByTestId("size-option");
+        expect(sizeOption[0]).toHaveAttribute("id", "selected-size");
+      });
+    });
+
+    test("chooses selected size option", async () => {
+      const user = userEvent.setup();
+      const Stub = createArtworkStub();
+
+      render(<Stub initialEntries={["/artworks/129884"]} />);
+
+      await waitFor(async () => {
+        const sizeOption = screen.getAllByTestId("size-option");
+        await user.click(sizeOption[1]);
+        expect(sizeOption[0]).not.toHaveAttribute("id", "selected-size");
+        expect(sizeOption[1]).toHaveAttribute("id", "selected-size");
+        expect(screen.getByTestId("artwork-price")).toHaveTextContent(
+          `${artworkMockData.sizes[1].price} €`
+        );
+      });
+    });
+
+    test("navigates back to artworks page on back button click", async () => {
+      const user = userEvent.setup();
+      const navigate = vi.fn();
+      vi.mocked(useNavigate).mockReturnValue(navigate);
+
+      const Stub = createArtworkStub();
+      render(<Stub initialEntries={["/artworks/1"]} />);
+
+      await waitFor(async () => {
+        await user.click(screen.getByTestId("back-button"));
+        expect(navigate).toHaveBeenCalledWith("/artworks");
       });
     });
   });

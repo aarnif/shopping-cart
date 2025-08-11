@@ -1,4 +1,9 @@
-import type { FeaturedArtwork, ArtworksConnection, Artwork } from "../types";
+import type {
+  FeaturedArtwork,
+  ArtworksConnection,
+  Artwork,
+  ShoppingCartItem,
+} from "../types";
 
 export const featuredArtworksMockData: FeaturedArtwork[] = [
   {
@@ -3210,4 +3215,21 @@ export const artworkMockData: Artwork = {
       text: "Amazing artwork! It really brightens up the space.",
     },
   ],
+};
+
+export const newItemMockData: ShoppingCartItem = {
+  id: "1",
+  title: "Mock Artwork",
+  artist: "Mock Artist",
+  image: {
+    width: 1024,
+    height: 1792,
+    uri: "https://example.com/mock-artwork.jpg",
+  },
+  size: {
+    width: 100,
+    height: 100,
+    price: 1000,
+  },
+  quantity: 1,
 };

@@ -1,16 +1,37 @@
 import type { Route } from "./+types/artwork";
+import type { Size, Image, ShoppingCartItem } from "../types";
 import { findArtworkById } from "../services/artworkService";
+import { addToCart } from "../services/cartService";
 
-import { useState } from "react";
+import { v4 as uuidv4 } from "uuid";
+import { useNavigate, useFetcher } from "react-router";
+import { useState, Fragment } from "react";
 
 export const loader = async ({ params }: Route.LoaderArgs) => {
   const artwork = await findArtworkById(Number(params.id));
   if (!artwork) {
-    // Done same as in the React Router address book tutorial:
+    // Done same as in the React Router address book tutorial: https://reactrouter.com/tutorials/address-book#throwing-responses
     // eslint-disable-next-line @typescript-eslint/only-throw-error
     throw new Response("Not Found", { status: 404 });
   }
   return { artwork };
+};
+
+export const action = async ({ request }: Route.ActionArgs) => {
+  const formData = await request.formData();
+  const imageValue = formData.get("image");
+  const sizeValue = formData.get("size");
+
+  const newItem: ShoppingCartItem = {
+    id: uuidv4(),
+    title: formData.get("title") as string,
+    artist: formData.get("artist") as string,
+    image: JSON.parse(imageValue as string) as Image,
+    size: JSON.parse(sizeValue as string) as Size,
+    quantity: Number(formData.get("quantity")),
+  };
+
+  return addToCart(newItem);
 };
 
 const FullScreenImageView = ({
@@ -40,9 +61,19 @@ const FullScreenImageView = ({
 
 const Artwork = ({ loaderData }: Route.ComponentProps) => {
   const { artwork } = loaderData;
-  const { id, title, artist, image, description } = artwork;
+  const { id, title, artist, image, description, sizes } = artwork;
+
+  const navigate = useNavigate();
+  const fetcher = useFetcher();
 
   const [showImageView, setShowImageView] = useState(false);
+  const [selectedSize, setSelectedSize] = useState<Size>(sizes[0]);
+
+  const selectedSizePrice = sizes.find(
+    (size) =>
+      size.width === selectedSize.width && size.height === selectedSize.height
+  )?.price;
+
   return (
     <div
       data-testid={`artwork-${id}`}
@@ -81,6 +112,75 @@ const Artwork = ({ loaderData }: Route.ComponentProps) => {
               __html: description || "No description available.",
             }}
           />
+
+          <fetcher.Form method="post" className="flex flex-col gap-4">
+            <input type="hidden" name="title" value={title || "Untitled"} />
+            <input
+              type="hidden"
+              name="artist"
+              value={artist || "Unknown Artist"}
+            />
+            <input type="hidden" name="image" value={JSON.stringify(image)} />
+            <input type="hidden" name="quantity" value="1" />
+            <div className="w-full flex flex-wrap gap-2 justify-center items-center">
+              {sizes.map((size) => {
+                const isChecked =
+                  selectedSize.width === size.width &&
+                  selectedSize.height === size.height;
+                return (
+                  <Fragment key={size.width + "x" + size.height}>
+                    <label
+                      id={isChecked ? "selected-size" : ""}
+                      data-testid="size-option"
+                      className={`border border-slate-400 dark:border-slate-500 text-slate-700 dark:text-slate-300 text-xs md:text-sm py-1.5 px-3 rounded-full cursor-pointer transition-all duration-300 ease-in-out flex items-center gap-2
+                      ${
+                        isChecked
+                          ? "bg-slate-200 dark:bg-slate-600 border-slate-700 dark:border-slate-400"
+                          : "hover:bg-slate-200 dark:hover:bg-slate-700 active:border-slate-700 dark:active:border-slate-400"
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="size"
+                        value={JSON.stringify(size)}
+                        checked={isChecked}
+                        onChange={() => setSelectedSize(size)}
+                        className="sr-only"
+                      />
+                      {`${size.width} x ${size.height} cm`}
+                    </label>
+                  </Fragment>
+                );
+              })}
+            </div>
+
+            <h3
+              data-testid="artwork-price"
+              key={selectedSizePrice}
+              className="text-slate-700 dark:text-slate-300 text-base text-center font-semibold animate-zoom-in-and-out"
+            >
+              {selectedSize && selectedSizePrice} €
+            </h3>
+
+            <div className="w-full flex flex-col-reverse md:flex-row gap-2 justify-center items-center">
+              <button
+                type="button"
+                data-testid="back-button"
+                className="w-full flex-grow basis-[50%] border border-slate-400 dark:border-slate-500 text-slate-700 dark:text-slate-300 font-semibold text-sm md:text-base xl:text-lg py-2 px-4 rounded-lg cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-700 active:border-slate-500 dark:active:border-slate-400 active:bg-slate-100 dark:active:bg-slate-700 active:inset-shadow-sm transition-all duration-300 ease-in-out"
+                onClick={() => void navigate("/artworks")}
+              >
+                Back
+              </button>
+              <button
+                type="submit"
+                data-testid="add-to-cart-button"
+                className="w-full flex-grow basis-[50%] border bg-slate-800 dark:bg-slate-700 border-slate-800 dark:border-slate-700 text-white font-bold text-sm md:text-base xl:text-lg py-2 px-4 rounded-lg shadow-xl cursor-pointer hover:bg-slate-900 dark:hover:bg-slate-600 hover:border-slate-900 dark:hover:border-slate-600 active:bg-slate-900 dark:active:bg-slate-600 active:border-black dark:active:border-slate-600 active:inset-shadow-sm transition-all duration-300 ease-in-out"
+                onClick={() => console.log("Clicked Add to Cart")}
+              >
+                Add to Cart
+              </button>
+            </div>
+          </fetcher.Form>
         </div>
       </div>
 
