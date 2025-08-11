@@ -68,7 +68,15 @@ describe("Artwork Route", () => {
       render(<Stub initialEntries={["/artworks/129884"]} />);
 
       await waitFor(() => {
-        expect(screen.getByTestId("artwork-129884")).toBeInTheDocument();
+        expect(
+          screen.getByTestId(`artwork-${artworkMockData.id}`)
+        ).toBeInTheDocument();
+        expect(screen.getByTestId("art-work-title")).toBeInTheDocument();
+        expect(
+          screen.getByText(`By ${artworkMockData.artist}`)
+        ).toBeInTheDocument();
+
+        expect(screen.getByTestId("art-work-description")).toBeInTheDocument();
       });
     });
   });
