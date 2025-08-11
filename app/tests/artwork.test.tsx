@@ -3,6 +3,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useNavigate } from "react-router";
 import { createRoutesStub } from "react-router";
+import { URLSearchParams } from "node:url";
 import type { Route } from "../routes/+types/artwork";
 import Artwork, { loader, action } from "../routes/artwork";
 import { artworkMockData, newItemMockData } from "./mockData";
@@ -23,6 +24,8 @@ vi.mock("react-router", async () => {
   };
 });
 
+vi.stubGlobal("URLSearchParams", URLSearchParams);
+
 const createArtworkStub = () =>
   createRoutesStub([
     {
@@ -37,7 +40,7 @@ const createArtworkStub = () =>
       action: () =>
         new Response(null, {
           status: 302,
-          headers: { Location: "/artworks/1" },
+          headers: { Location: "/artworks/129884" },
         }),
     },
   ]);
@@ -121,12 +124,12 @@ describe("Artwork Route", () => {
         expect(
           screen.getByTestId(`artwork-${artworkMockData.id}`)
         ).toBeInTheDocument();
-        expect(screen.getByTestId("art-work-title")).toBeInTheDocument();
+        expect(screen.getByTestId("artwork-title")).toBeInTheDocument();
         expect(
           screen.getByText(`By ${artworkMockData.artist}`)
         ).toBeInTheDocument();
 
-        expect(screen.getByTestId("art-work-description")).toBeInTheDocument();
+        expect(screen.getByTestId("artwork-description")).toBeInTheDocument();
       });
     });
 
@@ -179,12 +182,63 @@ describe("Artwork Route", () => {
       vi.mocked(useNavigate).mockReturnValue(navigate);
 
       const Stub = createArtworkStub();
-      render(<Stub initialEntries={["/artworks/1"]} />);
+      render(<Stub initialEntries={["/artworks/129884"]} />);
 
       await waitFor(async () => {
         await user.click(screen.getByTestId("back-button"));
         expect(navigate).toHaveBeenCalledWith("/artworks");
       });
+    });
+
+    test("displays latest item modal, when item is added to cart", async () => {
+      const user = userEvent.setup();
+      const Stub = createArtworkStub();
+
+      render(<Stub initialEntries={["/artworks/129884"]} />);
+
+      await waitFor(async () => {
+        await user.click(screen.getByTestId("add-to-cart-button"));
+
+        expect(screen.getByTestId("latest-item-modal")).toBeInTheDocument();
+      });
+    });
+
+    test("closes latest item modal on close button click", async () => {
+      const user = userEvent.setup();
+      const Stub = createArtworkStub();
+
+      render(<Stub initialEntries={["/artworks/129884"]} />);
+
+      await waitFor(async () => {
+        await user.click(screen.getByTestId("add-to-cart-button"));
+        expect(screen.getByTestId("latest-item-modal")).toBeInTheDocument();
+      });
+
+      await user.click(screen.getByTestId("continue-shopping-button"));
+
+      await waitFor(() => {
+        expect(
+          screen.queryByTestId("latest-item-modal")
+        ).not.toBeInTheDocument();
+      });
+    });
+
+    test("navigates to cart page when checkout button is clicked", async () => {
+      const user = userEvent.setup();
+      const navigate = vi.fn();
+      vi.mocked(useNavigate).mockReturnValue(navigate);
+
+      const Stub = createArtworkStub();
+      render(<Stub initialEntries={["/artworks/129884"]} />);
+
+      await waitFor(async () => {
+        await user.click(screen.getByTestId("add-to-cart-button"));
+        expect(screen.getByTestId("latest-item-modal")).toBeInTheDocument();
+      });
+
+      await user.click(screen.getByTestId("checkout-button"));
+
+      expect(navigate).toHaveBeenCalledWith("/cart");
     });
   });
 });
