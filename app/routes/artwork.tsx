@@ -1,7 +1,8 @@
 import type { Route } from "./+types/artwork";
-import type { Size, Image, ShoppingCartItem } from "../types";
+import type { Size, Image, Review, ShoppingCartItem } from "../types";
 import { findArtworkById } from "../services/artworkService";
 import { addToCart } from "../services/cartService";
+import StarRating from "../components/StarRating";
 
 import { v4 as uuidv4 } from "uuid";
 import { useNavigate, useFetcher } from "react-router";
@@ -58,6 +59,69 @@ const FullScreenImageView = ({
         />
       </div>
     </button>
+  );
+};
+
+const Review = ({ review }: { review: Review }) => {
+  const { name, date, rating, text } = review;
+
+  return (
+    <div className="flex flex-col sm:flex-row gap-2">
+      <div className="w-full sm:w-auto flex gap-2 sm:gap-4 items-center">
+        <div className="w-10 min-w-10 h-10 md:min-w-12 md:h-12 xl:min-w-14 xl:h-14 bg-slate-300 dark:bg-slate-600 rounded-full"></div>
+        <div className="w-full flex flex-col justify-center sm:gap-1">
+          <div className="min-w-[100px] flex flex-row sm:flex-col justify-between items-center sm:items-start">
+            <h4 className="text-slate-700 dark:text-slate-300 text-xs md:text-sm xl:text-base font-semibold">
+              {name}
+            </h4>
+            <p className="text-slate-600 dark:text-slate-400 text-xs md:text-sm xl:text-base">
+              {date}
+            </p>
+          </div>
+          <StarRating rating={rating} />
+        </div>
+      </div>
+      <p className="text-slate-700 dark:text-slate-300 text-xs md:text-sm xl:text-base">{`"${text}"`}</p>
+    </div>
+  );
+};
+
+const ReviewStatistic = ({ reviews }: { reviews: Review[] }) => {
+  const distribution = [
+    { rating: 1, count: 0 },
+    { rating: 2, count: 0 },
+    { rating: 3, count: 0 },
+    { rating: 4, count: 0 },
+    { rating: 5, count: 0 },
+  ];
+
+  reviews.forEach((review) => {
+    distribution[review.rating - 1].count++;
+  });
+
+  return (
+    <div className="w-full max-w-[500px] flex flex-col justify-center items-center gap-2">
+      {distribution.reverse().map(({ rating, count }) => {
+        const value = Math.round((count / reviews.length) * 100);
+        return (
+          <div key={rating} className="w-full flex items-center gap-4">
+            <StarRating rating={rating} />
+            <div className="w-full relative h-1 rounded-lg overflow-hidden">
+              <div className="absolute w-full h-1 bg-slate-200 dark:bg-slate-500" />
+              <div
+                className="absolute h-1 bg-slate-700 dark:bg-slate-300"
+                style={{
+                  width: `${value}%`,
+                }}
+              />
+            </div>
+            <div className="w-8 text-right text-slate-800 dark:text-slate-100 text-xs md:text-sm xl:text-base">
+              {count}
+            </div>
+          </div>
+        );
+      })}
+    </div>
   );
 };
 
@@ -164,7 +228,7 @@ const LatestItemModal = ({
 
 const Artwork = ({ loaderData }: Route.ComponentProps) => {
   const { artwork } = loaderData;
-  const { id, title, artist, image, description, sizes } = artwork;
+  const { id, title, artist, image, description, sizes, reviews } = artwork;
 
   const navigate = useNavigate();
   const fetcher = useFetcher();
@@ -291,6 +355,20 @@ const Artwork = ({ loaderData }: Route.ComponentProps) => {
               </button>
             </div>
           </fetcher.Form>
+        </div>
+      </div>
+
+      <div className="mt-8 w-full max-w-[1400px] flex flex-col gap-4 animate-fade-from-down">
+        <h2 className="text-slate-700 dark:text-slate-300 text-base md:text-lg font-bold">
+          Customer Reviews ({reviews.length})
+        </h2>
+
+        <ReviewStatistic reviews={reviews} />
+
+        <div className="sm:mt-4 w-full flex flex-col gap-4 sm:gap-6">
+          {reviews.map((review, index) => (
+            <Review key={index} review={review} />
+          ))}
         </div>
       </div>
 

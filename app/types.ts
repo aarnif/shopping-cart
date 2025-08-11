@@ -4,7 +4,7 @@ export interface Size {
   price: number;
 }
 
-interface Review {
+export interface Review {
   name: string;
   date: string;
   rating: number;

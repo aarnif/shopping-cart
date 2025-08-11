@@ -131,6 +131,11 @@ describe("Artwork Route", () => {
         ).toBeInTheDocument();
 
         expect(screen.getByTestId("artwork-description")).toBeInTheDocument();
+        expect(
+          screen.getByText(
+            `Customer Reviews (${artworkMockData.reviews.length})`
+          )
+        ).toBeInTheDocument();
       });
     });
 
