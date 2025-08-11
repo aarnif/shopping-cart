@@ -32,6 +32,7 @@ export interface FeaturedArtwork extends Artwork {
 }
 
 export interface ArtworkOverview extends FeaturedArtwork {
+  relevanceScore: number;
   heightToWidthRatio: number;
 }
 

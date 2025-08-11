@@ -112,6 +112,7 @@ export const allArtworks = ({
         let filteredArtworks: ArtworkOverview[] = [...data].map(
           (artwork: Artwork) => ({
             ...artwork,
+            relevanceScore: 0,
             heightToWidthRatio: artwork.image.height / artwork.image.width,
             startingPrice: artwork.sizes[0].price,
             averageRating:
@@ -161,8 +162,8 @@ export const allArtworks = ({
           case Sort.Relevance:
             if (searchTerm) {
               filteredArtworks = filteredArtworks.sort((a, b) => {
-                const scoreA = (a as any).relevanceScore || 0;
-                const scoreB = (b as any).relevanceScore || 0;
+                const scoreA = a.relevanceScore;
+                const scoreB = b.relevanceScore;
                 return scoreB - scoreA;
               });
             }
