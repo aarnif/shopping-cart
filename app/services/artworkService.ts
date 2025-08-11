@@ -218,3 +218,15 @@ export const allArtworks = ({
     ); // 400-700ms delay
   });
 };
+
+export const findArtworkById = (id: number): Promise<Artwork | null> => {
+  return new Promise((resolve) => {
+    setTimeout(
+      () => {
+        const artwork = data.find((artwork) => artwork.id === id);
+        resolve(artwork || null);
+      },
+      200 + Math.random() * 150
+    ); // 200-350ms delay
+  });
+};

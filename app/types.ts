@@ -1,25 +1,27 @@
-interface Size {
+export interface Size {
   width: number;
   height: number;
   price: number;
 }
 
-interface Review {
+export interface Review {
   name: string;
   date: string;
   rating: number;
   text: string;
 }
 
+export interface Image {
+  uri: string;
+  height: number;
+  width: number;
+}
+
 export interface Artwork {
   id: number;
   title: string | null;
   artist: string | null;
-  image: {
-    uri: string;
-    height: number;
-    width: number;
-  };
+  image: Image;
   description: string | null;
   sizes: Size[];
   reviews: Review[];
@@ -61,4 +63,13 @@ export enum Sort {
   Relevance = "Relevance",
   PriceAsc = "Price: Low to High",
   PriceDesc = "Price: High to Low",
+}
+
+export interface ShoppingCartItem {
+  id: string;
+  title: string;
+  artist: string;
+  image: Image;
+  size: Size;
+  quantity: number;
 }
