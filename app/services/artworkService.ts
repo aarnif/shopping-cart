@@ -142,21 +142,24 @@ export const allArtworks = ({
             filteredArtworks = filteredArtworks.sort((a, b) => {
               const artistA = a.artist || "";
               const artistB = b.artist || "";
-              return artistA.localeCompare(artistB);
+              const artistComparison = artistA.localeCompare(artistB);
+              return artistComparison !== 0 ? artistComparison : a.id - b.id;
             });
             break;
           case Sort.Rating:
             filteredArtworks = filteredArtworks.sort((a, b) => {
               const ratingA = a.averageRating || 0;
               const ratingB = b.averageRating || 0;
-              return ratingB - ratingA;
+              const ratingComparison = ratingB - ratingA;
+              return ratingComparison !== 0 ? ratingComparison : a.id - b.id;
             });
             break;
           case Sort.Title:
             filteredArtworks = filteredArtworks.sort((a, b) => {
               const titleA = a.title || "";
               const titleB = b.title || "";
-              return titleA.localeCompare(titleB);
+              const titleComparison = titleA.localeCompare(titleB);
+              return titleComparison !== 0 ? titleComparison : a.id - b.id;
             });
             break;
           case Sort.Relevance:
@@ -164,7 +167,8 @@ export const allArtworks = ({
               filteredArtworks = filteredArtworks.sort((a, b) => {
                 const scoreA = a.relevanceScore;
                 const scoreB = b.relevanceScore;
-                return scoreB - scoreA;
+                const scoreComparison = scoreB - scoreA;
+                return scoreComparison !== 0 ? scoreComparison : a.id - b.id;
               });
             }
             break;
