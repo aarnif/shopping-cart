@@ -1,4 +1,4 @@
-import type { FeaturedArtwork, ArtworksConnection } from "../types";
+import type { FeaturedArtwork, ArtworksConnection, Artwork } from "../types";
 
 export const featuredArtworksMockData: FeaturedArtwork[] = [
   {
@@ -3150,4 +3150,64 @@ export const allArtworksMockData: ArtworksConnection = {
     currentPage: 0,
     hasNextPage: true,
   },
+};
+
+export const artworkMockData: Artwork = {
+  id: 129884,
+  title: "Starry Night and the Astronauts",
+  artist: "Alma Thomas",
+  image: {
+    uri: "https://www.artic.edu/iiif/2/e966799b-97ee-1cc6-bd2f-a94b4b8bb8f9/full/843,/0/default.jpg",
+    height: 6112,
+    width: 5376,
+  },
+  description:
+    "<p>After decades as a representational painter, in her seventies Alma Thomas turned to abstraction, creating shimmering, mosaic-like fields of color with rhythmic dabs of paint that were often inspired by forms from nature. The artist had been fascinated with space exploration since the late 1960s, and her later paintings often referenced America’s manned Apollo missions to the moon. Although she had never flown, Thomas began to paint as if she were in an airplane, capturing what she described as shifting patterns of light and streaks of color. “You look down on things,” she explained. “You streak through the clouds so fast. . . . You see only streaks of color.”</p>\n<p><em>Starry Night and the Astronauts</em> evokes the open expanse and celestial patterns of a night sky, but despite its narrative title, the work could also be read as an aerial view of a watery surface, playing with our sense of immersion within an otherwise flat picture plane. The viewer is immersed not only in the sense of organic expanse that this painting achieves, however, but also in an encounter with Thomas’s process: the surface here is clearly constructed stroke by stroke. Meanwhile, the glimpses of raw canvas between each primary-colored mark seem as vivid as the applied paint itself—almost as if the composition were backlit. Thomas relied on the enlivening properties of color throughout her late-blooming career. “Color is life,” she once proclaimed, “and light is the mother of color.” This painting was created in 1972, when the artist was eighty. In the same year, she became the first African American woman to receive a solo exhibition at a major art museum, the Whitney Museum of American Art in New York City.</p>\n",
+  sizes: [
+    {
+      width: 40,
+      height: 45,
+      price: 345,
+    },
+    {
+      width: 60,
+      height: 68,
+      price: 419,
+    },
+    {
+      width: 80,
+      height: 91,
+      price: 493,
+    },
+    {
+      width: 120,
+      height: 136,
+      price: 641,
+    },
+    {
+      width: 160,
+      height: 182,
+      price: 887,
+    },
+  ],
+  reviews: [
+    {
+      name: "Nicholas B.",
+      date: "2024-10-09",
+      rating: 3,
+      text: "Decent addition to my collection, though not my favorite piece.",
+    },
+    {
+      name: "Brandon K.",
+      date: "2025-03-13",
+      rating: 4,
+      text: "The texture and depth of this print is incredible.",
+    },
+    {
+      name: "Aaron J.",
+      date: "2023-10-23",
+      rating: 5,
+      text: "Amazing artwork! It really brightens up the space.",
+    },
+  ],
 };
