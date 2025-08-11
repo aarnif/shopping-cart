@@ -162,6 +162,22 @@ export const allArtworks = ({
               return titleComparison !== 0 ? titleComparison : a.id - b.id;
             });
             break;
+          case Sort.PriceAsc:
+            filteredArtworks = filteredArtworks.sort((a, b) => {
+              const priceA = a.startingPrice || 0;
+              const priceB = b.startingPrice || 0;
+              const priceComparison = priceA - priceB;
+              return priceComparison !== 0 ? priceComparison : a.id - b.id;
+            });
+            break;
+          case Sort.PriceDesc:
+            filteredArtworks = filteredArtworks.sort((a, b) => {
+              const priceA = a.startingPrice || 0;
+              const priceB = b.startingPrice || 0;
+              const priceComparison = priceB - priceA;
+              return priceComparison !== 0 ? priceComparison : a.id - b.id;
+            });
+            break;
           case Sort.Relevance:
             if (searchTerm) {
               filteredArtworks = filteredArtworks.sort((a, b) => {

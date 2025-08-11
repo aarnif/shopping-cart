@@ -59,4 +59,6 @@ export enum Sort {
   Rating = "Rating",
   Title = "Title",
   Relevance = "Relevance",
+  PriceAsc = "Price: Low to High",
+  PriceDesc = "Price: High to Low",
 }
