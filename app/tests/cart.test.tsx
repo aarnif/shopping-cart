@@ -1,7 +1,12 @@
-import { describe, test, expect } from "vitest";
+import { describe, test, expect, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
-import Cart from "../routes/cart";
+import Cart, { loader } from "../routes/cart";
+import { shoppingCartMockData } from "./mockData";
+
+vi.mock("../services/cartService", () => ({
+  getCart: vi.fn(),
+}));
 
 const createCartStub = () =>
   createRoutesStub([
@@ -9,17 +14,46 @@ const createCartStub = () =>
       path: "/cart",
       Component: Cart,
       HydrateFallback: () => <div>Loading...</div>,
+      loader: () => ({
+        cart: shoppingCartMockData,
+        networkStatus: 7,
+        loading: false,
+      }),
     },
   ]);
 
-describe("<Artworks />", () => {
-  test("renders route", async () => {
-    const Stub = createCartStub();
+describe("Cart Route", () => {
+  describe("loader", () => {
+    test("returns empty array when cart is null", async () => {
+      const { getCart } = await import("../services/cartService");
+      vi.mocked(getCart).mockResolvedValue(null);
+      const result = await loader();
+      await waitFor(() => {
+        expect(getCart).toHaveBeenCalledWith();
+        expect(result).toEqual({ cart: [] });
+      });
+    });
 
-    render(<Stub initialEntries={["/cart"]} />);
+    test("returns cart with items", async () => {
+      const { getCart } = await import("../services/cartService");
+      vi.mocked(getCart).mockResolvedValue(shoppingCartMockData);
+      const result = await loader();
+      await waitFor(() => {
+        expect(getCart).toHaveBeenCalledWith();
+        expect(result).toEqual({ cart: shoppingCartMockData });
+      });
+    });
+  });
 
-    await waitFor(() => {
-      expect(screen.getByTestId("cart")).toBeInTheDocument();
+  describe("<Cart />", () => {
+    test("renders route", async () => {
+      const Stub = createCartStub();
+
+      render(<Stub initialEntries={["/cart"]} />);
+
+      await waitFor(() => {
+        expect(screen.getByTestId("cart")).toBeInTheDocument();
+      });
     });
   });
 });
