@@ -1,3 +1,5 @@
+import { getCart } from "./services/cartService";
+
 import {
   isRouteErrorResponse,
   Links,
@@ -23,8 +25,14 @@ import { FaHouse, FaXTwitter } from "react-icons/fa6";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 
+import type { ShoppingCartItem } from "./types";
 import type { Route } from "./+types/root";
 import "./app.css";
+
+export const loader = async () => {
+  const cart = await getCart();
+  return { cart: cart ?? [] };
+};
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -92,11 +100,42 @@ const MobileHeader = ({
   );
 };
 
-const ShoppingCartIcon = () => (
-  <FaShoppingCart className="w-6 h-6 fill-current group-hover:animate-rotate-45-degrees" />
+const ShoppingCartIcon = ({
+  cart,
+  numberOfItemsInCart,
+  isMobile = false,
+}: {
+  cart: ShoppingCartItem[];
+  numberOfItemsInCart: number;
+  isMobile?: boolean;
+}) => (
+  <>
+    <FaShoppingCart className="w-6 h-6 fill-current group-hover:animate-rotate-45-degrees" />
+    {cart.length > 0 && (
+      <p
+        data-testid="mobile-shopping-cart-item-count"
+        key={numberOfItemsInCart}
+        className={`absolute ${
+          isMobile ? "-bottom-1 -right-1" : "-bottom-2 -right-2"
+        } w-4.5 h-4.5 flex justify-center items-center bg-green-700 text-white text-xs font-bold rounded-full ${
+          numberOfItemsInCart === 1
+            ? "animate-scale-in"
+            : "animate-zoom-in-and-out"
+        }`}
+      >
+        {numberOfItemsInCart}
+      </p>
+    )}
+  </>
 );
 
-const DesktopHeader = () => {
+const DesktopHeader = ({
+  cart,
+  numberOfItemsInCart,
+}: {
+  cart: ShoppingCartItem[];
+  numberOfItemsInCart: number;
+}) => {
   const location = useLocation();
   return (
     <nav
@@ -144,7 +183,10 @@ const DesktopHeader = () => {
               }`
             }
           >
-            <ShoppingCartIcon />
+            <ShoppingCartIcon
+              cart={cart}
+              numberOfItemsInCart={numberOfItemsInCart}
+            />
           </NavLink>
         </li>
       </ul>
@@ -268,15 +310,21 @@ export const Footer = () => (
   </footer>
 );
 
-const App = () => {
+const App = ({ loaderData }: Route.ComponentProps) => {
+  const { cart } = loaderData;
   const location = useLocation();
   const navigate = useNavigate();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
+  const numberOfItemsInCart = cart.reduce(
+    (acc, item) => acc + item.quantity,
+    0
+  );
+
   return (
     <div className="w-full min-h-screen flex flex-col animate-fade-in">
       <header className="z-10 p-4 fixed w-full flex justify-center items-center bg-white dark:bg-slate-950 md:dark:bg-slate-950/0 md:bg-white/0 md:backdrop-blur-xs">
-        <DesktopHeader />
+        <DesktopHeader cart={cart} numberOfItemsInCart={numberOfItemsInCart} />
         <MobileHeader setIsMobileMenuOpen={setIsMobileMenuOpen} />
       </header>
       <div className="flex-grow flex flex-col">
@@ -295,7 +343,11 @@ const App = () => {
              rounded-full shadow-xl cursor-pointer active:border-rose-900 active:inset-shadow-sm transition-all duration-300 ease-in-out"
           onClick={() => void navigate("/cart")}
         >
-          <ShoppingCartIcon />
+          <ShoppingCartIcon
+            cart={cart}
+            numberOfItemsInCart={numberOfItemsInCart}
+            isMobile={true}
+          />
         </button>
       )}
     </div>
