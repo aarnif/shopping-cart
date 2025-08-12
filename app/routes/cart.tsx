@@ -1,16 +1,38 @@
 import type { Route } from "./+types/cart";
 import type { ShoppingCartItem } from "../types";
-import { getCart } from "../services/cartService";
+import type { Image, Size } from "../types";
+import { getCart, addToCart, removeFromCart } from "../services/cartService";
 import { FaMinus, FaPlus, FaArrowRightLong } from "react-icons/fa6";
-import { useNavigate } from "react-router";
+import { useNavigate, useFetcher } from "react-router";
 
 export const loader = async () => {
   const cart = await getCart();
   return { cart: cart ?? [] };
 };
 
+export const action = async ({ request }: Route.ActionArgs) => {
+  const formData = await request.formData();
+  const operation = formData.get("operation");
+
+  if (operation === "increase") {
+    const newItem = {
+      id: formData.get("id") as string,
+      title: formData.get("title") as string,
+      artist: formData.get("artist") as string,
+      image: JSON.parse(formData.get("image") as string) as Image,
+      size: JSON.parse(formData.get("size") as string) as Size,
+      quantity: Number(formData.get("quantity")),
+    };
+    return addToCart(newItem);
+  } else if (operation === "decrease") {
+    const itemId = formData.get("id") as string;
+    return removeFromCart(itemId);
+  }
+};
+
 const CartItem = ({ item }: { item: ShoppingCartItem }) => {
   const { id, title, artist, image, size, quantity } = item;
+  const fetcher = useFetcher();
 
   return (
     <div
@@ -47,29 +69,38 @@ const CartItem = ({ item }: { item: ShoppingCartItem }) => {
         </div>
         <div className="w-full flex justify-between items-center">
           <div className="flex bg-slate-100 dark:bg-slate-700 rounded-full shadow-lg">
-            <button
-              data-testid={`cart-item-${id}-decrease`}
-              className="w-6 h-6 flex justify-center items-center rounded-l-full cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-600 active:bg-slate-200 dark:active:bg-slate-600 active:inset-shadow-sm transition-all duration-300 ease-in-out"
-              onClick={() => console.log("Decrease clicked")}
-            >
-              <FaMinus className="w-3 h-3 md:w-3.5 md:h-3.5 fill-current text-slate-700 dark:text-slate-200" />
-            </button>
-
+            <fetcher.Form method="post">
+              <input type="hidden" name="operation" value="decrease" />
+              <input type="hidden" name="id" value={id} />
+              <button
+                data-testid={`cart-item-${id}-decrease`}
+                className="w-6 h-6 flex justify-center items-center rounded-l-full cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-600 active:bg-slate-200 dark:active:bg-slate-600 active:inset-shadow-sm transition-all duration-300 ease-in-out"
+              >
+                <FaMinus className="w-3 h-3 md:w-3.5 md:h-3.5 fill-current text-slate-700 dark:text-slate-200" />
+              </button>
+            </fetcher.Form>
             <div
               key={quantity}
               data-testid={`cart-item-${id}-quantity`}
-              className="w-5 h-6 md:w-6 flex justify-center items-center text-sm md:text-base text-slate-700 dark:text-slate-200 font-medium"
+              className="w-5 h-6 md:w-6 flex justify-center items-center text-sm md:text-base text-slate-700 dark:text-slate-200 font-medium animate-zoom-in-and-out"
             >
               {quantity}
             </div>
-
-            <button
-              data-testid={`cart-item-${id}-increase`}
-              className="w-6 h-6 flex justify-center items-center rounded-r-full cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-600 active:bg-slate-200 dark:active:bg-slate-600 active:inset-shadow-sm transition-all duration-300 ease-in-out"
-              onClick={() => console.log("Increase clicked")}
-            >
-              <FaPlus className="w-3 h-3 md:w-3.5 md:h-3.5 fill-current text-slate-700 dark:text-slate-200" />
-            </button>
+            <fetcher.Form method="post">
+              <input type="hidden" name="operation" value="increase" />
+              <input type="hidden" name="id" value={id} />
+              <input type="hidden" name="title" value={title} />
+              <input type="hidden" name="artist" value={artist} />
+              <input type="hidden" name="image" value={JSON.stringify(image)} />
+              <input type="hidden" name="size" value={JSON.stringify(size)} />
+              <input type="hidden" name="quantity" value="1" />
+              <button
+                data-testid={`cart-item-${id}-increase`}
+                className="w-6 h-6 flex justify-center items-center rounded-r-full cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-600 active:bg-slate-200 dark:active:bg-slate-600 active:inset-shadow-sm transition-all duration-300 ease-in-out"
+              >
+                <FaPlus className="w-3 h-3 md:w-3.5 md:h-3.5 fill-current text-slate-700 dark:text-slate-200" />
+              </button>
+            </fetcher.Form>
           </div>
           <div className="text-center text-slate-700 dark:text-slate-200 text-sm md:text-base xl:text-lg font-bold">
             {quantity * size.price} €

@@ -3,9 +3,10 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useNavigate } from "react-router";
 import { createRoutesStub } from "react-router";
+import type { Route } from "../routes/+types/cart";
 import type { ShoppingCartItem } from "../types";
-import Cart, { loader } from "../routes/cart";
-import { shoppingCartMockData } from "./mockData";
+import Cart, { loader, action } from "../routes/cart";
+import { shoppingCartMockData, newItemMockData } from "./mockData";
 
 vi.mock("../services/cartService", () => ({
   getCart: vi.fn(),
@@ -55,6 +56,63 @@ describe("Cart Route", () => {
         expect(getCart).toHaveBeenCalledWith();
         expect(result).toEqual({ cart: shoppingCartMockData });
       });
+    });
+  });
+
+  describe("action", () => {
+    test("increases item quantity in cart", async () => {
+      const { addToCart } = await import("../services/cartService");
+
+      const formData = new FormData();
+      formData.append("operation", "increase");
+      formData.append("id", newItemMockData.id);
+      formData.append("title", newItemMockData.title);
+      formData.append("artist", newItemMockData.artist);
+      formData.append("image", JSON.stringify(newItemMockData.image));
+      formData.append("size", JSON.stringify(newItemMockData.size));
+      formData.append("quantity", String(newItemMockData.quantity));
+
+      vi.mocked(addToCart).mockResolvedValue([newItemMockData]);
+
+      const mockRequest = {
+        formData: vi.fn().mockResolvedValue(formData),
+      } as unknown as Request;
+
+      const result = await action({
+        request: mockRequest,
+      } as Route.ActionArgs);
+
+      expect(addToCart).toHaveBeenCalledWith(
+        expect.objectContaining({
+          title: newItemMockData.title,
+          artist: newItemMockData.artist,
+          image: newItemMockData.image,
+          size: newItemMockData.size,
+          quantity: newItemMockData.quantity,
+        })
+      );
+      expect(result).toEqual([newItemMockData]);
+    });
+
+    test("decreases item quantity in cart", async () => {
+      const { removeFromCart } = await import("../services/cartService");
+
+      vi.mocked(removeFromCart).mockResolvedValue([newItemMockData]);
+
+      const formData = new FormData();
+      formData.append("operation", "decrease");
+      formData.append("id", newItemMockData.id);
+
+      const mockRequest = {
+        formData: vi.fn().mockResolvedValue(formData),
+      } as unknown as Request;
+
+      const result = await action({
+        request: mockRequest,
+      } as Route.ActionArgs);
+
+      expect(removeFromCart).toHaveBeenCalledWith(newItemMockData.id);
+      expect(result).toEqual([newItemMockData]);
     });
   });
 
