@@ -279,7 +279,7 @@ const App = () => {
         <DesktopHeader />
         <MobileHeader setIsMobileMenuOpen={setIsMobileMenuOpen} />
       </header>
-      <div className="flex-grow">
+      <div className="flex-grow flex flex-col">
         <Outlet />
       </div>
       <Footer />
