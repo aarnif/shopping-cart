@@ -2,12 +2,23 @@ import { describe, test, expect, vi } from "vitest";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createRoutesStub } from "react-router";
-import App, { links, Layout, Footer, ErrorBoundary } from "../root";
+import type { ShoppingCartItem } from "../types";
+import App, { links, loader, Layout, Footer, ErrorBoundary } from "../root";
+import { shoppingCartMockData } from "./mockData";
+
+vi.mock("../services/cartService", () => ({
+  getCart: vi.fn(),
+}));
 
 Object.defineProperty(window, "scrollTo", {
   value: vi.fn(),
   writable: true,
 });
+
+const mockNumberOfItemsInCart: number = shoppingCartMockData.reduce(
+  (acc, item) => acc + item.quantity,
+  0
+);
 
 const createLayoutStub = (children: React.ReactNode) =>
   createRoutesStub([
@@ -17,12 +28,17 @@ const createLayoutStub = (children: React.ReactNode) =>
     },
   ]);
 
-const createAppStub = () =>
+const createAppStub = (shoppingCartMockData: ShoppingCartItem[]) =>
   createRoutesStub([
     {
       path: "/",
       Component: App,
       HydrateFallback: () => <div>Loading...</div>,
+      loader: () => ({
+        cart: shoppingCartMockData,
+        networkStatus: 7,
+        loading: false,
+      }),
       children: [
         {
           index: true,
@@ -61,6 +77,28 @@ describe("Root", () => {
     });
   });
 
+  describe("loader", () => {
+    test("returns empty array when shopping cart is null", async () => {
+      const { getCart } = await import("../services/cartService");
+      vi.mocked(getCart).mockResolvedValue(null);
+      const result = await loader();
+      await waitFor(() => {
+        expect(getCart).toHaveBeenCalledWith();
+        expect(result).toEqual({ cart: [] });
+      });
+    });
+
+    test("returns shopping cart with items", async () => {
+      const { getCart } = await import("../services/cartService");
+      vi.mocked(getCart).mockResolvedValue(shoppingCartMockData);
+      const result = await loader();
+      await waitFor(() => {
+        expect(getCart).toHaveBeenCalledWith();
+        expect(result).toEqual({ cart: shoppingCartMockData });
+      });
+    });
+  });
+
   describe("<Layout />", () => {
     test("renders layout with children", async () => {
       const Stub = createLayoutStub(
@@ -77,7 +115,7 @@ describe("Root", () => {
 
   describe("<App />", () => {
     test("renders header with desktop and mobile nav", async () => {
-      const Stub = createAppStub();
+      const Stub = createAppStub(shoppingCartMockData);
       render(<Stub initialEntries={["/"]} />);
       await waitFor(() => {
         expect(screen.getByTestId("home")).toBeInTheDocument();
@@ -88,7 +126,7 @@ describe("Root", () => {
 
     describe("Desktop view", () => {
       test("underlines active link in desktop nav", async () => {
-        const Stub = createAppStub();
+        const Stub = createAppStub(shoppingCartMockData);
         render(<Stub initialEntries={["/"]} />);
         await waitFor(() => {
           expect(screen.getByTestId("desktop-header")).toBeInTheDocument();
@@ -99,7 +137,7 @@ describe("Root", () => {
 
       test("navigates to artworks route", async () => {
         const user = userEvent.setup();
-        const Stub = createAppStub();
+        const Stub = createAppStub(shoppingCartMockData);
         render(<Stub initialEntries={["/"]} />);
         await waitFor(() => {
           expect(screen.getByTestId("home")).toBeInTheDocument();
@@ -112,7 +150,7 @@ describe("Root", () => {
 
       test("navigates to cart route", async () => {
         const user = userEvent.setup();
-        const Stub = createAppStub();
+        const Stub = createAppStub(shoppingCartMockData);
         render(<Stub initialEntries={["/"]} />);
         await waitFor(() => {
           expect(screen.getByTestId("home")).toBeInTheDocument();
@@ -125,7 +163,7 @@ describe("Root", () => {
 
       test("navigates to home route", async () => {
         const user = userEvent.setup();
-        const Stub = createAppStub();
+        const Stub = createAppStub(shoppingCartMockData);
         render(<Stub initialEntries={["/artworks"]} />);
         await waitFor(() => {
           expect(screen.getByTestId("artworks")).toBeInTheDocument();
@@ -138,7 +176,7 @@ describe("Root", () => {
 
       test("navigates to home route, when clicking menu header", async () => {
         const user = userEvent.setup();
-        const Stub = createAppStub();
+        const Stub = createAppStub(shoppingCartMockData);
         render(<Stub initialEntries={["/artworks"]} />);
         await waitFor(() => {
           expect(screen.getByTestId("artworks")).toBeInTheDocument();
@@ -155,19 +193,27 @@ describe("Root", () => {
     });
 
     describe("Mobile view", () => {
-      test("displays shopping cart button", async () => {
-        const Stub = createAppStub();
+      test("displays shopping cart button with correct count", async () => {
+        const Stub = createAppStub(shoppingCartMockData);
         render(<Stub initialEntries={["/"]} />);
         await waitFor(() => {
           expect(screen.getByTestId("mobile-header")).toBeInTheDocument();
           const cartButton = screen.getByTestId("mobile-shopping-cart-button");
           expect(cartButton).toBeInTheDocument();
+          const itemCount = within(cartButton).getByTestId(
+            "mobile-shopping-cart-item-count"
+          );
+          expect(itemCount).toHaveTextContent(
+            mockNumberOfItemsInCart.toString()
+          );
+          expect(itemCount).not.toHaveClass("animate-scale-in");
+          expect(itemCount).toHaveClass("animate-zoom-in-and-out");
         });
       });
 
       test("shopping cart button navigates to cart route", async () => {
         const user = userEvent.setup();
-        const Stub = createAppStub();
+        const Stub = createAppStub(shoppingCartMockData);
         render(<Stub initialEntries={["/"]} />);
         await waitFor(() => {
           expect(screen.getByTestId("mobile-header")).toBeInTheDocument();
@@ -180,7 +226,7 @@ describe("Root", () => {
 
       test("shown mobile nav items menu when clicking menu button", async () => {
         const user = userEvent.setup();
-        const Stub = createAppStub();
+        const Stub = createAppStub(shoppingCartMockData);
         render(<Stub initialEntries={["/"]} />);
         await waitFor(() => {
           expect(screen.getByTestId("mobile-header")).toBeInTheDocument();
@@ -197,7 +243,7 @@ describe("Root", () => {
 
       test("closes mobile menu when clicking back button", async () => {
         const user = userEvent.setup();
-        const Stub = createAppStub();
+        const Stub = createAppStub(shoppingCartMockData);
         render(<Stub initialEntries={["/"]} />);
         await waitFor(() => {
           expect(screen.getByTestId("mobile-header")).toBeInTheDocument();
@@ -218,7 +264,7 @@ describe("Root", () => {
 
       test("navigates to home route", async () => {
         const user = userEvent.setup();
-        const Stub = createAppStub();
+        const Stub = createAppStub(shoppingCartMockData);
         render(<Stub initialEntries={["/"]} />);
         await waitFor(() => {
           expect(screen.getByTestId("mobile-header")).toBeInTheDocument();
@@ -242,7 +288,7 @@ describe("Root", () => {
 
       test("navigates to artworks route", async () => {
         const user = userEvent.setup();
-        const Stub = createAppStub();
+        const Stub = createAppStub(shoppingCartMockData);
         render(<Stub initialEntries={["/"]} />);
         await waitFor(() => {
           expect(screen.getByTestId("mobile-header")).toBeInTheDocument();
@@ -266,7 +312,7 @@ describe("Root", () => {
 
       test("navigates to cart route", async () => {
         const user = userEvent.setup();
-        const Stub = createAppStub();
+        const Stub = createAppStub(shoppingCartMockData);
         render(<Stub initialEntries={["/"]} />);
         await waitFor(() => {
           expect(screen.getByTestId("mobile-header")).toBeInTheDocument();
@@ -290,7 +336,7 @@ describe("Root", () => {
 
       test("navigates to home route, when clicking menu header", async () => {
         const user = userEvent.setup();
-        const Stub = createAppStub();
+        const Stub = createAppStub(shoppingCartMockData);
         render(<Stub initialEntries={["/artworks"]} />);
         await waitFor(() => {
           expect(screen.getByTestId("artworks")).toBeInTheDocument();
@@ -302,6 +348,22 @@ describe("Root", () => {
         );
         await waitFor(() => {
           expect(screen.getByTestId("home")).toBeInTheDocument();
+        });
+      });
+
+      test("shopping cart button uses different animation when item count is one", async () => {
+        const Stub = createAppStub([shoppingCartMockData[0]]);
+        render(<Stub initialEntries={["/"]} />);
+        await waitFor(() => {
+          expect(screen.getByTestId("mobile-header")).toBeInTheDocument();
+          const cartButton = screen.getByTestId("mobile-shopping-cart-button");
+          expect(cartButton).toBeInTheDocument();
+          const itemCount = within(cartButton).getByTestId(
+            "mobile-shopping-cart-item-count"
+          );
+          expect(itemCount).toHaveTextContent("1");
+          expect(itemCount).toHaveClass("animate-scale-in");
+          expect(itemCount).not.toHaveClass("animate-zoom-in-and-out");
         });
       });
     });
