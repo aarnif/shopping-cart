@@ -141,7 +141,7 @@ const MobileAndTabletContent = ({
   return (
     <div
       data-testid="mobile-content"
-      className="block xl:hidden bg-gradient-to-b from-slate-100 to-slate-50 dark:from-slate-900 dark:to-slate-800 before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-[100vh] before:bg-[url(hero.webp)] before:bg-cover before:bg-center before:bg-no-repeat before:border-b-4 before:border-solid before:border-rose-700"
+      className="block xl:hidden bg-gradient-to-b from-slate-100 to-slate-50 dark:from-slate-900 dark:to-slate-800 before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-[100vh] before:bg-[url(/hero.webp)] before:bg-cover before:bg-center before:bg-no-repeat before:border-b-4 before:border-solid before:border-rose-700"
     >
       <div className="mt-20 md:mt-32 relative w-full px-8 md:px-12 py-8 flex flex-col">
         <HeroContent />
@@ -163,7 +163,7 @@ const DesktopContent = ({
     >
       <div
         id="hero-background"
-        className="w-full h-screen flex justify-center items-center bg-fixed bg-[url(hero.webp)] bg-cover bg-center bg-no-repeat"
+        className="w-full h-screen flex justify-center items-center bg-fixed bg-[url(/hero.webp)] bg-cover bg-center bg-no-repeat"
       >
         <HeroContent />
       </div>
