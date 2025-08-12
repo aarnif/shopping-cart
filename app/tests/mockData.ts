@@ -3263,3 +3263,38 @@ export const newItemMockData: ShoppingCartItem = {
   },
   quantity: 1,
 };
+
+export const shoppingCartMockData: ShoppingCartItem[] = [
+  {
+    id: "1",
+    title: "Item 1",
+    artist: "Artist 1",
+    image: {
+      width: 300,
+      height: 400,
+      uri: "image1.jpg",
+    },
+    size: {
+      width: 30,
+      height: 40,
+      price: 100,
+    },
+    quantity: 1,
+  },
+  {
+    id: "2",
+    title: "Item 2",
+    artist: "Artist 2",
+    image: {
+      width: 400,
+      height: 500,
+      uri: "image2.jpg",
+    },
+    size: {
+      width: 40,
+      height: 50,
+      price: 200,
+    },
+    quantity: 2,
+  },
+];
