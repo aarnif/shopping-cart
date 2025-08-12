@@ -2,8 +2,15 @@ import type { Route } from "./+types/cart";
 import type { ShoppingCartItem } from "../types";
 import type { Image, Size } from "../types";
 import { getCart, addToCart, removeFromCart } from "../services/cartService";
-import { FaMinus, FaPlus, FaArrowRightLong } from "react-icons/fa6";
+import {
+  FaMinus,
+  FaPlus,
+  FaArrowRightLong,
+  FaExclamation,
+} from "react-icons/fa6";
+import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate, useFetcher } from "react-router";
+import { useState } from "react";
 
 export const loader = async () => {
   const cart = await getCart();
@@ -111,9 +118,63 @@ const CartItem = ({ item }: { item: ShoppingCartItem }) => {
   );
 };
 
+const AlertModal = ({
+  setIsAlertModalOpen,
+}: {
+  setIsAlertModalOpen: (isOpen: boolean) => void;
+}) => {
+  return (
+    <motion.div
+      key={"overlay"}
+      className="z-10 fixed inset-0 bg-black/50 flex justify-center items-center"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+    >
+      <motion.div
+        key={"alertModal"}
+        initial={{ y: 50, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        exit={{ y: 50, opacity: 0 }}
+        transition={{ type: "tween", ease: "easeOut", duration: 0.3 }}
+        className="bg-yellow-50 rounded-lg border-t border-yellow-900"
+      >
+        <div
+          data-testid="alert-modal"
+          className="w-full p-4 md:p-6 flex flex-col gap-4"
+        >
+          <div className="flex justify-start items-center gap-3">
+            <div className="w-8.5 h-8.5 md:w-10 md:h-10 flex justify-center items-center rounded-full bg-yellow-300">
+              <div className="w-6 h-6 md:w-7 md:h-7 flex justify-center items-center rounded-full bg-yellow-100 border-2 border-yellow-400">
+                <FaExclamation className="w-4 h-4 md:w-4.5 md:h-4.5 text-yellow-900 fill-current" />
+              </div>
+            </div>
+            <h2 className="text-center text-yellow-900 text-lg md:text-xl font-semibold">
+              Alert!
+            </h2>
+          </div>
+          <div className="self-stretch h-12 text-yellow-700 text-sm md:text-base">
+            The checkout process is not implemented!
+          </div>
+
+          <button
+            data-testid="close-modal-button"
+            className="w-full px-4 py-2 bg-yellow-200 rounded-lg border border-yellow-200 shadow-xl flex justify-center items-center text-yellow-900 cursor-pointer text-sm md:text-base xl:text-lg font-bold
+              hover:bg-yellow-300 active:bg-yellow-300 active:border-yellow-400 active:inset-shadow-sm transition-all duration-300 ease-in-out"
+            onClick={() => setIsAlertModalOpen(false)}
+          >
+            Close
+          </button>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+};
+
 const Cart = ({ loaderData }: Route.ComponentProps) => {
   const { cart } = loaderData;
   const navigate = useNavigate();
+  const [isAlertModalOpen, setIsAlertModalOpen] = useState(false);
 
   const totalItemsCost: number = cart.reduce(
     (acc, item) => acc + item.quantity * item.size.price,
@@ -197,7 +258,7 @@ const Cart = ({ loaderData }: Route.ComponentProps) => {
                     data-testid="checkout-button"
                     className="w-full p-2 flex justify-center items-center gap-2 text-white text-sm md:text-base xl:text-lg font-bold bg-green-500 border-green-500 rounded-lg shadow-xl cursor-pointer 
         hover:bg-green-600 hover:border-green-600 active:bg-green-600 active:border-green-700 active:inset-shadow-sm transition-all duration-300 ease-in-out"
-                    onClick={() => console.log("Checkout clicked")}
+                    onClick={() => setIsAlertModalOpen(true)}
                   >
                     Checkout
                     <FaArrowRightLong className="w-4 h-4 md:w-4.5 md:h-4.5 xl:w-5 xl:h-5 text-white fill-current" />
@@ -207,6 +268,11 @@ const Cart = ({ loaderData }: Route.ComponentProps) => {
             </div>
           </>
         )}
+        <AnimatePresence>
+          {isAlertModalOpen && (
+            <AlertModal setIsAlertModalOpen={setIsAlertModalOpen} />
+          )}
+        </AnimatePresence>
       </div>
     </div>
   );

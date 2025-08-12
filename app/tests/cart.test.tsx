@@ -170,5 +170,30 @@ describe("Cart Route", () => {
         screen.getByText(`${totalPrice + shippingCost} €`)
       ).toBeInTheDocument();
     });
+
+    test("displays not implemented modal when checkout button is clicked", async () => {
+      const user = userEvent.setup();
+      const Stub = createCartStub(shoppingCartMockData);
+
+      render(<Stub initialEntries={["/cart"]} />);
+
+      await waitFor(() => {
+        expect(screen.getByTestId("cart")).toBeInTheDocument();
+      });
+
+      await user.click(screen.getByTestId("checkout-button"));
+      await waitFor(() => {
+        expect(screen.getByTestId("alert-modal")).toBeInTheDocument();
+        expect(
+          screen.getByText("The checkout process is not implemented!")
+        ).toBeInTheDocument();
+      });
+
+      await user.click(screen.getByTestId("close-modal-button"));
+
+      await waitFor(() => {
+        expect(screen.queryByTestId("alert-modal")).not.toBeInTheDocument();
+      });
+    });
   });
 });
