@@ -29,6 +29,10 @@ This is a shopping cart app built as part of [The Odin Project's](https://www.th
 
 - [React Icons](https://react-icons.github.io/react-icons/)
 
+#### Data
+
+Artwork information used in this app is sourced from the [Art Institute of Chicago's API](https://api.artic.edu/docs/). Other product details are created for demonstration purposes.
+
 #### Installation
 
 First, clone the repository and install the dependencies:
