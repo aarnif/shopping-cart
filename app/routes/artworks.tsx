@@ -10,6 +10,7 @@ import StarRating from "../components/StarRating";
 import Loading from "../components/Loading";
 import useResponsiveWidth from "../hooks/useResponsiveWidth";
 import useInfiniteScroll from "../hooks/useInfiniteScroll";
+import useScrollPosition from "../hooks/useScrollPosition";
 
 import { AnimatePresence, motion } from "framer-motion";
 import { Form, useNavigation, useSubmit, useNavigate } from "react-router";
@@ -250,6 +251,10 @@ const Artworks = ({ loaderData }: Route.ComponentProps) => {
 
   const width = useResponsiveWidth();
 
+  const scrollY = useScrollPosition();
+  const showBackToTop =
+    typeof window !== "undefined" && scrollY > window.innerHeight;
+
   // Number of columns based on the screen width, use tailwinds css md and xl as breakpoints
   const numberOfColumns = width >= 1280 ? 3 : width >= 768 ? 2 : 1;
 
@@ -370,8 +375,8 @@ const Artworks = ({ loaderData }: Route.ComponentProps) => {
           <a
             href="#top"
             data-testid="back-to-top-button"
-            className="fixed left-4 bottom-4 sm:left-auto sm:right-4 flex p-3 justify-center items-center text-white font-bold bg-rose-700 border-2 border-rose-700
-             rounded-full shadow-xl cursor-pointer active:border-rose-900 active:inset-shadow-sm transition-all duration-300 ease-in-out"
+            className={`fixed left-4 bottom-4 sm:left-auto sm:right-4 flex p-3 justify-center items-center text-white font-bold bg-rose-700 border-2 border-rose-700
+             rounded-full shadow-xl cursor-pointer active:border-rose-900 active:inset-shadow-sm transition-all duration-300 ease-in-out ${showBackToTop ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 -z-1"}`}
           >
             <FaArrowUp className="w-6 h-6 fill-current" />
           </a>
