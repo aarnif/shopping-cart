@@ -16,6 +16,7 @@ import { Form, useNavigation, useSubmit, useNavigate } from "react-router";
 import { useState, useEffect } from "react";
 import { IoSearch, IoCloseSharp, IoChevronDown } from "react-icons/io5";
 import { HiArrowPath } from "react-icons/hi2";
+import { FaArrowUp } from "react-icons/fa6";
 
 const ARTWORKS_PAGE_SIZE = 30;
 
@@ -366,6 +367,14 @@ const Artworks = ({ loaderData }: Route.ComponentProps) => {
               )
             )}
           </AnimatePresence>
+          <a
+            href="#top"
+            data-testid="back-to-top-button"
+            className="fixed left-4 bottom-4 sm:left-auto sm:right-4 flex p-3 justify-center items-center text-white font-bold bg-rose-700 border-2 border-rose-700
+             rounded-full shadow-xl cursor-pointer active:border-rose-900 active:inset-shadow-sm transition-all duration-300 ease-in-out"
+          >
+            <FaArrowUp className="w-6 h-6 fill-current" />
+          </a>
         </>
       )}
     </div>
