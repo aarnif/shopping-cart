@@ -327,7 +327,7 @@ const App = ({ loaderData }: Route.ComponentProps) => {
         <DesktopHeader cart={cart} numberOfItemsInCart={numberOfItemsInCart} />
         <MobileHeader setIsMobileMenuOpen={setIsMobileMenuOpen} />
       </header>
-      <div className="flex-grow flex flex-col">
+      <div id="top" className="flex-grow flex flex-col">
         <Outlet />
       </div>
       <Footer />
