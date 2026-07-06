@@ -43,7 +43,7 @@ export const links: Route.LinksFunction = () => [
   },
   {
     rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap",
+    href: "https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@100;300;400;900&display=swap&Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap",
   },
 ];
 
@@ -70,7 +70,7 @@ const MenuTitle = () => (
   <Link to="/" data-testid="menu-header-link">
     <h1
       data-testid="menu-header"
-      className="text-rose-700 text-center md:text-left text-xl md:text-2xl xl:text-3xl font-bold font-roboto-condensed"
+      className="text-rose-700 text-center md:text-left text-xl md:text-2xl xl:text-3xl font-bold font-londrina-solid"
     >
       Artful Finds
     </h1>
@@ -318,7 +318,7 @@ const App = ({ loaderData }: Route.ComponentProps) => {
 
   const numberOfItemsInCart = cart.reduce(
     (acc, item) => acc + item.quantity,
-    0
+    0,
   );
 
   return (
