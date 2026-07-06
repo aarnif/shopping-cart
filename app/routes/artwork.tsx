@@ -174,7 +174,7 @@ const LatestItemModal = ({
           <div className="w-6 h-6 flex justify-center items-center rounded-full bg-white">
             <FaCheck className="w-4 h-4 text-green-400 dark:text-green-600 fill-current" />
           </div>
-          <h1 className="text-white text-lg xl:text-xl font-semibold font-roboto-condensed">
+          <h1 className="text-white text-lg xl:text-xl font-semibold font-oswald">
             Added following item to cart:
           </h1>
         </div>
@@ -188,7 +188,7 @@ const LatestItemModal = ({
           </div>
           <div className="w-full flex flex-col gap-4">
             <div>
-              <h2 className="text-slate-900 dark:text-slate-100 text-sm md:text-base xl:text-lg font-bold font-roboto-condensed">
+              <h2 className="text-slate-900 dark:text-slate-100 text-sm md:text-base xl:text-lg font-bold font-oswald">
                 {displayTitle}
               </h2>
               <h3 className="text-slate-700 dark:text-slate-300 text-xs md:text-sm xl:text-base italic">
@@ -267,7 +267,7 @@ const Artwork = ({ loaderData }: Route.ComponentProps) => {
           <div>
             <h2
               data-testid="artwork-title"
-              className="text-slate-900 dark:text-slate-100 text-lg md:text-xl font-bold text-center font-roboto-condensed"
+              className="text-slate-900 dark:text-slate-100 text-lg md:text-xl font-bold text-center font-oswald"
             >
               {title}
             </h2>

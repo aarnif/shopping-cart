@@ -20,12 +20,12 @@ const HeroContent = () => {
       className="flex justify-center items-center flex-col"
     >
       <div className="xl:animate-hop-in flex flex-col items-center xl:opacity-0">
-        <h1 className="text-white dark:text-white text-center text-xl md:text-2xl xl:text-3xl font-bold font-roboto-condensed">
+        <h1 className="text-white dark:text-white text-center text-xl md:text-2xl xl:text-3xl font-bold font-oswald">
           We are <span className="italic font-medium">cultivators</span>,{" "}
           <span className="italic font-medium">curators</span>, and{" "}
           <span className="italic font-medium">connoisseurs</span> of
         </h1>
-        <h1 className="text-white dark:text-white text-center text-xl md:text-2xl xl:text-3xl font-bold font-roboto-condensed">
+        <h1 className="text-white dark:text-white text-center text-xl md:text-2xl xl:text-3xl font-bold font-oswald">
           artistic expression.
         </h1>
         <button
@@ -70,7 +70,7 @@ const ArtCard = ({ artwork }: { artwork: FeaturedArtwork }) => {
       </div>
       <div className="flex-grow flex flex-col gap-4">
         <div className="p-4">
-          <h3 className="text-slate-900 dark:text-white text-lg md:text-xl font-bold font-roboto-condensed">
+          <h3 className="text-slate-900 dark:text-white text-lg md:text-xl font-bold font-oswald">
             {title}
           </h3>
           <h4 className="text-slate-800 dark:text-gray-300 text-sm md:text-base italic">
@@ -120,7 +120,7 @@ const ArtFeed = ({ featuredArt }: { featuredArt: FeaturedArtwork[] }) => {
       <h2
         data-testid="art-feed-header"
         id="art-feed-header"
-        className="mb-2 md:mb-4 text-white xl:text-slate-900 xl:dark:text-slate-200 text-center font-roboto-condensed text-lg md:text-xl xl:text-2xl font-semibold"
+        className="mb-2 md:mb-4 text-white xl:text-slate-900 xl:dark:text-slate-200 text-center font-oswald text-lg md:text-xl xl:text-2xl font-semibold"
       >
         This Month&apos;s Featured Artworks
       </h2>
