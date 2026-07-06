@@ -17,7 +17,7 @@ Object.defineProperty(window, "scrollTo", {
 
 const mockNumberOfItemsInCart: number = shoppingCartMockData.reduce(
   (acc, item) => acc + item.quantity,
-  0
+  0,
 );
 
 const createLayoutStub = (children: React.ReactNode) =>
@@ -70,7 +70,7 @@ describe("Root", () => {
           },
           {
             rel: "stylesheet",
-            href: "https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap",
+            href: "https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@100;300;400;900&display=swap&family=Oswald:wght@200..700&display=swap&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap",
           },
         ]);
       });
@@ -102,12 +102,12 @@ describe("Root", () => {
   describe("<Layout />", () => {
     test("renders layout with children", async () => {
       const Stub = createLayoutStub(
-        <div data-testid="test-child">Test Content</div>
+        <div data-testid="test-child">Test Content</div>,
       );
       render(<Stub initialEntries={["/"]} />);
       await waitFor(() => {
         expect(screen.getByTestId("test-child")).toHaveTextContent(
-          "Test Content"
+          "Test Content",
         );
       });
     });
@@ -201,10 +201,10 @@ describe("Root", () => {
           const cartButton = screen.getByTestId("mobile-shopping-cart-button");
           expect(cartButton).toBeInTheDocument();
           const itemCount = within(cartButton).getByTestId(
-            "mobile-shopping-cart-item-count"
+            "mobile-shopping-cart-item-count",
           );
           expect(itemCount).toHaveTextContent(
-            mockNumberOfItemsInCart.toString()
+            mockNumberOfItemsInCart.toString(),
           );
           expect(itemCount).not.toHaveClass("animate-scale-in");
           expect(itemCount).toHaveClass("animate-zoom-in-and-out");
@@ -233,8 +233,8 @@ describe("Root", () => {
         });
         await user.click(
           within(screen.getByTestId("mobile-header")).getByTestId(
-            "show-mobile-menu-button"
-          )
+            "show-mobile-menu-button",
+          ),
         );
         await waitFor(() => {
           expect(screen.getByTestId("mobile-menu")).toBeInTheDocument();
@@ -250,8 +250,8 @@ describe("Root", () => {
         });
         await user.click(
           within(screen.getByTestId("mobile-header")).getByTestId(
-            "show-mobile-menu-button"
-          )
+            "show-mobile-menu-button",
+          ),
         );
         await waitFor(() => {
           expect(screen.getByTestId("mobile-menu")).toBeInTheDocument();
@@ -271,14 +271,14 @@ describe("Root", () => {
         });
         await user.click(
           within(screen.getByTestId("mobile-header")).getByTestId(
-            "show-mobile-menu-button"
-          )
+            "show-mobile-menu-button",
+          ),
         );
         await waitFor(() => {
           expect(screen.getByTestId("mobile-menu")).toBeInTheDocument();
         });
         await user.click(
-          within(screen.getByTestId("mobile-menu")).getByTestId("home-link")
+          within(screen.getByTestId("mobile-menu")).getByTestId("home-link"),
         );
         await waitFor(() => {
           expect(screen.queryByTestId("mobile-menu")).not.toBeInTheDocument();
@@ -295,14 +295,16 @@ describe("Root", () => {
         });
         await user.click(
           within(screen.getByTestId("mobile-header")).getByTestId(
-            "show-mobile-menu-button"
-          )
+            "show-mobile-menu-button",
+          ),
         );
         await waitFor(() => {
           expect(screen.getByTestId("mobile-menu")).toBeInTheDocument();
         });
         await user.click(
-          within(screen.getByTestId("mobile-menu")).getByTestId("artworks-link")
+          within(screen.getByTestId("mobile-menu")).getByTestId(
+            "artworks-link",
+          ),
         );
         await waitFor(() => {
           expect(screen.queryByTestId("mobile-menu")).not.toBeInTheDocument();
@@ -319,14 +321,14 @@ describe("Root", () => {
         });
         await user.click(
           within(screen.getByTestId("mobile-header")).getByTestId(
-            "show-mobile-menu-button"
-          )
+            "show-mobile-menu-button",
+          ),
         );
         await waitFor(() => {
           expect(screen.getByTestId("mobile-menu")).toBeInTheDocument();
         });
         await user.click(
-          within(screen.getByTestId("mobile-menu")).getByTestId("cart-link")
+          within(screen.getByTestId("mobile-menu")).getByTestId("cart-link"),
         );
         await waitFor(() => {
           expect(screen.queryByTestId("mobile-menu")).not.toBeInTheDocument();
@@ -343,8 +345,8 @@ describe("Root", () => {
         });
         await user.click(
           within(screen.getByTestId("mobile-header")).getByTestId(
-            "menu-header-link"
-          )
+            "menu-header-link",
+          ),
         );
         await waitFor(() => {
           expect(screen.getByTestId("home")).toBeInTheDocument();
@@ -359,7 +361,7 @@ describe("Root", () => {
           const cartButton = screen.getByTestId("mobile-shopping-cart-button");
           expect(cartButton).toBeInTheDocument();
           const itemCount = within(cartButton).getByTestId(
-            "mobile-shopping-cart-item-count"
+            "mobile-shopping-cart-item-count",
           );
           expect(itemCount).toHaveTextContent("1");
           expect(itemCount).toHaveClass("animate-scale-in");
@@ -376,7 +378,7 @@ describe("Root", () => {
         expect(screen.getByTestId("footer")).toBeInTheDocument();
         expect(screen.getAllByTestId("social-media-icon")).toHaveLength(4);
         expect(screen.getByTestId("footer-text")).toHaveTextContent(
-          "© 2025 Artful Finds Inc."
+          "© 2025 Artful Finds Inc.",
         );
       });
     });
@@ -393,7 +395,7 @@ describe("Root", () => {
       await waitFor(() => {
         expect(screen.getByTestId("error-status")).toHaveTextContent("Oops!");
         expect(screen.getByTestId("error-details")).toHaveTextContent(
-          "An unexpected error occurred."
+          "An unexpected error occurred.",
         );
       });
     });
@@ -409,7 +411,7 @@ describe("Root", () => {
       await waitFor(() => {
         expect(screen.getByTestId("error-status")).toHaveTextContent("404");
         expect(screen.getByTestId("error-details")).toHaveTextContent(
-          "The requested page could not be found."
+          "The requested page could not be found.",
         );
       });
     });
@@ -425,7 +427,7 @@ describe("Root", () => {
       await waitFor(() => {
         expect(screen.getByTestId("error-status")).toHaveTextContent("Error");
         expect(screen.getByTestId("error-details")).toHaveTextContent(
-          "Internal Server Error"
+          "Internal Server Error",
         );
       });
     });
@@ -441,7 +443,7 @@ describe("Root", () => {
       await waitFor(() => {
         expect(screen.getByTestId("error-status")).toHaveTextContent("Error");
         expect(screen.getByTestId("error-details")).toHaveTextContent(
-          "An unexpected error occurred."
+          "An unexpected error occurred.",
         );
       });
     });
@@ -460,11 +462,11 @@ describe("Root", () => {
         const errorStack = screen.getByTestId("error-stack");
         expect(screen.getByTestId("error-status")).toHaveTextContent("Oops!");
         expect(screen.getByTestId("error-details")).toHaveTextContent(
-          "Test error message"
+          "Test error message",
         );
         expect(errorStack).toBeInTheDocument();
         expect(errorStack).toHaveTextContent(
-          "Error: Test error message at someFunction (file.js:1:1)"
+          "Error: Test error message at someFunction (file.js:1:1)",
         );
       });
     });
