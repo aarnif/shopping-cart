@@ -52,7 +52,7 @@ export const SearchForm = ({ q }: { q: string | null }) => {
   const title = (
     <h2
       data-testid="art-page-header"
-      className="text-xl md:text-2xl font-bold text-slate-900 dark:text-slate-100 font-roboto-condensed"
+      className="text-xl md:text-2xl font-bold text-slate-900 dark:text-slate-100 font-oswald"
     >
       Artworks
     </h2>
@@ -162,7 +162,7 @@ const ArtCard = ({ artwork }: { artwork: ArtworkOverview }) => {
 
   const ArtWorkTitle = (
     <div className="w-full flex justify-between items-center">
-      <h3 className="text-slate-900 dark:text-slate-50 xl:text-slate-50 text-base sm:text-xl font-bold font-roboto-condensed">
+      <h3 className="text-slate-900 dark:text-slate-50 xl:text-slate-50 text-base sm:text-xl font-bold font-oswald">
         {title}
       </h3>
       <h4 className="text-slate-800 dark:text-slate-200 xl:text-slate-200 text-sm sm:text-base italic">

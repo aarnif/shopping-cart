@@ -59,7 +59,7 @@ const CartItem = ({ item }: { item: ShoppingCartItem }) => {
           <div className="flex flex-col justify-center items-start gap-2">
             <div className="flex flex-col justify-start items-start">
               <div>
-                <h2 className="text-slate-900 dark:text-slate-100 text-sm md:text-base xl:text-lg font-bold font-roboto-condensed">
+                <h2 className="text-slate-900 dark:text-slate-100 text-sm md:text-base xl:text-lg font-bold font-oswald">
                   {title}
                 </h2>
               </div>
@@ -178,7 +178,7 @@ const Cart = ({ loaderData }: Route.ComponentProps) => {
 
   const totalItemsCost: number = cart.reduce(
     (acc, item) => acc + item.quantity * item.size.price,
-    0
+    0,
   );
   const shippingCost: number = 9.99;
 
@@ -208,7 +208,7 @@ const Cart = ({ loaderData }: Route.ComponentProps) => {
           </div>
         ) : (
           <>
-            <h1 className="w-full text-center md:text-left text-lg xl:text-xl text-slate-900 dark:text-slate-100 font-bold font-roboto-condensed">
+            <h1 className="w-full text-center md:text-left text-lg xl:text-xl text-slate-900 dark:text-slate-100 font-bold font-oswald">
               Cart
             </h1>
             <div className="w-full flex flex-col md:flex-row md:justify-center gap-4">

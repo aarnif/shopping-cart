@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-roboto-condensed: "Roboto Condensed", sans-serif;
+  --font-londrina-solid: "Londrina Solid", sans-serif;
+  --font-oswald: "Oswald", sans-serif;
   --font-roboto: "Roboto", sans-serif;
   --animate-hop-in: hop-in 0.7s ease-in-out forwards;
   @keyframes hop-in {
