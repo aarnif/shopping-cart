@@ -55,6 +55,13 @@ describe("Home Route", () => {
 
         await waitFor(() => {
           expect(screen.getByTestId("home")).toBeInTheDocument();
+          expect(screen.getByTestId("hero-content")).toBeInTheDocument();
+          expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+            "Find art that moves you.",
+          );
+          expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
+            /We are\s+cultivators,\s+curators,\s+and\s+connoisseurs\s+of artistic expression\./i,
+          );
         });
       });
     });
