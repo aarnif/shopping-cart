@@ -65,3 +65,12 @@
 html {
   scroll-behavior: smooth;
 }
+
+.featured-artworks::-webkit-scrollbar {
+  display: none;
+}
+
+.featured-artworks {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

@@ -4,6 +4,19 @@ import { createRoutesStub } from "react-router";
 import Home, { loader } from "../routes/home";
 import { featuredArtworksMockData } from "./mockData";
 
+Element.prototype.scrollIntoView = vi.fn();
+
+class MockIntersectionObserver {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+  takeRecords() {
+    return [];
+  }
+}
+
+vi.stubGlobal("IntersectionObserver", MockIntersectionObserver);
+
 vi.mock("../services/artworkService", () => ({
   featuredArtworks: vi.fn(),
 }));
@@ -62,6 +75,9 @@ describe("Home Route", () => {
           expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
             /We are\s+cultivators,\s+curators,\s+and\s+connoisseurs\s+of artistic expression\./i,
           );
+          featuredArtworksMockData.forEach((artwork) => {
+            expect(screen.getByText(artwork.title ?? "")).toBeInTheDocument();
+          });
         });
       });
     });
