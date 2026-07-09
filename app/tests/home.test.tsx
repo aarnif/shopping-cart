@@ -1,5 +1,6 @@
 import { describe, test, expect, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { createRoutesStub } from "react-router";
 import Home, { loader } from "../routes/home";
 import { featuredArtworksMockData } from "./mockData";
@@ -41,6 +42,10 @@ const createHomeStub = () =>
         loading: false,
       }),
     },
+    {
+      path: "/artworks/:id",
+      Component: () => <div>Artwork page</div>,
+    },
   ]);
 
 describe("Home Route", () => {
@@ -79,6 +84,24 @@ describe("Home Route", () => {
             expect(screen.getByText(artwork.title ?? "")).toBeInTheDocument();
           });
         });
+      });
+
+      test("navigates to artwork page when featured artwork link is clicked", async () => {
+        const user = userEvent.setup();
+
+        const Stub = createHomeStub();
+
+        render(<Stub initialEntries={["/"]} />);
+
+        await screen.findByTestId("home");
+
+        const firstArtwork = featuredArtworksMockData[0];
+
+        await user.click(
+          screen.getByRole("link", { name: firstArtwork.title ?? "" }),
+        );
+
+        expect(screen.getByText("Artwork page")).toBeInTheDocument();
       });
     });
   });
