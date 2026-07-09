@@ -33,37 +33,39 @@ const HeroContent = ({ featuredArt }: { featuredArt: FeaturedArtwork[] }) => {
           expression.
         </h2>
       </div>
-      <ul
-        ref={carouselRef}
-        className="featured-artworks max-w-300 p-5 flex overflow-x-scroll snap-x mt-8"
-      >
-        {featuredArt.map(({ id, title }, index) => (
-          <motion.li
-            whileInView={{
-              scale: 1.2,
-              transition: { duration: 0.5, type: "tween" },
-              zIndex: 1,
-            }}
-            ref={
-              index === Math.floor(featuredArt.length / 2)
-                ? middleItemRef
-                : null
-            }
-            key={id}
-            data-accname={`Item ${id}`}
-            className="featured-artwork first:ml-[25%] last:mr-[25%] flex grow-0 shrink-0 basis-1/2 snap-center bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700"
-            viewport={{
-              root: carouselRef,
-              amount: 0.6,
-              margin: "0px -20% 0px -20%",
-            }}
-          >
-            <Link to={`/artworks/${id}`} className="w-full h-full p-5">
-              <h3>{title}</h3>
-            </Link>
-          </motion.li>
-        ))}
-      </ul>
+      <div className="w-screen max-w-300 px-4">
+        <ul
+          ref={carouselRef}
+          className="featured-artworks flex overflow-x-scroll snap-x py-8"
+        >
+          {featuredArt.map(({ id, title }, index) => (
+            <motion.li
+              whileInView={{
+                scale: 1.2,
+                transition: { duration: 0.5, type: "tween" },
+                zIndex: 1,
+              }}
+              ref={
+                index === Math.floor(featuredArt.length / 2)
+                  ? middleItemRef
+                  : null
+              }
+              key={id}
+              data-accname={`Item ${id}`}
+              className="featured-artwork first:ml-[12.5%] last:mr-[12.5%] md:first:ml-[25%] md:last:mr-[25%] flex grow-0 shrink-0 basis-3/4 md:basis-1/2 snap-center bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700"
+              viewport={{
+                root: carouselRef,
+                amount: 0.6,
+                margin: "0px -20% 0px -20%",
+              }}
+            >
+              <Link to={`/artworks/${id}`} className="w-full h-full p-5">
+                <h3>{title}</h3>
+              </Link>
+            </motion.li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 };
@@ -71,7 +73,10 @@ const HeroContent = ({ featuredArt }: { featuredArt: FeaturedArtwork[] }) => {
 const Home = ({ loaderData }: Route.ComponentProps) => {
   const { featuredArt } = loaderData;
   return (
-    <div data-testid="home" className="flex items-center flex-col pt-48 px-4">
+    <div
+      data-testid="home"
+      className="flex items-center flex-col pt-24 md:pt-32 lg:pt-48 px-4"
+    >
       <HeroContent featuredArt={featuredArt} />
     </div>
   );
