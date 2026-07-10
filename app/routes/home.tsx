@@ -19,6 +19,7 @@ const HeroContent = ({ featuredArt }: { featuredArt: FeaturedArtwork[] }) => {
     middleItemRef.current?.scrollIntoView({
       behavior: "auto",
     });
+    carouselRef.current?.classList.add("scroll-smooth");
   }, []);
 
   return (

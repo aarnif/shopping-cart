@@ -74,3 +74,54 @@ html {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+.featured-artworks {
+  anchor-name: --my-carousel;
+}
+
+.featured-artworks {
+  scroll-marker-group: after;
+}
+
+.featured-artworks::scroll-marker-group {
+  position: absolute;
+  position-anchor: --my-carousel;
+  top: calc(anchor(bottom) + 16px);
+  justify-self: anchor-center;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.featured-artwork::scroll-marker {
+  content: attr(data-accname);
+  width: 16px;
+  height: 16px;
+  border: 1px solid oklch(12.9% 0.042 264.695);
+  border-radius: 50%;
+  overflow: hidden;
+  text-indent: 16px;
+  transition: all 0.3s ease-in-out;
+}
+
+.featured-artwork::scroll-marker:hover {
+  background-color: oklch(27.9% 0.041 260.031);
+}
+
+.featured-artwork::scroll-marker:target-current {
+  background-color: oklch(12.9% 0.042 264.695);
+}
+
+@media (prefers-color-scheme: dark) {
+  .featured-artwork::scroll-marker {
+    border-color: oklch(98.4% 0.003 247.858);
+  }
+
+  .featured-artwork::scroll-marker:hover {
+    background-color: oklch(92.9% 0.013 255.508);
+  }
+
+  .featured-artwork::scroll-marker:target-current {
+    background-color: oklch(98.4% 0.003 247.858);
+  }
+}
