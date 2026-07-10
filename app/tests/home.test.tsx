@@ -81,7 +81,12 @@ describe("Home Route", () => {
             /We are\s+cultivators,\s+curators,\s+and\s+connoisseurs\s+of artistic expression\./i,
           );
           featuredArtworksMockData.forEach((artwork) => {
-            expect(screen.getByText(artwork.title ?? "")).toBeInTheDocument();
+            const artworkElement = screen.getByTestId(`artwork-${artwork.id}`);
+            expect(artworkElement).toHaveTextContent(artwork.title ?? "");
+            expect(artworkElement).toHaveTextContent(artwork.artist ?? "");
+            expect(artworkElement).toHaveTextContent(
+              artwork.description?.slice(0, 140) ?? "No description available.",
+            );
           });
         });
       });
@@ -97,9 +102,7 @@ describe("Home Route", () => {
 
         const firstArtwork = featuredArtworksMockData[0];
 
-        await user.click(
-          screen.getByRole("link", { name: firstArtwork.title ?? "" }),
-        );
+        await user.click(screen.getByTestId(`artwork-${firstArtwork.id}`));
 
         expect(screen.getByText("Artwork page")).toBeInTheDocument();
       });
