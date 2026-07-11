@@ -5,6 +5,7 @@ import { toPlainText } from "../helpers";
 import { useRef, useLayoutEffect } from "react";
 import { motion } from "motion/react";
 import { Link } from "react-router";
+import { MdImageSearch, MdAttachMoney, MdLocalShipping } from "react-icons/md";
 
 export const loader = async () => {
   const featuredArt = await featuredArtworks();
@@ -23,7 +24,11 @@ const HeroContent = ({ featuredArt }: { featuredArt: FeaturedArtwork[] }) => {
   }, []);
 
   return (
-    <div data-testid="hero-content" id="hero-content" className="flex flex-col">
+    <div
+      data-testid="hero-content"
+      id="hero-content"
+      className="flex flex-col pb-48"
+    >
       <div className="flex flex-col items-center gap-2 sm:gap-4">
         <h1 className="text-slate-900 dark:text-white text-center text-xl md:text-2xl xl:text-3xl font-bold font-oswald">
           Find art that moves you.
@@ -99,14 +104,53 @@ const HeroContent = ({ featuredArt }: { featuredArt: FeaturedArtwork[] }) => {
   );
 };
 
+const FeatureHighlights = () => {
+  const points = [
+    {
+      icon: <MdImageSearch />,
+      label: "Finding Art",
+      text: "Discover unique artworks from emerging and established artists.",
+    },
+    {
+      icon: <MdAttachMoney />,
+      label: "Bidding",
+      text: "Place your bids and let our team handle the auction process on your behalf.",
+    },
+    {
+      icon: <MdLocalShipping />,
+      label: "Shipping",
+      text: "Secure and reliable delivery straight to your doorstep.",
+    },
+  ];
+
+  return (
+    <div className="w-full flex justify-center items-center bg-slate-200 dark:bg-slate-800 py-24 md:py-48 px-4">
+      <div className="max-w-300 flex flex-col md:flex-row justify-around gap-16">
+        {points.map((point) => (
+          <div key={point.label} className="w-full flex flex-col items-center">
+            <div className="text-4xl bg-slate-50 dark:bg-slate-900 rounded-full p-4 mb-8">
+              {point.icon}
+            </div>
+            <h3 className="text-lg font-bold font-oswald mb-1">
+              {point.label}
+            </h3>
+            <p className="text-center text-sm">{point.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
 const Home = ({ loaderData }: Route.ComponentProps) => {
   const { featuredArt } = loaderData;
   return (
     <div
       data-testid="home"
-      className="flex items-center flex-col pt-24 md:pt-32 lg:pt-48 px-4"
+      className="flex items-center flex-col pt-24 md:pt-32 lg:pt-48"
     >
       <HeroContent featuredArt={featuredArt} />
+      <FeatureHighlights />
     </div>
   );
 };

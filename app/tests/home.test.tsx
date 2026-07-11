@@ -89,6 +89,25 @@ describe("Home Route", () => {
             );
             expect(artworkElement).toHaveTextContent("More Details");
           });
+
+          expect(screen.getByText("Finding Art")).toBeInTheDocument();
+          expect(
+            screen.getByText(
+              "Discover unique artworks from emerging and established artists.",
+            ),
+          ).toBeInTheDocument();
+          expect(screen.getByText("Bidding")).toBeInTheDocument();
+          expect(
+            screen.getByText(
+              "Place your bids and let our team handle the auction process on your behalf.",
+            ),
+          ).toBeInTheDocument();
+          expect(screen.getByText("Shipping")).toBeInTheDocument();
+          expect(
+            screen.getByText(
+              "Secure and reliable delivery straight to your doorstep.",
+            ),
+          ).toBeInTheDocument();
         });
       });
 
