@@ -85,6 +85,9 @@ const HeroContent = ({ featuredArt }: { featuredArt: FeaturedArtwork[] }) => {
                         No description available.
                       </p>
                     )}
+                    <p className="text-slate-200 text-xs font-semibold mt-1 hover:underline">
+                      More Details
+                    </p>
                   </motion.div>
                 </Link>
               </motion.li>

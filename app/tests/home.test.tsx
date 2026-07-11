@@ -87,6 +87,7 @@ describe("Home Route", () => {
             expect(artworkElement).toHaveTextContent(
               artwork.description?.slice(0, 140) ?? "No description available.",
             );
+            expect(artworkElement).toHaveTextContent("More Details");
           });
         });
       });
