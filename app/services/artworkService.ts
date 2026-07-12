@@ -7,10 +7,28 @@ import type {
 import { Sort } from "../types";
 import { data } from "../data";
 
+const selectRandomArtworks = (number: number = 10): FeaturedArtwork[] => {
+  const shuffled = [...data].sort(() => 0.5 - Math.random());
+  const selectedArtworks = shuffled.slice(0, number);
+
+  const result = selectedArtworks.map((artwork: Artwork) => ({
+    ...artwork,
+    startingPrice: artwork.sizes[0].price,
+    averageRating:
+      artwork.reviews.length > 0
+        ? artwork.reviews.reduce((acc, review) => acc + review.rating, 0) /
+          artwork.reviews.length
+        : 0,
+    reviewsCount: artwork.reviews.length,
+  }));
+
+  return result;
+};
+
 // Created with GitHub Copilot (Claude Sonnet 4)
 const calculateRelevanceScore = (
   artwork: Artwork,
-  searchTerm: string
+  searchTerm: string,
 ): number => {
   const searchLower = searchTerm.toLowerCase();
   const title = artwork.title?.toLowerCase() || "";
@@ -71,26 +89,11 @@ export const featuredArtworks = (): Promise<FeaturedArtwork[]> => {
   return new Promise((resolve) => {
     setTimeout(
       () => {
-        // Currently featured artworks are just random selection of ten artworks from the data
-        const shuffled = [...data].sort(() => 0.5 - Math.random());
-        const selectedArtworks = shuffled.slice(0, 10);
-
-        const result = selectedArtworks.map((artwork: Artwork) => ({
-          ...artwork,
-          startingPrice: artwork.sizes[0].price,
-          averageRating:
-            artwork.reviews.length > 0
-              ? artwork.reviews.reduce(
-                  (acc, review) => acc + review.rating,
-                  0
-                ) / artwork.reviews.length
-              : 0,
-          reviewsCount: artwork.reviews.length,
-        }));
+        const result = selectRandomArtworks(10);
 
         resolve(result);
       },
-      300 + Math.random() * 200
+      300 + Math.random() * 200,
     ); // 300-500ms delay
   });
 };
@@ -119,11 +122,11 @@ export const allArtworks = ({
               artwork.reviews.length > 0
                 ? artwork.reviews.reduce(
                     (acc, review) => acc + review.rating,
-                    0
+                    0,
                   ) / artwork.reviews.length
                 : 0,
             reviewsCount: artwork.reviews.length,
-          })
+          }),
         );
 
         if (searchTerm) {
@@ -193,7 +196,7 @@ export const allArtworks = ({
         const offset = page * limit;
         const paginatedArtworks = filteredArtworks.slice(
           offset,
-          offset + limit
+          offset + limit,
         );
 
         const result = {
@@ -202,7 +205,7 @@ export const allArtworks = ({
             (artwork: ArtworkOverview, index: number) => ({
               cursor: offset + index,
               node: artwork,
-            })
+            }),
           ),
           pageInfo: {
             startCursor: offset,
@@ -214,7 +217,7 @@ export const allArtworks = ({
 
         resolve(result);
       },
-      400 + Math.random() * 300
+      400 + Math.random() * 300,
     ); // 400-700ms delay
   });
 };
@@ -226,7 +229,7 @@ export const findArtworkById = (id: number): Promise<Artwork | null> => {
         const artwork = data.find((artwork) => artwork.id === id);
         resolve(artwork || null);
       },
-      200 + Math.random() * 150
+      200 + Math.random() * 150,
     ); // 200-350ms delay
   });
 };
