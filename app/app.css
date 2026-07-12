@@ -66,11 +66,13 @@ html {
   scroll-behavior: smooth;
 }
 
-.featured-artworks::-webkit-scrollbar {
+.featured-artworks::-webkit-scrollbar,
+.artworks::-webkit-scrollbar {
   display: none;
 }
 
-.featured-artworks {
+.featured-artworks,
+.artworks {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }

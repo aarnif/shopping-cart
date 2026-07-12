@@ -142,7 +142,17 @@ const FeatureHighlights = () => {
   );
 };
 
-const ArtworkTabs = () => {
+const ArtworkTabs = ({
+  inAuction,
+  featured,
+  newArtists,
+  editorsPicks,
+}: {
+  inAuction: FeaturedArtwork[];
+  featured: FeaturedArtwork[];
+  newArtists: FeaturedArtwork[];
+  editorsPicks: FeaturedArtwork[];
+}) => {
   const ARTWORK_TAB_LABELS = [
     "In Auction",
     "Featured",
@@ -154,8 +164,23 @@ const ArtworkTabs = () => {
 
   const [activeTab, setActiveTab] = useState<TabLabel>("In Auction");
 
+  const artworks = (() => {
+    switch (activeTab) {
+      case "In Auction":
+        return inAuction;
+      case "Featured":
+        return featured;
+      case "New Artists":
+        return newArtists;
+      case "Editors Picks":
+        return editorsPicks;
+      default:
+        return [];
+    }
+  })();
+
   return (
-    <div className="w-full max-w-300 flex py-12 sm:py-24 px-4">
+    <div className="w-screen max-w-350 flex flex-col py-12 sm:py-24 px-4">
       <ul className="grow pb-2 flex justify-between sm:justify-start items-center gap-4 sm:gap-8 font-oswald font-medium text-base sm:text-lg md:text-xl border-b-2 border-slate-300 dark:border-slate-600">
         {ARTWORK_TAB_LABELS.map((tab) => {
           const isActive = tab === activeTab;
@@ -182,13 +207,42 @@ const ArtworkTabs = () => {
           );
         })}
       </ul>
+      <div className="artworks pt-4 w-full overflow-x-scroll">
+        <ul className="w-max flex gap-4">
+          {artworks.map(({ id, title, image, artist, startingPrice }) => (
+            <li key={id} data-testid={`artwork-${id}`} className="grow">
+              <Link to={`/artworks/${id}`}>
+                <img
+                  src={image.uri}
+                  alt={title ?? "Artwork image"}
+                  className="w-full h-60 sm:h-80 md:h-100"
+                />
+              </Link>
+              <div className="mt-1 flex justify-between items-center gap-4">
+                <div>
+                  <h3 className="font-oswald font-bold">{title}</h3>
+                  <h4 className="text-sm italic mb-1">By {artist}</h4>
+                  <h5 className="font-oswald font-medium">{startingPrice} €</h5>
+                </div>
+                <Link
+                  to={`/artworks/${id}`}
+                  className="bg-rose-700 px-4 py-1.5 text-white font-medium text-sm rounded-full shadow-[0px_2px] shadow-rose-950 hover:bg-rose-800 active:shadow-[0px_0px] active:translate-y-0.5 transition-all duration-300 ease-in-out"
+                >
+                  Bid Here
+                </Link>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 };
 
 const Home = ({ loaderData }: Route.ComponentProps) => {
   const { featuredArt } = loaderData;
-  const { carousel } = featuredArt;
+  const { carousel, inAuction, featured, newArtists, editorsPicks } =
+    featuredArt;
   return (
     <div
       data-testid="home"
@@ -196,7 +250,12 @@ const Home = ({ loaderData }: Route.ComponentProps) => {
     >
       <HeroContent carouselArt={carousel} />
       <FeatureHighlights />
-      <ArtworkTabs />
+      <ArtworkTabs
+        inAuction={inAuction}
+        featured={featured}
+        newArtists={newArtists}
+        editorsPicks={editorsPicks}
+      />
     </div>
   );
 };

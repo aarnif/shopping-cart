@@ -137,6 +137,15 @@ describe("Home Route", () => {
           expect(screen.getByText("Featured")).toBeInTheDocument();
           expect(screen.getByText("New Artists")).toBeInTheDocument();
           expect(screen.getByText("Editors Picks")).toBeInTheDocument();
+
+          inAuctionMockData.forEach((artwork) => {
+            const artworkElement = screen.getByTestId(`artwork-${artwork.id}`);
+            expect(artworkElement).toHaveTextContent(artwork.title ?? "");
+            expect(artworkElement).toHaveTextContent(artwork.artist ?? "");
+            expect(artworkElement).toHaveTextContent(
+              artwork.startingPrice.toString() + " €",
+            );
+          });
         });
       });
 
@@ -154,6 +163,69 @@ describe("Home Route", () => {
         await user.click(screen.getByTestId(`artwork-${firstArtwork.id}`));
 
         expect(screen.getByText("Artwork page")).toBeInTheDocument();
+      });
+
+      test("shows featured artwork when featured artwork tab is clicked", async () => {
+        const user = userEvent.setup();
+
+        const Stub = createHomeStub();
+
+        render(<Stub initialEntries={["/"]} />);
+
+        await screen.findByTestId("home");
+
+        await user.click(screen.getByRole("button", { name: "Featured" }));
+
+        featuredMockData.forEach((artwork) => {
+          const artworkElement = screen.getByTestId(`artwork-${artwork.id}`);
+          expect(artworkElement).toHaveTextContent(artwork.title ?? "");
+          expect(artworkElement).toHaveTextContent(artwork.artist ?? "");
+          expect(artworkElement).toHaveTextContent(
+            artwork.startingPrice.toString() + " €",
+          );
+        });
+      });
+
+      test("shows new artists artwork when new artists tab is clicked", async () => {
+        const user = userEvent.setup();
+
+        const Stub = createHomeStub();
+
+        render(<Stub initialEntries={["/"]} />);
+
+        await screen.findByTestId("home");
+
+        await user.click(screen.getByRole("button", { name: "New Artists" }));
+
+        newArtistsMockData.forEach((artwork) => {
+          const artworkElement = screen.getByTestId(`artwork-${artwork.id}`);
+          expect(artworkElement).toHaveTextContent(artwork.title ?? "");
+          expect(artworkElement).toHaveTextContent(artwork.artist ?? "");
+          expect(artworkElement).toHaveTextContent(
+            artwork.startingPrice.toString() + " €",
+          );
+        });
+      });
+
+      test("shows editors picks artwork when editors picks tab is clicked", async () => {
+        const user = userEvent.setup();
+
+        const Stub = createHomeStub();
+
+        render(<Stub initialEntries={["/"]} />);
+
+        await screen.findByTestId("home");
+
+        await user.click(screen.getByRole("button", { name: "Editors Picks" }));
+
+        editorsPicksMockData.forEach((artwork) => {
+          const artworkElement = screen.getByTestId(`artwork-${artwork.id}`);
+          expect(artworkElement).toHaveTextContent(artwork.title ?? "");
+          expect(artworkElement).toHaveTextContent(artwork.artist ?? "");
+          expect(artworkElement).toHaveTextContent(
+            artwork.startingPrice.toString() + " €",
+          );
+        });
       });
     });
   });
