@@ -5,7 +5,7 @@ import { toPlainText } from "../helpers";
 import { useRef, useLayoutEffect, useState } from "react";
 import { motion } from "motion/react";
 import { Link } from "react-router";
-import { MdImageSearch, MdAttachMoney, MdLocalShipping } from "react-icons/md";
+import { MdImageSearch, MdEuro, MdLocalShipping } from "react-icons/md";
 
 export const loader = async () => {
   const featuredArt = await featuredArtworks();
@@ -112,7 +112,7 @@ const FeatureHighlights = () => {
       text: "Discover unique artworks from emerging and established artists.",
     },
     {
-      icon: <MdAttachMoney />,
+      icon: <MdEuro />,
       label: "Bidding",
       text: "Place your bids and let our team handle the auction process on your behalf.",
     },
