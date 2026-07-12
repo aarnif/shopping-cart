@@ -40,7 +40,7 @@ const HeroContent = ({ carouselArt }: { carouselArt: FeaturedArtwork[] }) => {
           expression.
         </h2>
       </div>
-      <div className="w-screen max-w-300 px-4 mt-2">
+      <div className="w-screen max-w-350 px-4 mt-2">
         <ul
           ref={carouselRef}
           className="featured-artworks h-[60vh] sm:h-120 flex overflow-x-scroll overflow-y-clip snap-x py-8 sm:py-10"
