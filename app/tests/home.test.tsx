@@ -108,6 +108,11 @@ describe("Home Route", () => {
               "Secure and reliable delivery straight to your doorstep.",
             ),
           ).toBeInTheDocument();
+
+          expect(screen.getByText("In Auction")).toBeInTheDocument();
+          expect(screen.getByText("Featured")).toBeInTheDocument();
+          expect(screen.getByText("New Artists")).toBeInTheDocument();
+          expect(screen.getByText("Editors Picks")).toBeInTheDocument();
         });
       });
 

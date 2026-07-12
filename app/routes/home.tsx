@@ -2,7 +2,7 @@ import type { Route } from "./+types/home";
 import type { FeaturedArtwork } from "../types";
 import { featuredArtworks } from "../services/artworkService";
 import { toPlainText } from "../helpers";
-import { useRef, useLayoutEffect } from "react";
+import { useRef, useLayoutEffect, useState } from "react";
 import { motion } from "motion/react";
 import { Link } from "react-router";
 import { MdImageSearch, MdAttachMoney, MdLocalShipping } from "react-icons/md";
@@ -142,6 +142,50 @@ const FeatureHighlights = () => {
   );
 };
 
+const ArtworkTabs = () => {
+  const ARTWORK_TAB_LABELS = [
+    "In Auction",
+    "Featured",
+    "New Artists",
+    "Editors Picks",
+  ] as const;
+
+  type TabLabel = (typeof ARTWORK_TAB_LABELS)[number];
+
+  const [activeTab, setActiveTab] = useState<TabLabel>("In Auction");
+
+  return (
+    <div className="w-full max-w-300 flex py-12 sm:py-24 px-4">
+      <ul className="grow pb-2 flex justify-between sm:justify-start items-center gap-4 sm:gap-8 font-oswald font-medium text-base sm:text-lg md:text-xl border-b-2 border-slate-300 dark:border-slate-600">
+        {ARTWORK_TAB_LABELS.map((tab) => {
+          const isActive = tab === activeTab;
+          return (
+            <li key={tab}>
+              <button
+                onClick={() => setActiveTab(tab as TabLabel)}
+                className={`group relative cursor-pointer ${
+                  isActive
+                    ? "text-slate-900 dark:text-white"
+                    : "text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-all duration-300 ease-in-out"
+                }`}
+              >
+                {tab}
+                <div
+                  className={`absolute -bottom-2.5 w-full h-0.5 ${
+                    isActive
+                      ? "bg-slate-900 dark:bg-white"
+                      : "dark:bg-slate-600 group-hover:bg-slate-700 group-hover:dark:bg-slate-200 transition-all duration-300 ease-in-out"
+                  }`}
+                />
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+};
+
 const Home = ({ loaderData }: Route.ComponentProps) => {
   const { featuredArt } = loaderData;
   return (
@@ -151,6 +195,7 @@ const Home = ({ loaderData }: Route.ComponentProps) => {
     >
       <HeroContent featuredArt={featuredArt} />
       <FeatureHighlights />
+      <ArtworkTabs />
     </div>
   );
 };
