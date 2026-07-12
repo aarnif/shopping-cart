@@ -12,7 +12,7 @@ export const loader = async () => {
   return { featuredArt };
 };
 
-const HeroContent = ({ featuredArt }: { featuredArt: FeaturedArtwork[] }) => {
+const HeroContent = ({ carouselArt }: { carouselArt: FeaturedArtwork[] }) => {
   const carouselRef = useRef<HTMLUListElement>(null);
   const middleItemRef = useRef<HTMLLIElement>(null);
 
@@ -45,7 +45,7 @@ const HeroContent = ({ featuredArt }: { featuredArt: FeaturedArtwork[] }) => {
           ref={carouselRef}
           className="featured-artworks h-[60vh] sm:h-120 flex overflow-x-scroll overflow-y-clip snap-x py-8 sm:py-10"
         >
-          {featuredArt.map(
+          {carouselArt.map(
             ({ id, title, image, artist, description }, index) => (
               <motion.li
                 whileInView={{
@@ -54,7 +54,7 @@ const HeroContent = ({ featuredArt }: { featuredArt: FeaturedArtwork[] }) => {
                   zIndex: 1,
                 }}
                 ref={
-                  index === Math.floor(featuredArt.length / 2)
+                  index === Math.floor(carouselArt.length / 2)
                     ? middleItemRef
                     : null
                 }
@@ -188,12 +188,13 @@ const ArtworkTabs = () => {
 
 const Home = ({ loaderData }: Route.ComponentProps) => {
   const { featuredArt } = loaderData;
+  const { carousel } = featuredArt;
   return (
     <div
       data-testid="home"
       className="flex items-center flex-col pt-24 md:pt-32 lg:pt-48"
     >
-      <HeroContent featuredArt={featuredArt} />
+      <HeroContent carouselArt={carousel} />
       <FeatureHighlights />
       <ArtworkTabs />
     </div>

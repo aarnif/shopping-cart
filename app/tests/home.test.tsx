@@ -5,6 +5,12 @@ import { createRoutesStub } from "react-router";
 import Home, { loader } from "../routes/home";
 import { featuredArtworksMockData } from "./mockData";
 
+const carouselMockData = featuredArtworksMockData.slice(0, 2);
+const inAuctionMockData = featuredArtworksMockData.slice(2, 4);
+const featuredMockData = featuredArtworksMockData.slice(4, 6);
+const newArtistsMockData = featuredArtworksMockData.slice(6, 8);
+const editorsPicksMockData = featuredArtworksMockData.slice(8, 10);
+
 Element.prototype.scrollIntoView = vi.fn();
 
 class MockIntersectionObserver {
@@ -37,7 +43,13 @@ const createHomeStub = () =>
       Component: Home,
       HydrateFallback: () => <div>Loading...</div>,
       loader: () => ({
-        featuredArt: featuredArtworksMockData,
+        featuredArt: {
+          carousel: carouselMockData,
+          inAuction: inAuctionMockData,
+          featured: featuredMockData,
+          newArtists: newArtistsMockData,
+          editorsPicks: editorsPicksMockData,
+        },
         networkStatus: 7,
         loading: false,
       }),
@@ -54,13 +66,25 @@ describe("Home Route", () => {
       test("calls artwork service and returns featured artworks", async () => {
         const { featuredArtworks } = await import("../services/artworkService");
 
-        vi.mocked(featuredArtworks).mockResolvedValue(featuredArtworksMockData);
+        vi.mocked(featuredArtworks).mockResolvedValue({
+          carousel: carouselMockData,
+          inAuction: inAuctionMockData,
+          featured: featuredMockData,
+          newArtists: newArtistsMockData,
+          editorsPicks: editorsPicksMockData,
+        });
 
         const result = await loader();
 
         expect(featuredArtworks).toHaveBeenCalledWith();
         expect(result).toEqual({
-          featuredArt: featuredArtworksMockData,
+          featuredArt: {
+            carousel: carouselMockData,
+            inAuction: inAuctionMockData,
+            featured: featuredMockData,
+            newArtists: newArtistsMockData,
+            editorsPicks: editorsPicksMockData,
+          },
         });
       });
     });
@@ -80,7 +104,7 @@ describe("Home Route", () => {
           expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
             /We are\s+cultivators,\s+curators,\s+and\s+connoisseurs\s+of artistic expression\./i,
           );
-          featuredArtworksMockData.forEach((artwork) => {
+          carouselMockData.forEach((artwork) => {
             const artworkElement = screen.getByTestId(`artwork-${artwork.id}`);
             expect(artworkElement).toHaveTextContent(artwork.title ?? "");
             expect(artworkElement).toHaveTextContent(artwork.artist ?? "");

@@ -85,11 +85,24 @@ const calculateRelevanceScore = (
   return score;
 };
 
-export const featuredArtworks = (): Promise<FeaturedArtwork[]> => {
+export const featuredArtworks = (): Promise<{
+  carousel: FeaturedArtwork[];
+  inAuction: FeaturedArtwork[];
+  featured: FeaturedArtwork[];
+  newArtists: FeaturedArtwork[];
+  editorsPicks: FeaturedArtwork[];
+}> => {
+  const artworks = selectRandomArtworks(50);
   return new Promise((resolve) => {
     setTimeout(
       () => {
-        const result = selectRandomArtworks(10);
+        const result = {
+          carousel: artworks.slice(0, 10),
+          inAuction: artworks.slice(10, 20),
+          featured: artworks.slice(20, 30),
+          newArtists: artworks.slice(30, 40),
+          editorsPicks: artworks.slice(40, 50),
+        };
 
         resolve(result);
       },
