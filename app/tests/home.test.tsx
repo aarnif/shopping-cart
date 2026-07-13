@@ -151,6 +151,21 @@ describe("Home Route", () => {
               artwork.startingPrice.toString() + " €",
             );
           });
+
+          expect(screen.getByText("Explore Art Genres.")).toBeInTheDocument();
+          expect(
+            screen.getByText("Discover diverse artistic styles and movements."),
+          ).toBeInTheDocument();
+          expect(screen.getByText("Abstract")).toBeInTheDocument();
+          expect(screen.getByText("Impressionism")).toBeInTheDocument();
+          expect(screen.getByText("Modernism")).toBeInTheDocument();
+          expect(screen.getByText("Surrealism")).toBeInTheDocument();
+          expect(screen.getByText("Landscape")).toBeInTheDocument();
+          expect(screen.getByText("Portrait")).toBeInTheDocument();
+          expect(screen.getByText("Urban Scenes")).toBeInTheDocument();
+          expect(screen.getByText("Religious / Symbolic")).toBeInTheDocument();
+          expect(screen.getByText("Indigenous / Folk")).toBeInTheDocument();
+          expect(screen.getByText("Realism")).toBeInTheDocument();
         });
       });
 

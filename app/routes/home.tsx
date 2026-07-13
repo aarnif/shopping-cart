@@ -239,6 +239,95 @@ const ArtworkTabs = ({
   );
 };
 
+const ArtGenres = () => {
+  const genres = [
+    {
+      title: "Abstract",
+      image:
+        "https://images.unsplash.com/photo-1717758220144-aae8c59dbd7d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGFydCUyMGNvbG9yZnVsJTIwcGFpbnRpbmd8ZW58MXx8fHwxNzcyMjI3MjQzfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+    },
+    {
+      title: "Impressionism",
+      image:
+        "https://images.unsplash.com/photo-1765814142687-c75e90ef4668?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxpbXByZXNzaW9uaXNtJTIwcGFpbnRpbmclMjBsYW5kc2NhcGV8ZW58MXx8fHwxNzcyMjg4NTgzfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+    },
+    {
+      title: "Modernism",
+      image:
+        "https://images.unsplash.com/photo-1615184697985-c9bde1b07da7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm5pc3QlMjBjdWJpc3QlMjBwYWludGluZyUyMGFydHdvcmslMjBjYW52YXN8ZW58MXx8fHwxNzgzOTMzMjMwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+    },
+    {
+      title: "Surrealism",
+      image:
+        "https://images.unsplash.com/photo-1721539584886-ee210a18333f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzdXJyZWFsaXNtJTIwZHJlYW0lMjBwYWludGluZ3xlbnwxfHx8fDE3NzIyODg1ODR8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+    },
+    {
+      title: "Landscape",
+      image:
+        "https://images.unsplash.com/photo-1763491905755-185326526e9e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxsYW5kc2NhcGUlMjBuYXR1cmUlMjBwYWludGluZyUyMHNjZW5pY3xlbnwxfHx8fDE3NzIyODg1ODV8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+    },
+    {
+      title: "Portrait",
+      image:
+        "https://images.unsplash.com/photo-1763070605752-fe349372a651?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwb3J0cmFpdCUyMHBhaW50aW5nJTIwY2xhc3NpY2FsJTIwYXJ0fGVufDF8fHx8MTc3MjI4ODU4NHww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
+    },
+    {
+      title: "Urban Scenes",
+      image:
+        "https://images.unsplash.com/photo-1762119594508-b9be29cd513d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx1cmJhbiUyMGNpdHklMjBzdHJlZXQlMjBzY2VuZSUyMG9pbCUyMHBhaW50aW5nJTIwYXJ0d29ya3xlbnwxfHx8fDE3ODM5MzMyMzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+    },
+    {
+      title: "Religious / Symbolic",
+      image:
+        "https://images.unsplash.com/photo-1578320340743-0314d3d66851?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwzfHxyZWxpZ2lvdXMlMjBwYWludGluZyUyMGFydHdvcmslMjBjYW52YXMlMjBtYWRvbm5hJTIwYW5nZWwlMjBmcmVzY298ZW58MXx8fHwxNzgzOTMzNDgyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+    },
+    {
+      title: "Indigenous / Folk",
+      image:
+        "https://images.unsplash.com/photo-1714249158250-f0092bb865c2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxmb2xrJTIwYXJ0JTIwaW5kaWdlbm91cyUyMHBhdHRlcm4lMjBjb2xvcmZ1bCUyMHBhaW50aW5nfGVufDF8fHx8MTc4MzkzMzIzMnww&ixlib=rb-4.1.0&q=80&w=1080",
+    },
+    {
+      title: "Realism",
+      image:
+        "https://images.unsplash.com/photo-1688902105043-baaa8b5c5e85?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxyZWFsaXNtJTIwcGFpbnRpbmclMjBjbGFzc2ljYWwlMjBmaWd1cmF0aXZlJTIwYXJ0fGVufDF8fHx8MTc4MzkzMzAxMXww&ixlib=rb-4.1.0&q=80&w=1080",
+    },
+  ];
+
+  return (
+    <div className="w-full flex justify-center items-center bg-slate-200 dark:bg-slate-800 py-24 md:py-48 px-4">
+      <div className="w-screen max-w-350 flex flex-col gap-12">
+        <div>
+          <h2 className="font-oswald font-bold text-2xl text-slate-900 dark:text-white text-center mb-4">
+            Explore Art Genres.
+          </h2>
+          <p className="text-lg font-medium text-slate-900 dark:text-white text-center">
+            Discover diverse artistic styles and movements.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-5 gap-x-8 gap-y-12">
+          {genres.map((genre) => (
+            <div
+              key={genre.title}
+              className="flex flex-col items-center gap-4 cursor-pointer group"
+            >
+              <img
+                src={genre.image}
+                alt={genre.title}
+                className="w-36 h-36 md:w-45 md:h-45 object-cover rounded-full transition-transform duration-300 group-hover:scale-105"
+              />
+
+              <p className="font-oswald font-semibold text-lg text-slate-900 dark:text-slate-50 text-center">
+                {genre.title}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const Home = ({ loaderData }: Route.ComponentProps) => {
   const { featuredArt } = loaderData;
   const { carousel, inAuction, featured, newArtists, editorsPicks } =
@@ -256,6 +345,7 @@ const Home = ({ loaderData }: Route.ComponentProps) => {
         newArtists={newArtists}
         editorsPicks={editorsPicks}
       />
+      <ArtGenres />
     </div>
   );
 };
