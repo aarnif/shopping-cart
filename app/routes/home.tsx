@@ -46,7 +46,7 @@ const HeroContent = ({ carouselArt }: { carouselArt: FeaturedArtwork[] }) => {
     >
       <div className="flex flex-col items-center gap-2 sm:gap-4">
         <h1 className="text-slate-900 dark:text-white text-center text-xl md:text-2xl xl:text-3xl font-bold font-oswald">
-          Find art that moves you.
+          Find art that moves you
         </h1>
         <h2 className="text-slate-900 dark:text-white text-center text-md md:text-lg xl:text-xl font-bold font-roboto">
           We are <span className="italic font-medium">cultivators</span>,{" "}
@@ -313,7 +313,7 @@ const ArtGenres = () => {
       <div className="w-screen max-w-350 flex flex-col gap-12">
         <div>
           <h2 className="font-oswald font-bold text-xl sm:text-2xl text-slate-900 dark:text-white text-center mb-4">
-            Explore Art Genres.
+            Explore Art Genres
           </h2>
           <p className="text-base sm:text-lg font-medium text-slate-900 dark:text-white text-center">
             Discover diverse artistic styles and movements.

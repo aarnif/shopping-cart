@@ -102,7 +102,7 @@ describe("Home Route", () => {
           expect(hero).toBeInTheDocument();
           expect(
             within(hero).getByRole("heading", { level: 1 }),
-          ).toHaveTextContent("Find art that moves you.");
+          ).toHaveTextContent("Find art that moves you");
           expect(
             within(hero).getByRole("heading", { level: 2 }),
           ).toHaveTextContent(
@@ -152,7 +152,7 @@ describe("Home Route", () => {
             );
           });
 
-          expect(screen.getByText("Explore Art Genres.")).toBeInTheDocument();
+          expect(screen.getByText("Explore Art Genres")).toBeInTheDocument();
           expect(
             screen.getByText("Discover diverse artistic styles and movements."),
           ).toBeInTheDocument();
