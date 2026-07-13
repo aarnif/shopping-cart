@@ -11,7 +11,7 @@ const featuredMockData = featuredArtworksMockData.slice(4, 6);
 const newArtistsMockData = featuredArtworksMockData.slice(6, 8);
 const editorsPicksMockData = featuredArtworksMockData.slice(8, 10);
 
-Element.prototype.scrollIntoView = vi.fn();
+Element.prototype.scrollTo = vi.fn();
 
 class MockIntersectionObserver {
   observe() {}

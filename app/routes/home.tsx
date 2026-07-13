@@ -22,10 +22,20 @@ const HeroContent = ({ carouselArt }: { carouselArt: FeaturedArtwork[] }) => {
   const middleItemRef = useRef<HTMLLIElement>(null);
 
   useLayoutEffect(() => {
-    middleItemRef.current?.scrollIntoView({
-      behavior: "auto",
-    });
-    carouselRef.current?.classList.add("scroll-smooth");
+    const carousel = carouselRef.current;
+    const middleItem = middleItemRef.current;
+
+    if (!carousel || !middleItem) {
+      return;
+    }
+
+    const left =
+      middleItem.offsetLeft -
+      carousel.clientWidth / 2 +
+      middleItem.clientWidth / 2;
+
+    carousel.scrollTo({ left, behavior: "auto" });
+    carousel.classList.add("scroll-smooth");
   }, []);
 
   return (
