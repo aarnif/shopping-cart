@@ -92,13 +92,14 @@ html {
   justify-self: anchor-center;
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 20px;
 }
 
 .featured-artwork::scroll-marker {
   content: attr(data-accname);
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
   border: 1px solid oklch(12.9% 0.042 264.695);
   border-radius: 50%;
   overflow: hidden;
@@ -125,5 +126,12 @@ html {
 
   .featured-artwork::scroll-marker:target-current {
     background-color: oklch(98.4% 0.003 247.858);
+  }
+}
+
+@media (width >= 40rem) {
+  .featured-artwork::scroll-marker {
+    width: 16px;
+    height: 16px;
   }
 }

@@ -55,10 +55,10 @@ const HeroContent = ({ carouselArt }: { carouselArt: FeaturedArtwork[] }) => {
           expression.
         </h2>
       </div>
-      <div className="w-screen max-w-350 px-4 mt-2">
+      <div className="w-screen max-w-400 px-4 mt-2">
         <ul
           ref={carouselRef}
-          className="featured-artworks h-[60vh] sm:h-120 flex overflow-x-scroll overflow-y-clip snap-x py-8 sm:py-10"
+          className="featured-artworks h-[60vh] sm:h-140 flex overflow-x-scroll overflow-y-clip snap-x py-8 sm:py-10"
         >
           {carouselArt.map(
             ({ id, title, image, artist, description }, index) => (
@@ -195,7 +195,7 @@ const ArtworkTabs = ({
   })();
 
   return (
-    <div className="w-screen max-w-350 flex flex-col py-12 sm:py-24 px-4">
+    <div className="w-screen max-w-400 flex flex-col py-12 sm:py-24 px-4">
       <ul className="grow pb-2 flex justify-between sm:justify-start items-center gap-4 sm:gap-8 font-oswald font-medium text-base sm:text-lg md:text-xl border-b-2 border-slate-300 dark:border-slate-600">
         {ARTWORK_TAB_LABELS.map((tab) => {
           const isActive = tab === activeTab;
@@ -312,15 +312,15 @@ const ArtGenres = () => {
     <div className="w-full flex justify-center items-center bg-slate-200 dark:bg-slate-800 py-24 md:py-48 px-4">
       <div className="w-screen max-w-350 flex flex-col gap-12">
         <div>
-          <h2 className="font-oswald font-bold text-2xl text-slate-900 dark:text-white text-center mb-4">
+          <h2 className="font-oswald font-bold text-xl sm:text-2xl text-slate-900 dark:text-white text-center mb-4">
             Explore Art Genres.
           </h2>
-          <p className="text-lg font-medium text-slate-900 dark:text-white text-center">
+          <p className="text-base sm:text-lg font-medium text-slate-900 dark:text-white text-center">
             Discover diverse artistic styles and movements.
           </p>
         </div>
 
-        <div className="grid grid-cols-5 gap-x-8 gap-y-12">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-x-8 gap-y-8 md:gap-y-12">
           {genres.map((genre) => (
             <div
               key={genre.title}
@@ -329,7 +329,7 @@ const ArtGenres = () => {
               <img
                 src={genre.image}
                 alt={genre.title}
-                className="w-36 h-36 md:w-45 md:h-45 object-cover rounded-full transition-transform duration-300 group-hover:scale-105"
+                className="w-35 h-35 md:w-40 md:h-40 xl:w-45 xl:h-45 object-cover rounded-full transition-transform duration-300 group-hover:scale-105"
               />
 
               <p className="font-oswald font-semibold text-lg text-slate-900 dark:text-slate-50 text-center">
@@ -419,10 +419,10 @@ const FAQ = () => {
     <div className="w-full flex justify-center items-center py-24 md:py-48 px-4">
       <div className="w-screen max-w-250 flex flex-col gap-12">
         <div>
-          <h2 className="font-oswald font-bold text-2xl text-slate-900 dark:text-white text-center mb-4">
+          <h2 className="font-oswald font-bold text-xl sm:text-2xl text-slate-900 dark:text-white text-center mb-4">
             Frequently Asked Questions
           </h2>
-          <p className="text-lg font-medium text-slate-900 dark:text-white text-center">
+          <p className="text-base sm:text-lg font-medium text-slate-900 dark:text-white text-center">
             Find answers to common questions about our auction process and
             services
           </p>
