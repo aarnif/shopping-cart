@@ -263,52 +263,121 @@ const MobileMenu = ({
   </motion.nav>
 );
 
-export const Footer = () => (
-  <footer
-    data-testid="footer"
-    className="px-4 md:px-6 xl:px-8 py-3 w-full flex justify-center items-center bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100"
-  >
-    <div className="w-full flex flex-col sm:flex-row justify-center sm:justify-between items-center gap-2">
-      <ul className="flex gap-4">
-        <li data-testid="social-media-icon">
-          <button
-            className="p-2 flex justify-center items-center rounded-full cursor-pointer border border-white dark:border-slate-950 
-          hover:bg-slate-100 dark:hover:bg-slate-700 active:bg-slate-100 dark:active:bg-slate-700 active:border-slate-200 dark:active:border-slate-950 active:inset-shadow-sm transition-all duration-300 ease-in-out"
-          >
-            <FaFacebook className="w-5 h-5 sm:w-6 sm:h-6 fill-current" />
-          </button>
-        </li>
-        <li data-testid="social-media-icon">
-          <button
-            className="p-2 flex justify-center items-center rounded-full cursor-pointer border border-white dark:border-slate-950 
-          hover:bg-slate-100 dark:hover:bg-slate-700 active:bg-slate-100 dark:active:bg-slate-700 active:border-slate-200 dark:active:border-slate-950 active:inset-shadow-sm transition-all duration-300 ease-in-out"
-          >
-            <FaInstagram className="w-5 h-5 sm:w-6 sm:h-6 fill-current" />
-          </button>
-        </li>
-        <li data-testid="social-media-icon">
-          <button
-            className="p-2 flex justify-center items-center rounded-full cursor-pointer border border-white dark:border-slate-950 
-          hover:bg-slate-100 dark:hover:bg-slate-700 active:bg-slate-100 dark:active:bg-slate-700 active:border-slate-200 dark:active:border-slate-950 active:inset-shadow-sm transition-all duration-300 ease-in-out"
-          >
-            <FaLinkedin className="w-5 h-5 sm:w-6 sm:h-6 fill-current" />
-          </button>
-        </li>
-        <li data-testid="social-media-icon">
-          <button
-            className="p-2 flex justify-center items-center rounded-full cursor-pointer border border-white dark:border-slate-950 
-          hover:bg-slate-100 dark:hover:bg-slate-700 active:bg-slate-100 dark:active:bg-slate-700 active:border-slate-200 dark:active:border-slate-950 active:inset-shadow-sm transition-all duration-300 ease-in-out"
-          >
-            <FaXTwitter className="w-5 h-5 sm:w-6 sm:h-6 fill-current" />
-          </button>
-        </li>
-      </ul>
-      <p data-testid="footer-text" className="text-sm sm:text-base font-medium">
-        © 2025 Artful Finds Inc.
-      </p>
-    </div>
-  </footer>
+const FooterMenuItems = ({
+  title,
+  items,
+}: {
+  title: string;
+  items: string[];
+}) => (
+  <ul className="flex flex-col gap-4 items-start" data-name={title}>
+    <li className="font-bold text-sm sm:text-base text-slate-900 dark:text-slate-100">
+      {title}
+    </li>
+
+    {items.map((item) => (
+      <li
+        key={item}
+        className="font-medium text-sm sm:text-base text-slate-800 dark:text-slate-300"
+      >
+        <button className="cursor-pointer hover:underline">{item}</button>
+      </li>
+    ))}
+  </ul>
 );
+
+export const Footer = () => {
+  const footerMenuGroups = [
+    {
+      title: "About",
+      items: ["About Us", "Our Team", "Careers", "Press"],
+    },
+    {
+      title: "Support",
+      items: [
+        "Help Center",
+        "How Auctions Work",
+        "Shipping & Delivery",
+        "Contact Us",
+      ],
+    },
+    {
+      title: "Legal",
+      items: [
+        "Terms of Service",
+        "Privacy Policy",
+        "Cookie Policy",
+        "Accessibility",
+      ],
+    },
+  ];
+
+  return (
+    <footer
+      data-testid="footer"
+      className="px-4 py-16 sm:py-24 w-full flex flex-col gap-8 sm:flex-row justify-center bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100"
+    >
+      <div className="grow max-w-400 flex">
+        <div className="grow flex flex-col gap-4">
+          <div className="flex flex-col items-start gap-1">
+            <h2 className="text-rose-700 text-center md:text-left text-xl md:text-2xl xl:text-3xl font-bold font-londrina-solid">
+              Artful Finds
+            </h2>
+            <p className="font-oswald font-medium text-base sm:text-lg">
+              Find the art that moves you
+            </p>
+          </div>
+          <ul className="grow flex gap-6">
+            <li data-testid="social-media-icon">
+              <button
+                className="flex justify-center items-center rounded-full cursor-pointer text-slate-900 dark:text-slate-100
+              hover:text-slate-700 dark:hover:text-slate-300 transition-colors duration-300 ease-in-out"
+              >
+                <FaFacebook className="w-5 h-5 sm:w-6 sm:h-6 fill-current" />
+              </button>
+            </li>
+            <li data-testid="social-media-icon">
+              <button
+                className="flex justify-center items-center rounded-full cursor-pointer text-slate-900 dark:text-slate-100
+              hover:text-slate-700 dark:hover:text-slate-300 transition-colors duration-300 ease-in-out"
+              >
+                <FaInstagram className="w-5 h-5 sm:w-6 sm:h-6 fill-current" />
+              </button>
+            </li>
+            <li data-testid="social-media-icon">
+              <button
+                className="flex justify-center items-center rounded-full cursor-pointer text-slate-900 dark:text-slate-100
+              hover:text-slate-700 dark:hover:text-slate-300 transition-colors duration-300 ease-in-out"
+              >
+                <FaLinkedin className="w-5 h-5 sm:w-6 sm:h-6 fill-current" />
+              </button>
+            </li>
+            <li data-testid="social-media-icon">
+              <button
+                className="flex justify-center items-center rounded-full cursor-pointer text-slate-900 dark:text-slate-100
+              hover:text-slate-700 dark:hover:text-slate-300 transition-colors duration-300 ease-in-out"
+              >
+                <FaXTwitter className="w-5 h-5 sm:w-6 sm:h-6 fill-current" />
+              </button>
+            </li>
+          </ul>
+          <p data-testid="footer-text" className="text-sm font-medium">
+            © 2025 Artful Finds Inc.
+          </p>
+        </div>
+        <div className="grow flex flex-col sm:flex-row sm:justify-between items-start sm:items-center gap-8 mt-4">
+          {footerMenuGroups.map((group) => (
+            <FooterMenuItems
+              key={group.title}
+              title={group.title}
+              items={group.items}
+            />
+          ))}
+        </div>
+      </div>
+    </footer>
+  );
+};
 
 const App = ({ loaderData }: Route.ComponentProps) => {
   const { cart } = loaderData;
