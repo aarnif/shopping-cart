@@ -166,6 +166,31 @@ describe("Home Route", () => {
           expect(screen.getByText("Religious / Symbolic")).toBeInTheDocument();
           expect(screen.getByText("Indigenous / Folk")).toBeInTheDocument();
           expect(screen.getByText("Realism")).toBeInTheDocument();
+
+          expect(
+            screen.getByText("Frequently Asked Questions"),
+          ).toBeInTheDocument();
+          expect(
+            screen.getByText(
+              "Find answers to common questions about our auction process and services",
+            ),
+          ).toBeInTheDocument();
+          expect(screen.getByText("How do I place a bid?")).toBeInTheDocument();
+          expect(
+            screen.getByText("What payment methods do you accept?"),
+          ).toBeInTheDocument();
+          expect(
+            screen.getByText("How does shipping work?"),
+          ).toBeInTheDocument();
+          expect(
+            screen.getByText("Can I return an artwork if I'm not satisfied?"),
+          ).toBeInTheDocument();
+          expect(
+            screen.getByText("How do you authenticate artworks?"),
+          ).toBeInTheDocument();
+          expect(
+            screen.getByText("Are there any buyer's fees?"),
+          ).toBeInTheDocument();
         });
       });
 
@@ -246,6 +271,29 @@ describe("Home Route", () => {
             artwork.startingPrice.toString() + " €",
           );
         });
+      });
+
+      test("shows answer when question is clicked", async () => {
+        const user = userEvent.setup();
+
+        const Stub = createHomeStub();
+
+        render(<Stub initialEntries={["/"]} />);
+
+        await screen.findByTestId("home");
+
+        await user.click(
+          screen.getByRole("button", { name: "How do I place a bid?" }),
+        );
+
+        expect(
+          screen.getByText(
+            "To place a bid, simply browse our featured artworks, " +
+              "click on the piece you're interested in, and select 'Bid Here'. " +
+              "You'll need to be signed in to place a bid. " +
+              "Our team will handle the auction process on your behalf and notify you if your bid is successful.",
+          ),
+        ).toBeInTheDocument();
       });
     });
   });

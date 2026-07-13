@@ -3,9 +3,14 @@ import type { FeaturedArtwork } from "../types";
 import { featuredArtworks } from "../services/artworkService";
 import { toPlainText } from "../helpers";
 import { useRef, useLayoutEffect, useState } from "react";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { Link } from "react-router";
-import { MdImageSearch, MdEuro, MdLocalShipping } from "react-icons/md";
+import {
+  MdImageSearch,
+  MdEuro,
+  MdLocalShipping,
+  MdChevronLeft,
+} from "react-icons/md";
 
 export const loader = async () => {
   const featuredArt = await featuredArtworks();
@@ -328,6 +333,105 @@ const ArtGenres = () => {
   );
 };
 
+const QuestionAnswer = ({
+  question,
+  answer,
+}: {
+  question: string;
+  answer: string;
+}) => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <div className="grow flex flex-col">
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className={`px-4 py-6 md:p-6 flex justify-between items-center font-semibold text-sm sm:text-base md:text-lg text-slate-900 dark:text-slate-50
+          bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 ${isOpen ? "rounded-t-lg" : "rounded-lg"} cursor-pointer transition-all duration-300 ease-in-out`}
+      >
+        {question}
+        <MdChevronLeft
+          className={`text-rose-700 text-2xl ${isOpen ? "rotate-90" : "-rotate-90"} transition-all duration-300 ease-in-out`}
+        />
+      </button>
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ height: 0 }}
+            animate={{ height: "auto" }}
+            exit={{ height: 0 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+            className="bg-slate-200 dark:bg-slate-800 rounded-b-lg"
+          >
+            <p className="p-6 text-slate-900 dark:text-slate-50">{answer}</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};
+
+const FAQ = () => {
+  const faqData = [
+    {
+      question: "How do I place a bid?",
+      answer:
+        "To place a bid, simply browse our featured artworks, click on the piece you're interested in, and select 'Bid Here'. You'll need to be signed in to place a bid. Our team will handle the auction process on your behalf and notify you if your bid is successful.",
+    },
+    {
+      question: "What payment methods do you accept?",
+      answer:
+        "We accept all major credit cards (Visa, Mastercard, American Express), PayPal, and bank transfers. Payment is required within 48 hours of winning an auction. All transactions are secure and encrypted for your protection.",
+    },
+    {
+      question: "How does shipping work?",
+      answer:
+        "Once you've won an auction and completed payment, we carefully package your artwork and arrange secure delivery straight to your doorstep. Shipping costs vary based on the size and destination. We work with trusted carriers who specialize in fine art transportation.",
+    },
+    {
+      question: "Can I return an artwork if I'm not satisfied?",
+      answer:
+        "We want you to love your purchase. If the artwork arrives damaged or doesn't match the description, you can return it within 14 days for a full refund. Please contact our support team immediately if you have any concerns.",
+    },
+    {
+      question: "How do you authenticate artworks?",
+      answer:
+        "Every artwork in our collection is thoroughly vetted by our team of art experts. We verify provenance, examine condition reports, and work directly with artists and reputable galleries. Each piece comes with a certificate of authenticity.",
+    },
+    {
+      question: "Are there any buyer's fees?",
+      answer:
+        "Yes, we charge a buyer's premium of 15% on the final hammer price. This fee covers authentication, secure handling, insurance, and customer support. All fees are clearly displayed before you confirm your bid.",
+    },
+  ];
+
+  return (
+    <div className="w-full flex justify-center items-center py-24 md:py-48 px-4">
+      <div className="w-screen max-w-250 flex flex-col gap-12">
+        <div>
+          <h2 className="font-oswald font-bold text-2xl text-slate-900 dark:text-white text-center mb-4">
+            Frequently Asked Questions
+          </h2>
+          <p className="text-lg font-medium text-slate-900 dark:text-white text-center">
+            Find answers to common questions about our auction process and
+            services
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-4">
+          {faqData.map((faq) => (
+            <QuestionAnswer
+              key={faq.question}
+              question={faq.question}
+              answer={faq.answer}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const Home = ({ loaderData }: Route.ComponentProps) => {
   const { featuredArt } = loaderData;
   const { carousel, inAuction, featured, newArtists, editorsPicks } =
@@ -346,6 +450,7 @@ const Home = ({ loaderData }: Route.ComponentProps) => {
         editorsPicks={editorsPicks}
       />
       <ArtGenres />
+      <FAQ />
     </div>
   );
 };
