@@ -1,5 +1,5 @@
 import { describe, test, expect, vi } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createRoutesStub } from "react-router";
 import Home, { loader } from "../routes/home";
@@ -97,13 +97,18 @@ describe("Home Route", () => {
 
         await waitFor(() => {
           expect(screen.getByTestId("home")).toBeInTheDocument();
-          expect(screen.getByTestId("hero-content")).toBeInTheDocument();
-          expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-            "Find art that moves you.",
-          );
-          expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
+
+          const hero = screen.getByTestId("hero-content");
+          expect(hero).toBeInTheDocument();
+          expect(
+            within(hero).getByRole("heading", { level: 1 }),
+          ).toHaveTextContent("Find art that moves you.");
+          expect(
+            within(hero).getByRole("heading", { level: 2 }),
+          ).toHaveTextContent(
             /We are\s+cultivators,\s+curators,\s+and\s+connoisseurs\s+of artistic expression\./i,
           );
+
           carouselMockData.forEach((artwork) => {
             const artworkElement = screen.getByTestId(`artwork-${artwork.id}`);
             expect(artworkElement).toHaveTextContent(artwork.title ?? "");
