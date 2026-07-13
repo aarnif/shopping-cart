@@ -377,9 +377,29 @@ describe("Root", () => {
       await waitFor(() => {
         expect(screen.getByTestId("footer")).toBeInTheDocument();
         expect(screen.getAllByTestId("social-media-icon")).toHaveLength(4);
+        expect(
+          screen.getByText("Find the art that moves you"),
+        ).toBeInTheDocument();
         expect(screen.getByTestId("footer-text")).toHaveTextContent(
           "© 2025 Artful Finds Inc.",
         );
+        expect(screen.getByText("About")).toBeInTheDocument();
+        expect(screen.getByText("About Us")).toBeInTheDocument();
+        expect(screen.getByText("Our Team")).toBeInTheDocument();
+        expect(screen.getByText("Careers")).toBeInTheDocument();
+        expect(screen.getByText("Press")).toBeInTheDocument();
+
+        expect(screen.getByText("Support")).toBeInTheDocument();
+        expect(screen.getByText("Help Center")).toBeInTheDocument();
+        expect(screen.getByText("How Auctions Work")).toBeInTheDocument();
+        expect(screen.getByText("Shipping & Delivery")).toBeInTheDocument();
+        expect(screen.getByText("Contact Us")).toBeInTheDocument();
+
+        expect(screen.getByText("Legal")).toBeInTheDocument();
+        expect(screen.getByText("Terms of Service")).toBeInTheDocument();
+        expect(screen.getByText("Privacy Policy")).toBeInTheDocument();
+        expect(screen.getByText("Cookie Policy")).toBeInTheDocument();
+        expect(screen.getByText("Accessibility")).toBeInTheDocument();
       });
     });
   });
