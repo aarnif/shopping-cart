@@ -4,21 +4,6 @@
   --font-londrina-solid: "Londrina Solid", sans-serif;
   --font-oswald: "Oswald", sans-serif;
   --font-roboto: "Roboto", sans-serif;
-  --animate-hop-in: hop-in 0.7s ease-in-out forwards;
-  @keyframes hop-in {
-    0% {
-      transform: translateY(100px);
-      opacity: 0;
-    }
-    50% {
-      transform: translateY(-30px);
-      opacity: 0.5;
-    }
-    100% {
-      transform: translateY(0px);
-      opacity: 1;
-    }
-  }
 
   --animate-scale-in: scale-in 0.3s ease-in-out forwards;
   @keyframes scale-in {
@@ -77,53 +62,76 @@
   }
 }
 
-@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
-  @keyframes fade-to-black {
-    to {
-      color: black;
-    }
+html {
+  scroll-behavior: smooth;
+}
+
+.featured-artworks::-webkit-scrollbar,
+.artworks::-webkit-scrollbar {
+  display: none;
+}
+
+.featured-artworks,
+.artworks {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.featured-artworks {
+  anchor-name: --my-carousel;
+}
+
+.featured-artworks {
+  scroll-marker-group: after;
+}
+
+.featured-artworks::scroll-marker-group {
+  position: absolute;
+  position-anchor: --my-carousel;
+  top: calc(anchor(bottom) + 16px);
+  justify-self: anchor-center;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.featured-artwork::scroll-marker {
+  content: attr(data-accname);
+  width: 14px;
+  height: 14px;
+  border: 1px solid oklch(12.9% 0.042 264.695);
+  border-radius: 50%;
+  overflow: hidden;
+  text-indent: 16px;
+  transition: all 0.3s ease-in-out;
+}
+
+.featured-artwork::scroll-marker:hover {
+  background-color: oklch(27.9% 0.041 260.031);
+}
+
+.featured-artwork::scroll-marker:target-current {
+  background-color: oklch(12.9% 0.042 264.695);
+}
+
+@media (prefers-color-scheme: dark) {
+  .featured-artwork::scroll-marker {
+    border-color: oklch(98.4% 0.003 247.858);
   }
 
-  @keyframes fade-out {
-    to {
-      opacity: 0.3;
-    }
+  .featured-artwork::scroll-marker:hover {
+    background-color: oklch(92.9% 0.013 255.508);
   }
 
-  @keyframes scale-out {
-    100% {
-      transform: scale(0.98) translateY(10px);
-      opacity: 0.5;
-    }
-  }
-
-  @media (prefers-color-scheme: light) {
-    html #nav-item {
-      color: white;
-      animation: fade-to-black both linear;
-      animation-timeline: scroll();
-      animation-range: 90vh 100vh;
-    }
-  }
-
-  #hero-background {
-    animation: fade-out both linear;
-    animation-timeline: scroll();
-    animation-range: 0vh 50vh;
-  }
-
-  @media (width >= 1280px) {
-    #hero-content {
-      position: fixed;
-      transform: scale(1) translateY(0);
-      animation: scale-out both linear;
-      animation-timeline: scroll();
-      animation-range: 0vh 50vh;
-      transform-origin: center;
-    }
+  .featured-artwork::scroll-marker:target-current {
+    background-color: oklch(98.4% 0.003 247.858);
   }
 }
 
-html {
-  scroll-behavior: smooth;
+@media (width >= 40rem) {
+  .featured-artwork::scroll-marker {
+    width: 16px;
+    height: 16px;
+  }
 }
