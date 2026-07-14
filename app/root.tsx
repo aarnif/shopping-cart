@@ -317,10 +317,10 @@ export const Footer = () => {
       data-testid="footer"
       className="px-4 py-16 sm:py-24 w-full flex flex-col gap-8 sm:flex-row justify-center bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100"
     >
-      <div className="grow max-w-400 flex">
+      <div className="grow max-w-400 flex flex-col md:flex-row gap-8">
         <div className="grow flex flex-col gap-4">
           <div className="flex flex-col items-start gap-1">
-            <h2 className="text-rose-700 text-center md:text-left text-xl md:text-2xl xl:text-3xl font-bold font-londrina-solid">
+            <h2 className="text-rose-700 text-xl md:text-2xl xl:text-3xl font-bold font-londrina-solid">
               Artful Finds
             </h2>
             <p className="font-oswald font-medium text-base sm:text-lg">
