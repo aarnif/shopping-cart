@@ -139,7 +139,7 @@ const DesktopHeader = ({
   const location = useLocation();
   return (
     <nav
-      className="hidden w-full md:flex justify-between items-center"
+      className="hidden w-full max-w-400 md:flex justify-between items-center"
       data-testid="desktop-header"
     >
       <MenuTitle />
