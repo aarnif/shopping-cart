@@ -58,7 +58,7 @@ const HeroContent = ({ carouselArt }: { carouselArt: FeaturedArtwork[] }) => {
       <div className="w-screen max-w-400 px-4 mt-2">
         <ul
           ref={carouselRef}
-          className="featured-artworks h-[60vh] sm:h-140 flex overflow-x-scroll overflow-y-clip snap-x py-8 sm:py-10"
+          className="featured-artworks h-[60vh] sm:h-140 flex overflow-x-scroll overflow-y-clip snap-x py-8 sm:py-12"
         >
           {carouselArt.map(
             ({ id, title, image, artist, description }, index) => (
