@@ -58,7 +58,7 @@ const HeroContent = ({ carouselArt }: { carouselArt: FeaturedArtwork[] }) => {
       <div className="w-screen max-w-400 px-4 mt-2">
         <ul
           ref={carouselRef}
-          className="featured-artworks h-[60vh] sm:h-140 flex overflow-x-scroll overflow-y-clip snap-x py-8 sm:py-10"
+          className="featured-artworks h-[60vh] sm:h-140 flex overflow-x-scroll overflow-y-clip snap-x py-8 sm:py-12"
         >
           {carouselArt.map(
             ({ id, title, image, artist, description }, index) => (
@@ -76,7 +76,7 @@ const HeroContent = ({ carouselArt }: { carouselArt: FeaturedArtwork[] }) => {
                 key={id}
                 data-accname={`Item ${id}`}
                 style={{ backgroundImage: `url(${image.uri})` }}
-                className="featured-artwork first:ml-[12.5%] last:mr-[12.5%] md:first:ml-[25%] md:last:mr-[25%] 
+                className="featured-artwork first:ml-[12.5%] last:mr-[12.5%] md:first:ml-[25%] md:last:mr-[25%]
                 flex grow-0 shrink-0 basis-3/4 md:basis-1/2 snap-center bg-slate-200 dark:bg-slate-800 bg-cover bg-center"
                 viewport={{
                   root: carouselRef,
@@ -89,7 +89,7 @@ const HeroContent = ({ carouselArt }: { carouselArt: FeaturedArtwork[] }) => {
                   to={`/artworks/${id}`}
                   className="relative w-full h-full flex flex-col justify-end"
                 >
-                  <motion.div className="absolute m-1 p-2 max-w-70 bg-slate-950/85">
+                  <div className="absolute m-1 p-2 max-w-70 bg-slate-950/85">
                     <h3 className="text-white text-sm sm:text-base font-bold font-oswald">
                       {title}
                     </h3>
@@ -101,14 +101,14 @@ const HeroContent = ({ carouselArt }: { carouselArt: FeaturedArtwork[] }) => {
                         {toPlainText(description).slice(0, 140)}...
                       </p>
                     ) : (
-                      <p className="font-roboto text-xs">
+                      <p className="font-roboto text-xs text-slate-300">
                         No description available.
                       </p>
                     )}
                     <p className="text-slate-200 text-xs font-semibold mt-1 hover:underline">
                       More Details
                     </p>
-                  </motion.div>
+                  </div>
                 </Link>
               </motion.li>
             ),
@@ -143,7 +143,7 @@ const FeatureHighlights = () => {
       <div className="max-w-300 flex flex-col md:flex-row justify-around gap-16">
         {points.map((point) => (
           <div key={point.label} className="w-full flex flex-col items-center">
-            <div className="text-4xl bg-slate-50 dark:bg-slate-900 rounded-full p-4 mb-8">
+            <div className="text-4xl bg-slate-50 dark:bg-slate-900 rounded-full p-4 mb-8 shadow-lg">
               {point.icon}
             </div>
             <h3 className="text-lg font-bold font-oswald mb-1">
@@ -230,7 +230,7 @@ const ArtworkTabs = ({
                 <img
                   src={image.uri}
                   alt={title ?? "Artwork image"}
-                  className="w-full h-60 sm:h-80 md:h-100"
+                  className="w-full h-60 sm:h-80 md:h-100 shadow-lg"
                 />
               </Link>
               <div className="mt-1 flex justify-between items-center gap-4">
@@ -329,7 +329,7 @@ const ArtGenres = () => {
               <img
                 src={genre.image}
                 alt={genre.title}
-                className="w-35 h-35 md:w-40 md:h-40 xl:w-45 xl:h-45 object-cover rounded-full transition-transform duration-300 group-hover:scale-105"
+                className="w-35 h-35 md:w-40 md:h-40 xl:w-45 xl:h-45 object-cover rounded-full shadow-lg transition-transform duration-300 group-hover:scale-105"
               />
 
               <p className="font-oswald font-semibold text-lg text-slate-900 dark:text-slate-50 text-center">
@@ -357,7 +357,7 @@ const QuestionAnswer = ({
       <button
         onClick={() => setIsOpen(!isOpen)}
         className={`px-4 py-6 md:p-6 flex justify-between items-center font-semibold text-sm sm:text-base md:text-lg text-slate-900 dark:text-slate-50
-          bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 ${isOpen ? "rounded-t-lg" : "rounded-lg"} cursor-pointer transition-all duration-300 ease-in-out`}
+          bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 ${isOpen ? "rounded-t-lg" : "rounded-lg"} shadow-lg cursor-pointer transition-all duration-300 ease-in-out`}
       >
         {question}
         <MdChevronLeft
@@ -371,7 +371,7 @@ const QuestionAnswer = ({
             animate={{ height: "auto" }}
             exit={{ height: 0 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="bg-slate-200 dark:bg-slate-800 rounded-b-lg"
+            className="bg-slate-200 dark:bg-slate-800 rounded-b-lg overflow-hidden"
           >
             <p className="p-6 text-slate-900 dark:text-slate-50">{answer}</p>
           </motion.div>
