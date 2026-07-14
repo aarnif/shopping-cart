@@ -76,7 +76,7 @@ const HeroContent = ({ carouselArt }: { carouselArt: FeaturedArtwork[] }) => {
                 key={id}
                 data-accname={`Item ${id}`}
                 style={{ backgroundImage: `url(${image.uri})` }}
-                className="featured-artwork first:ml-[12.5%] last:mr-[12.5%] md:first:ml-[25%] md:last:mr-[25%] 
+                className="featured-artwork first:ml-[12.5%] last:mr-[12.5%] md:first:ml-[25%] md:last:mr-[25%]
                 flex grow-0 shrink-0 basis-3/4 md:basis-1/2 snap-center bg-slate-200 dark:bg-slate-800 bg-cover bg-center"
                 viewport={{
                   root: carouselRef,
@@ -89,7 +89,7 @@ const HeroContent = ({ carouselArt }: { carouselArt: FeaturedArtwork[] }) => {
                   to={`/artworks/${id}`}
                   className="relative w-full h-full flex flex-col justify-end"
                 >
-                  <motion.div className="absolute m-1 p-2 max-w-70 bg-slate-950/85">
+                  <div className="absolute m-1 p-2 max-w-70 bg-slate-950/85">
                     <h3 className="text-white text-sm sm:text-base font-bold font-oswald">
                       {title}
                     </h3>
@@ -101,14 +101,14 @@ const HeroContent = ({ carouselArt }: { carouselArt: FeaturedArtwork[] }) => {
                         {toPlainText(description).slice(0, 140)}...
                       </p>
                     ) : (
-                      <p className="font-roboto text-xs">
+                      <p className="font-roboto text-xs text-slate-300">
                         No description available.
                       </p>
                     )}
                     <p className="text-slate-200 text-xs font-semibold mt-1 hover:underline">
                       More Details
                     </p>
-                  </motion.div>
+                  </div>
                 </Link>
               </motion.li>
             ),
