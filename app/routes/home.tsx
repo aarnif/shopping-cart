@@ -143,7 +143,7 @@ const FeatureHighlights = () => {
       <div className="max-w-300 flex flex-col md:flex-row justify-around gap-16">
         {points.map((point) => (
           <div key={point.label} className="w-full flex flex-col items-center">
-            <div className="text-4xl bg-slate-50 dark:bg-slate-900 rounded-full p-4 mb-8">
+            <div className="text-4xl bg-slate-50 dark:bg-slate-900 rounded-full p-4 mb-8 shadow-lg">
               {point.icon}
             </div>
             <h3 className="text-lg font-bold font-oswald mb-1">
@@ -230,7 +230,7 @@ const ArtworkTabs = ({
                 <img
                   src={image.uri}
                   alt={title ?? "Artwork image"}
-                  className="w-full h-60 sm:h-80 md:h-100"
+                  className="w-full h-60 sm:h-80 md:h-100 shadow-lg"
                 />
               </Link>
               <div className="mt-1 flex justify-between items-center gap-4">
@@ -329,7 +329,7 @@ const ArtGenres = () => {
               <img
                 src={genre.image}
                 alt={genre.title}
-                className="w-35 h-35 md:w-40 md:h-40 xl:w-45 xl:h-45 object-cover rounded-full transition-transform duration-300 group-hover:scale-105"
+                className="w-35 h-35 md:w-40 md:h-40 xl:w-45 xl:h-45 object-cover rounded-full shadow-lg transition-transform duration-300 group-hover:scale-105"
               />
 
               <p className="font-oswald font-semibold text-lg text-slate-900 dark:text-slate-50 text-center">
@@ -357,7 +357,7 @@ const QuestionAnswer = ({
       <button
         onClick={() => setIsOpen(!isOpen)}
         className={`px-4 py-6 md:p-6 flex justify-between items-center font-semibold text-sm sm:text-base md:text-lg text-slate-900 dark:text-slate-50
-          bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 ${isOpen ? "rounded-t-lg" : "rounded-lg"} cursor-pointer transition-all duration-300 ease-in-out`}
+          bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 ${isOpen ? "rounded-t-lg" : "rounded-lg"} shadow-lg cursor-pointer transition-all duration-300 ease-in-out`}
       >
         {question}
         <MdChevronLeft
