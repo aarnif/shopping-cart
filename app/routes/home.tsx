@@ -371,7 +371,7 @@ const QuestionAnswer = ({
             animate={{ height: "auto" }}
             exit={{ height: 0 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="bg-slate-200 dark:bg-slate-800 rounded-b-lg"
+            className="bg-slate-200 dark:bg-slate-800 rounded-b-lg overflow-hidden"
           >
             <p className="p-6 text-slate-900 dark:text-slate-50">{answer}</p>
           </motion.div>
