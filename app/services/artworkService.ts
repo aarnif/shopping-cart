@@ -87,7 +87,7 @@ const calculateRelevanceScore = (
 
 export const featuredArtworks = (): Promise<{
   carousel: FeaturedArtwork[];
-  inAuction: FeaturedArtwork[];
+  bestSellers: FeaturedArtwork[];
   featured: FeaturedArtwork[];
   newArtists: FeaturedArtwork[];
   editorsPicks: FeaturedArtwork[];
@@ -98,7 +98,7 @@ export const featuredArtworks = (): Promise<{
       () => {
         const result = {
           carousel: artworks.slice(0, 10),
-          inAuction: artworks.slice(10, 20),
+          bestSellers: artworks.slice(10, 20),
           featured: artworks.slice(20, 30),
           newArtists: artworks.slice(30, 40),
           editorsPicks: artworks.slice(40, 50),
