@@ -49,10 +49,8 @@ const HeroContent = ({ carouselArt }: { carouselArt: FeaturedArtwork[] }) => {
           Find art that moves you
         </h1>
         <h2 className="text-slate-900 dark:text-white text-center text-md md:text-lg xl:text-xl font-bold font-roboto">
-          We are <span className="italic font-medium">cultivators</span>,{" "}
-          <span className="italic font-medium">curators</span>, and{" "}
-          <span className="italic font-medium">connoisseurs</span> of artistic
-          expression.
+          Quality prints from{" "}
+          <span className="italic font-medium">artists worth discovering</span>.
         </h2>
       </div>
       <div className="w-screen max-w-400 px-4 mt-2">
@@ -128,8 +126,8 @@ const FeatureHighlights = () => {
     },
     {
       icon: <MdEuro />,
-      label: "Bidding",
-      text: "Place your bids and let our team handle the auction process on your behalf.",
+      label: "Ordering",
+      text: "Choose your size, place your order, and we'll handle printing and fulfillment for you.",
     },
     {
       icon: <MdLocalShipping />,
@@ -158,18 +156,18 @@ const FeatureHighlights = () => {
 };
 
 const ArtworkTabs = ({
-  inAuction,
+  bestSellers,
   featured,
   newArtists,
   editorsPicks,
 }: {
-  inAuction: FeaturedArtwork[];
+  bestSellers: FeaturedArtwork[];
   featured: FeaturedArtwork[];
   newArtists: FeaturedArtwork[];
   editorsPicks: FeaturedArtwork[];
 }) => {
   const ARTWORK_TAB_LABELS = [
-    "In Auction",
+    "Best Sellers",
     "Featured",
     "New Artists",
     "Editors Picks",
@@ -177,12 +175,12 @@ const ArtworkTabs = ({
 
   type TabLabel = (typeof ARTWORK_TAB_LABELS)[number];
 
-  const [activeTab, setActiveTab] = useState<TabLabel>("In Auction");
+  const [activeTab, setActiveTab] = useState<TabLabel>("Best Sellers");
 
   const artworks = (() => {
     switch (activeTab) {
-      case "In Auction":
-        return inAuction;
+      case "Best Sellers":
+        return bestSellers;
       case "Featured":
         return featured;
       case "New Artists":
@@ -243,7 +241,7 @@ const ArtworkTabs = ({
                   to={`/artworks/${id}`}
                   className="bg-rose-700 px-4 py-1.5 text-white font-medium text-sm rounded-full shadow-[0px_2px] shadow-rose-950 hover:bg-rose-800 active:shadow-[0px_0px] active:translate-y-0.5 transition-all duration-300 ease-in-out"
                 >
-                  Bid Here
+                  Shop Now
                 </Link>
               </div>
             </li>
@@ -384,34 +382,34 @@ const QuestionAnswer = ({
 const FAQ = () => {
   const faqData = [
     {
-      question: "How do I place a bid?",
+      question: "How do I order a print?",
       answer:
-        "To place a bid, simply browse our featured artworks, click on the piece you're interested in, and select 'Bid Here'. You'll need to be signed in to place a bid. Our team will handle the auction process on your behalf and notify you if your bid is successful.",
+        "Simply browse our featured artworks, click on the piece you're interested in, choose your preferred size, and select 'Add to Cart'. You'll need to be signed in to check out. We'll print and prepare your order as soon as payment is confirmed.",
     },
     {
       question: "What payment methods do you accept?",
       answer:
-        "We accept all major credit cards (Visa, Mastercard, American Express), PayPal, and bank transfers. Payment is required within 48 hours of winning an auction. All transactions are secure and encrypted for your protection.",
+        "We accept all major credit cards (Visa, Mastercard, American Express), PayPal, and bank transfers. All transactions are secure and encrypted for your protection.",
     },
     {
       question: "How does shipping work?",
       answer:
-        "Once you've won an auction and completed payment, we carefully package your artwork and arrange secure delivery straight to your doorstep. Shipping costs vary based on the size and destination. We work with trusted carriers who specialize in fine art transportation.",
+        "Once your order is confirmed, we carefully package your print and arrange secure delivery straight to your doorstep. Shipping costs vary based on size and destination. We work with trusted carriers who specialize in art transportation.",
     },
     {
-      question: "Can I return an artwork if I'm not satisfied?",
+      question: "Can I return a print if I'm not satisfied?",
       answer:
-        "We want you to love your purchase. If the artwork arrives damaged or doesn't match the description, you can return it within 14 days for a full refund. Please contact our support team immediately if you have any concerns.",
+        "We want you to love your purchase. If your print arrives damaged or doesn't match the description, you can return it within 14 days for a full refund. Please contact our support team immediately if you have any concerns.",
     },
     {
-      question: "How do you authenticate artworks?",
+      question: "What print quality can I expect?",
       answer:
-        "Every artwork in our collection is thoroughly vetted by our team of art experts. We verify provenance, examine condition reports, and work directly with artists and reputable galleries. Each piece comes with a certificate of authenticity.",
+        "Every print is produced using archival-quality materials and inks by our team of print specialists. We work directly with artists and reputable galleries to ensure colors and detail are faithfully reproduced.",
     },
     {
-      question: "Are there any buyer's fees?",
+      question: "Are there any additional fees?",
       answer:
-        "Yes, we charge a buyer's premium of 15% on the final hammer price. This fee covers authentication, secure handling, insurance, and customer support. All fees are clearly displayed before you confirm your bid.",
+        "The price shown for each size is the total price, with no hidden fees. Shipping costs are calculated separately and clearly displayed before you confirm your order.",
     },
   ];
 
@@ -423,8 +421,7 @@ const FAQ = () => {
             Frequently Asked Questions
           </h2>
           <p className="text-base sm:text-lg font-medium text-slate-900 dark:text-white text-center">
-            Find answers to common questions about our auction process and
-            services
+            Find answers to common questions about ordering and our services.
           </p>
         </div>
 
@@ -444,7 +441,7 @@ const FAQ = () => {
 
 const Home = ({ loaderData }: Route.ComponentProps) => {
   const { featuredArt } = loaderData;
-  const { carousel, inAuction, featured, newArtists, editorsPicks } =
+  const { carousel, bestSellers, featured, newArtists, editorsPicks } =
     featuredArt;
   return (
     <div
@@ -454,7 +451,7 @@ const Home = ({ loaderData }: Route.ComponentProps) => {
       <HeroContent carouselArt={carousel} />
       <FeatureHighlights />
       <ArtworkTabs
-        inAuction={inAuction}
+        bestSellers={bestSellers}
         featured={featured}
         newArtists={newArtists}
         editorsPicks={editorsPicks}

@@ -6,7 +6,7 @@ import Home, { loader } from "../routes/home";
 import { featuredArtworksMockData } from "./mockData";
 
 const carouselMockData = featuredArtworksMockData.slice(0, 2);
-const inAuctionMockData = featuredArtworksMockData.slice(2, 4);
+const bestSellersMockData = featuredArtworksMockData.slice(2, 4);
 const featuredMockData = featuredArtworksMockData.slice(4, 6);
 const newArtistsMockData = featuredArtworksMockData.slice(6, 8);
 const editorsPicksMockData = featuredArtworksMockData.slice(8, 10);
@@ -45,7 +45,7 @@ const createHomeStub = () =>
       loader: () => ({
         featuredArt: {
           carousel: carouselMockData,
-          inAuction: inAuctionMockData,
+          bestSellers: bestSellersMockData,
           featured: featuredMockData,
           newArtists: newArtistsMockData,
           editorsPicks: editorsPicksMockData,
@@ -68,7 +68,7 @@ describe("Home Route", () => {
 
         vi.mocked(featuredArtworks).mockResolvedValue({
           carousel: carouselMockData,
-          inAuction: inAuctionMockData,
+          bestSellers: bestSellersMockData,
           featured: featuredMockData,
           newArtists: newArtistsMockData,
           editorsPicks: editorsPicksMockData,
@@ -80,7 +80,7 @@ describe("Home Route", () => {
         expect(result).toEqual({
           featuredArt: {
             carousel: carouselMockData,
-            inAuction: inAuctionMockData,
+            bestSellers: bestSellersMockData,
             featured: featuredMockData,
             newArtists: newArtistsMockData,
             editorsPicks: editorsPicksMockData,
@@ -105,9 +105,7 @@ describe("Home Route", () => {
           ).toHaveTextContent("Find art that moves you");
           expect(
             within(hero).getByRole("heading", { level: 2 }),
-          ).toHaveTextContent(
-            /We are\s+cultivators,\s+curators,\s+and\s+connoisseurs\s+of artistic expression\./i,
-          );
+          ).toHaveTextContent("Quality prints from artists worth discovering");
 
           carouselMockData.forEach((artwork) => {
             const artworkElement = screen.getByTestId(`artwork-${artwork.id}`);
@@ -125,10 +123,10 @@ describe("Home Route", () => {
               "Discover unique artworks from emerging and established artists.",
             ),
           ).toBeInTheDocument();
-          expect(screen.getByText("Bidding")).toBeInTheDocument();
+          expect(screen.getByText("Ordering")).toBeInTheDocument();
           expect(
             screen.getByText(
-              "Place your bids and let our team handle the auction process on your behalf.",
+              "Choose your size, place your order, and we'll handle printing and fulfillment for you.",
             ),
           ).toBeInTheDocument();
           expect(screen.getByText("Shipping")).toBeInTheDocument();
@@ -138,12 +136,12 @@ describe("Home Route", () => {
             ),
           ).toBeInTheDocument();
 
-          expect(screen.getByText("In Auction")).toBeInTheDocument();
+          expect(screen.getByText("Best Sellers")).toBeInTheDocument();
           expect(screen.getByText("Featured")).toBeInTheDocument();
           expect(screen.getByText("New Artists")).toBeInTheDocument();
           expect(screen.getByText("Editors Picks")).toBeInTheDocument();
 
-          inAuctionMockData.forEach((artwork) => {
+          bestSellersMockData.forEach((artwork) => {
             const artworkElement = screen.getByTestId(`artwork-${artwork.id}`);
             expect(artworkElement).toHaveTextContent(artwork.title ?? "");
             expect(artworkElement).toHaveTextContent(artwork.artist ?? "");
@@ -172,10 +170,12 @@ describe("Home Route", () => {
           ).toBeInTheDocument();
           expect(
             screen.getByText(
-              "Find answers to common questions about our auction process and services",
+              "Find answers to common questions about ordering and our services.",
             ),
           ).toBeInTheDocument();
-          expect(screen.getByText("How do I place a bid?")).toBeInTheDocument();
+          expect(
+            screen.getByText("How do I order a print?"),
+          ).toBeInTheDocument();
           expect(
             screen.getByText("What payment methods do you accept?"),
           ).toBeInTheDocument();
@@ -183,13 +183,13 @@ describe("Home Route", () => {
             screen.getByText("How does shipping work?"),
           ).toBeInTheDocument();
           expect(
-            screen.getByText("Can I return an artwork if I'm not satisfied?"),
+            screen.getByText("Can I return a print if I'm not satisfied?"),
           ).toBeInTheDocument();
           expect(
-            screen.getByText("How do you authenticate artworks?"),
+            screen.getByText("What print quality can I expect?"),
           ).toBeInTheDocument();
           expect(
-            screen.getByText("Are there any buyer's fees?"),
+            screen.getByText("Are there any additional fees?"),
           ).toBeInTheDocument();
         });
       });
@@ -283,15 +283,13 @@ describe("Home Route", () => {
         await screen.findByTestId("home");
 
         await user.click(
-          screen.getByRole("button", { name: "How do I place a bid?" }),
+          screen.getByRole("button", { name: "How do I order a print?" }),
         );
 
         expect(
           screen.getByText(
-            "To place a bid, simply browse our featured artworks, " +
-              "click on the piece you're interested in, and select 'Bid Here'. " +
-              "You'll need to be signed in to place a bid. " +
-              "Our team will handle the auction process on your behalf and notify you if your bid is successful.",
+            "Simply browse our featured artworks, click on the piece you're interested in, choose your preferred size, and select 'Add to Cart'. " +
+              "You'll need to be signed in to check out. We'll print and prepare your order as soon as payment is confirmed.",
           ),
         ).toBeInTheDocument();
       });
