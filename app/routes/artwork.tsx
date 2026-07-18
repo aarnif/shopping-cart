@@ -164,9 +164,9 @@ const LatestItemModal = ({
       <motion.div
         data-testid="latest-item-modal"
         key="latestItemModal"
-        initial={{ x: "100vw" }}
+        initial={{ x: "100%" }}
         animate={{ x: 0 }}
-        exit={{ x: "100vw" }}
+        exit={{ x: "100%" }}
         transition={{ type: "tween", ease: "easeInOut", duration: 0.3 }}
         className="w-full md:max-w-[400px] xl:max-w-[600px] h-[90vh] md:h-screen bg-white dark:bg-slate-800 flex flex-col overflow-hidden"
       >
@@ -239,7 +239,7 @@ const Artwork = ({ loaderData }: Route.ComponentProps) => {
 
   const selectedSizePrice = sizes.find(
     (size) =>
-      size.width === selectedSize.width && size.height === selectedSize.height
+      size.width === selectedSize.width && size.height === selectedSize.height,
   )?.price;
 
   const displayTitle = title || "Untitled";
