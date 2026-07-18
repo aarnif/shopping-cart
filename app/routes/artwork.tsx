@@ -205,17 +205,17 @@ const LatestItemModal = ({
             </div>
           </div>
         </div>
-        <div className="w-full p-4 flex flex-col gap-2">
+        <div className="w-full p-4 flex flex-col gap-4">
           <button
             data-testid="checkout-button"
-            className="w-full py-2 px-4 bg-slate-800 dark:bg-slate-200 rounded-lg shadow-lg cursor-pointer flex justify-center items-center gap-2 text-white dark:text-slate-800 text-sm md:text-base xl:text-lg font-bold hover:bg-slate-900 dark:hover:bg-slate-300 active:bg-slate-900 dark:active:bg-slate-300 active:inset-shadow-sm transition-all duration-300 ease-in-out"
+            className="flex-grow basis-[50%] border border-rose-700 bg-rose-700 dark:border-rose-600 dark:bg-rose-600 py-2 px-4 text-white font-bold text-sm md:text-base xl:text-lg rounded-full shadow-[0px_2px] shadow-rose-950 dark:shadow-rose-900 cursor-pointer hover:bg-rose-800 hover:border-rose-800 dark:hover:bg-rose-700 dark:hover:border-rose-700 active:shadow-[0px_0px] active:translate-y-0.5 transition-all duration-300 ease-in-out"
             onClick={proceedToCheckout}
           >
             Checkout
           </button>
           <button
             data-testid="continue-shopping-button"
-            className="w-full py-2 px-4 flex justify-center items-center rounded-lg cursor-pointer border-[0.5px] border-slate-900 dark:border-slate-200 text-slate-700 dark:text-slate-200 text-sm md:text-base xl:text-lg font-medium hover:bg-slate-200 dark:hover:bg-slate-700 active:bg-slate-200 dark:active:bg-slate-700 active:inset-shadow-sm transition-all duration-300 ease-in-out"
+            className="flex-grow basis-[50%] border border-rose-700 dark:border-rose-600 py-2 px-4 text-rose-700 dark:text-rose-600 font-bold text-sm md:text-base xl:text-lg rounded-full shadow-[0px_2px] shadow-rose-950 dark:shadow-rose-900 cursor-pointer hover:bg-rose-100 dark:hover:bg-slate-900 active:shadow-[0px_0px] active:translate-y-0.5 transition-all duration-300 ease-in-out"
             onClick={continueShopping}
           >
             Continue Shopping
@@ -340,7 +340,7 @@ const Artwork = ({ loaderData }: Route.ComponentProps) => {
               <button
                 type="button"
                 data-testid="back-button"
-                className="w-full flex-grow basis-[50%] border border-slate-400 dark:border-slate-500 text-slate-700 dark:text-slate-300 font-semibold text-sm md:text-base xl:text-lg py-2 px-4 rounded-lg cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-700 active:border-slate-500 dark:active:border-slate-400 active:bg-slate-100 dark:active:bg-slate-700 active:inset-shadow-sm transition-all duration-300 ease-in-out"
+                className="flex-grow basis-[50%] border border-rose-700 dark:border-rose-600 py-2 px-4 text-rose-700 dark:text-rose-600 font-bold text-sm md:text-base xl:text-lg rounded-full shadow-[0px_2px] shadow-rose-950 dark:shadow-rose-900 cursor-pointer hover:bg-rose-100 dark:hover:bg-slate-900 active:shadow-[0px_0px] active:translate-y-0.5 transition-all duration-300 ease-in-out"
                 onClick={() => void navigate("/artworks")}
               >
                 Back
@@ -348,7 +348,7 @@ const Artwork = ({ loaderData }: Route.ComponentProps) => {
               <button
                 type="submit"
                 data-testid="add-to-cart-button"
-                className="w-full flex-grow basis-[50%] border bg-slate-800 dark:bg-slate-700 border-slate-800 dark:border-slate-700 text-white font-bold text-sm md:text-base xl:text-lg py-2 px-4 rounded-lg shadow-xl cursor-pointer hover:bg-slate-900 dark:hover:bg-slate-600 hover:border-slate-900 dark:hover:border-slate-600 active:bg-slate-900 dark:active:bg-slate-600 active:border-black dark:active:border-slate-600 active:inset-shadow-sm transition-all duration-300 ease-in-out"
+                className="flex-grow basis-[50%] border border-rose-700 bg-rose-700 dark:border-rose-600 dark:bg-rose-600 py-2 px-4 text-white font-bold text-sm md:text-base xl:text-lg rounded-full shadow-[0px_2px] shadow-rose-950 dark:shadow-rose-900 cursor-pointer hover:bg-rose-800 hover:border-rose-800 dark:hover:bg-rose-700 dark:hover:border-rose-700 active:shadow-[0px_0px] active:translate-y-0.5 transition-all duration-300 ease-in-out"
                 onClick={() => setShowLatestItemModal(true)}
               >
                 Add to Cart

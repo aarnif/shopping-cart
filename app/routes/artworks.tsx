@@ -244,7 +244,7 @@ const ArtCard = ({ artwork }: { artwork: ArtworkOverview }) => {
 const Artworks = ({ loaderData }: Route.ComponentProps) => {
   const { artworksConnection, q } = loaderData;
   const [artworks, setArtworks] = useState<ArtworksConnection>(
-    artworksConnection ?? {}
+    artworksConnection ?? {},
   );
 
   const artworksEdges = artworks?.edges ?? [];
@@ -280,25 +280,25 @@ const Artworks = ({ loaderData }: Route.ComponentProps) => {
 
   const { lastElementRef, isLoading } = useInfiniteScroll(
     loadMore,
-    artworks.pageInfo.hasNextPage
+    artworks.pageInfo.hasNextPage,
   );
 
   const createMasonryGridColumns = (
     artworksEdges: ArtworkEdge[],
-    numberOfCols: number
+    numberOfCols: number,
   ): ArtworkEdge[][] => {
     const columns: ArtworkEdge[][] = Array.from(
       { length: numberOfCols },
-      () => []
+      () => [],
     );
     const heightOfTheColumns: number[] = Array.from(
       { length: numberOfCols },
-      () => 0
+      () => 0,
     );
 
     artworksEdges.forEach((artworkEdge) => {
       const shortestColumn = heightOfTheColumns.indexOf(
-        Math.min(...heightOfTheColumns)
+        Math.min(...heightOfTheColumns),
       );
 
       columns[shortestColumn].push(artworkEdge);
@@ -338,7 +338,7 @@ const Artworks = ({ loaderData }: Route.ComponentProps) => {
                     return <ArtCard key={artwork.id} artwork={artwork} />;
                   })}
                 </div>
-              )
+              ),
             )}
           </div>
           <AnimatePresence>
@@ -375,8 +375,7 @@ const Artworks = ({ loaderData }: Route.ComponentProps) => {
           <a
             href="#top"
             data-testid="back-to-top-button"
-            className={`fixed left-4 bottom-4 sm:left-auto sm:right-4 flex p-3 justify-center items-center text-white font-bold bg-rose-700 border-2 border-rose-700
-             rounded-full shadow-xl cursor-pointer active:border-rose-900 active:inset-shadow-sm transition-all duration-300 ease-in-out ${showBackToTop ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 -z-1"}`}
+            className={`fixed left-4 bottom-4 sm:left-auto sm:right-4 flex p-3 justify-center items-center text-white font-bold bg-rose-700 dark:bg-rose-600 rounded-full shadow-[0px_2px] shadow-rose-950 dark:shadow-rose-900 cursor-pointer hover:bg-rose-800 dark:hover:bg-rose-700 active:shadow-[0px_0px] active:translate-y-0.5 transition-all duration-300 ease-in-out ${showBackToTop ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 -z-1"}`}
           >
             <FaArrowUp className="w-6 h-6 fill-current" />
           </a>
