@@ -408,8 +408,7 @@ const App = ({ loaderData }: Route.ComponentProps) => {
       {location.pathname !== "/cart" && (
         <button
           data-testid="mobile-shopping-cart-button"
-          className="fixed bottom-4 right-4 flex sm:hidden p-3 justify-center items-center text-white font-bold bg-rose-700 border-2 border-rose-700
-             rounded-full shadow-xl cursor-pointer active:border-rose-900 active:inset-shadow-sm transition-all duration-300 ease-in-out"
+          className="fixed bottom-4 right-4 flex sm:hidden p-3 justify-center items-center text-white font-bold bg-rose-700 dark:bg-rose-600 rounded-full shadow-[0px_2px] shadow-rose-950 dark:shadow-rose-900 cursor-pointer hover:bg-rose-800 dark:hover:bg-rose-700 active:shadow-[0px_0px] active:translate-y-0.5 transition-all duration-300 ease-in-out"
           onClick={() => void navigate("/cart")}
         >
           <ShoppingCartIcon

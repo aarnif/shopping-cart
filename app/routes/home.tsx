@@ -239,7 +239,7 @@ const ArtworkTabs = ({
                 </div>
                 <Link
                   to={`/artworks/${id}`}
-                  className="bg-rose-700 px-4 py-1.5 text-white font-medium text-sm rounded-full shadow-[0px_2px] shadow-rose-950 hover:bg-rose-800 active:shadow-[0px_0px] active:translate-y-0.5 transition-all duration-300 ease-in-out"
+                  className="bg-rose-700 dark:bg-rose-600 px-4 py-1.5 text-white font-medium text-sm rounded-full shadow-[0px_2px] shadow-rose-950 dark:shadow-rose-900 hover:bg-rose-800 dark:hover:bg-rose-700 active:shadow-[0px_0px] active:translate-y-0.5 transition-all duration-300 ease-in-out"
                 >
                   Shop Now
                 </Link>

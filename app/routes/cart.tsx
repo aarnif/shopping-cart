@@ -197,9 +197,7 @@ const Cart = ({ loaderData }: Route.ComponentProps) => {
             </div>
             <button
               data-testid="start-shopping-button"
-              className="py-2 px-4 max-w-[200px] flex justify-center items-center gap-2 text-base xl:text-lg text-white font-bold bg-rose-700 
-        border-2 border-rose-700 rounded-lg cursor-pointer hover:bg-rose-800
-        hover:border-rose-800 active:border-rose-900 active:inset-shadow-sm transition-all duration-300 ease-in-out"
+              className="w-full max-w-[200px] flex justify-center items-center gap-2 border border-rose-700 bg-rose-700 dark:border-rose-600 dark:bg-rose-600 py-2 px-4 text-white font-bold text-sm md:text-base xl:text-lg rounded-full shadow-[0px_2px] shadow-rose-950 dark:shadow-rose-900 cursor-pointer hover:bg-rose-800 hover:border-rose-800 dark:hover:bg-rose-700 dark:hover:border-rose-700 active:shadow-[0px_0px] active:translate-y-0.5 transition-all duration-300 ease-in-out"
               onClick={() => void navigate("/artworks")}
             >
               Start Shopping
@@ -256,8 +254,7 @@ const Cart = ({ loaderData }: Route.ComponentProps) => {
                   </div>
                   <button
                     data-testid="checkout-button"
-                    className="w-full p-2 flex justify-center items-center gap-2 text-white text-sm md:text-base xl:text-lg font-bold bg-green-500 border-green-500 rounded-lg shadow-xl cursor-pointer 
-        hover:bg-green-600 hover:border-green-600 active:bg-green-600 active:border-green-700 active:inset-shadow-sm transition-all duration-300 ease-in-out"
+                    className="w-full flex justify-center items-center gap-2 border border-rose-700 bg-rose-700 dark:border-rose-600 dark:bg-rose-600 py-2 px-4 text-white font-bold text-sm md:text-base xl:text-lg rounded-full shadow-[0px_2px] shadow-rose-950 dark:shadow-rose-900 cursor-pointer hover:bg-rose-800 hover:border-rose-800 dark:hover:bg-rose-700 dark:hover:border-rose-700 active:shadow-[0px_0px] active:translate-y-0.5 transition-all duration-300 ease-in-out"
                     onClick={() => setIsAlertModalOpen(true)}
                   >
                     Checkout
