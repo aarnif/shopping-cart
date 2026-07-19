@@ -336,7 +336,7 @@ const Artwork = ({ loaderData }: Route.ComponentProps) => {
               {selectedSize && selectedSizePrice} €
             </h3>
 
-            <div className="w-full flex flex-col-reverse md:flex-row gap-2 justify-center items-center">
+            <div className="w-full flex flex-col-reverse sm:flex-row gap-2 justify-center sm:items-center">
               <button
                 type="button"
                 data-testid="back-button"
